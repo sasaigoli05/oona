@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+
+# Node (the doc/deck generators in tools/ pull these in when run)
+node_modules/
+package-lock.json
+npm-debug.log*
+
+# Generated intermediates
+*.pdf.tmp
+render.html
+shots/
+
+# Office lock/owner files (created while a doc is open)
+~$*

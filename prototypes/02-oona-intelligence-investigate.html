@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investigation — Oona Intelligence</title>
+<meta name="description" content="Oona concept prototype: an agentic, traceable research investigation with provenance.">
+<link rel="stylesheet" href="assets/oona.css">
+<style>
+  .inv-grid { display: grid; grid-template-columns: 270px minmax(0, 1fr) 312px; gap: 16px; align-items: start; }
+  @media (max-width: 1400px) { .inv-grid { grid-template-columns: 250px minmax(0, 1fr); } .inv-rail { grid-column: 1 / -1; } }
+  @media (max-width: 980px)  { .inv-grid { grid-template-columns: 1fr; } }
+  .sticky { position: sticky; top: 74px; }
+
+  .banner {
+    display: flex; align-items: center; gap: 14px; padding: 14px 18px; margin-bottom: 18px;
+    background: linear-gradient(100deg, var(--intel-tint), var(--surface) 70%);
+    border: 1px solid var(--intel-tint-2); border-radius: var(--r-lg);
+  }
+  .agents { display: flex; flex-wrap: wrap; gap: 6px; }
+  .agent {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 500;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 3px 9px 3px 5px;
+  }
+  .agent i { width: 16px; height: 16px; border-radius: 50%; background: var(--intel-tint-2); flex: none;
+             display: grid; place-items: center; color: var(--intel); font-size: 8.5px; font-weight: 700; }
+
+  .brief h2 { font-family: var(--display); font-size: 21px; color: var(--deep); margin: 0 0 4px; letter-spacing: -.02em; }
+  .brief section + section { margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--line-faint); }
+  .brief .lede { font-size: 15px; line-height: 1.6; color: var(--ink-2); font-family: var(--display); }
+
+  .quote {
+    border-left: 2px solid var(--clay); padding: 2px 0 2px 14px; margin: 10px 0;
+    font-family: var(--display); font-size: 15px; line-height: 1.55; color: var(--ink);
+  }
+  .quote cite { display: block; font-family: var(--ui); font-size: 11.5px; font-style: normal;
+                color: var(--ink-3); margin-top: 6px; }
+  .quote cite a { border-bottom: 1px dotted var(--primary); }
+
+  .theme { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; padding: 11px 0; border-bottom: 1px solid var(--line-faint); }
+  .theme:last-child { border-bottom: 0; }
+  .theme-n { font-size: 11.5px; color: var(--ink-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  .lit { display: grid; grid-template-columns: 1fr auto; gap: 3px 14px; padding: 9px 0; border-bottom: 1px solid var(--line-faint); font-size: 12.5px; }
+  .lit:last-child { border-bottom: 0; }
+
+  .chain { position: relative; padding-left: 18px; font-size: 12px; }
+  .chain::before { content: ''; position: absolute; left: 3.5px; top: 6px; bottom: 6px; width: 1px; background: var(--line-strong); }
+  .chain-item { position: relative; padding: 5px 0; color: var(--ink-2); }
+  .chain-item::before { content: ''; position: absolute; left: -18px; top: 11px; width: 7px; height: 7px;
+                        border-radius: 50%; background: var(--surface); border: 1.5px solid var(--line-strong); }
+  .chain-item b { display: block; color: var(--ink); font-weight: 500; }
+
+  .decision { background: var(--surface-2); border: 1px dashed var(--line-strong); border-radius: var(--r-lg); padding: 16px 18px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <main class="main" data-shell="intel"
+        data-crumbs="HPV Vaccine Acceptance &amp; Access|Intelligence|INV-0142"
+        data-actions='<button class="btn btn-sm">Add to study brief</button><button class="btn btn-sm">Export with provenance</button>'>
+
+    <div class="page">
+
+      <div class="page-head">
+        <div style="max-width:760px">
+          <div class="eyebrow" style="color:var(--intel);margin-bottom:6px">Investigation · INV-0142</div>
+          <h1 class="page-title">Why is HPV vaccine acceptance lower in Kilifi North?</h1>
+          <div class="page-sub">
+            <span>Opened automatically by Oona · 22 September 2026, 03:14</span>
+            <span class="muted">·</span>
+            <span>Reviewed by <b style="font-weight:500;color:var(--ink-2)">Dr. A. Wanjiru</b> — pending decision</span>
+          </div>
+        </div>
+        <div class="page-head-aside">
+          <span class="chip chip-intel">11 steps</span>
+          <span class="chip chip-intel">6 models</span>
+          <span class="chip chip-intel">3 data sources</span>
+        </div>
+      </div>
+
+      <!-- ─────────────── what Oona did, and who did it ─────────────── -->
+      <div class="banner">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="var(--intel)" stroke-width="1.8" stroke-linecap="round" style="flex:none">
+          <circle cx="16" cy="16" r="5"/><path d="M16 4v4M16 24v4M4 16h4M24 16h4M7.5 7.5l2.8 2.8M21.7 21.7l2.8 2.8M24.5 7.5l-2.8 2.8M10.3 21.7l-2.8 2.8"/>
+        </svg>
+        <div style="min-width:0">
+          <div style="font-weight:550;color:var(--intel);font-size:13.5px">Oona investigated this pattern across six specialised analyses</div>
+          <div class="agents" style="margin-top:7px">
+            <span class="agent"><i>DS</i>Data Scientist</span>
+            <span class="agent"><i>DQ</i>Data Steward</span>
+            <span class="agent"><i>QR</i>Qualitative Researcher</span>
+            <span class="agent"><i>LR</i>Literature Researcher</span>
+            <span class="agent"><i>MA</i>Methods Advisor</span>
+            <span class="agent"><i>RS</i>Research Synthesizer</span>
+          </div>
+        </div>
+        <div class="mla stack gap-4" style="text-align:right;flex:none">
+          <span class="chip chip-good">Analysis complete</span>
+          <span class="small muted">Ran in 4 min 12 s</span>
+        </div>
+      </div>
+
+      <div class="inv-grid">
+
+        <!-- ══════════════ LEFT: the analysis trace ══════════════ -->
+        <aside class="card sticky">
+          <div class="card-head">
+            <div>
+              <div class="ch-t">Analysis trace</div>
+              <div class="ch-s">Every step is inspectable and re-runnable</div>
+            </div>
+          </div>
+          <div class="card-pad">
+            <div class="trace">
+              <div class="step s-done">
+                <div class="step-t">1 · Confirm the observation</div>
+                <div class="step-m">Site proportions, exact binomial CI</div>
+                <div class="step-r"><span class="verdict" style="color:var(--good)">Confirmed</span> — 52.6% (47.4–57.8)</div>
+              </div>
+              <div class="step s-done">
+                <div class="step-t">2 · Rule out sample size</div>
+                <div class="step-m">Power check at n = 357 eligible</div>
+                <div class="step-r"><span class="verdict" style="color:var(--ink-3)">Not the explanation</span></div>
+              </div>
+              <div class="step s-done">
+                <div class="step-t">3 · Inspect missingness</div>
+                <div class="step-m">Outcome missing 2.1% vs 1.6% elsewhere</div>
+                <div class="step-r"><span class="verdict" style="color:var(--ink-3)">Not the explanation</span></div>
+              </div>
+              <div class="step s-done">
+                <div class="step-t">4 · Compare demographics</div>
+                <div class="step-m">Age, parity, education, wealth, distance</div>
+                <div class="step-r"><span class="verdict" style="color:var(--warn)">Differences found</span></div>
+              </div>
+              <div class="step s-done">
+                <div class="step-t">5 · Adjust for confounders</div>
+                <div class="step-m">Logistic regression, site term</div>
+                <div class="step-r"><span class="verdict" style="color:var(--serious)">Gap persists</span> — aOR 0.54</div>
+              </div>
+              <div class="step s-done">
+                <div class="step-t">6 · Test alternative models</div>
+                <div class="step-m">Mixed-effects · IPW · complete-case</div>
+                <div class="step-r"><span class="verdict" style="color:var(--serious)">Gap persists in all</span></div>
+              </div>
+              <div class="step s-flag">
+                <div class="step-t">7 · Examine provider recommendation</div>
+                <div class="step-m">Candidate mediator</div>
+                <div class="step-r"><span class="verdict" style="color:var(--intel)">Largely explains gap</span></div>
+              </div>
+              <div class="step s-done">
+                <div class="step-t">8 · Examine geographic access</div>
+                <div class="step-m">Median distance 8.4 km vs 3.1 km</div>
+                <div class="step-r"><span class="verdict" style="color:var(--warn)">Contributes</span></div>
+              </div>
+              <div class="step s-done">
+                <div class="step-t">9 · Analyse qualitative data</div>
+                <div class="step-m">11 IDIs · 3 FGDs at this site</div>
+                <div class="step-r"><span class="verdict" style="color:var(--good)">Supports mechanism</span></div>
+              </div>
+              <div class="step s-done">
+                <div class="step-t">10 · Compare with literature</div>
+                <div class="step-m">14 records retrieved, 6 comparable</div>
+                <div class="step-r"><span class="verdict" style="color:var(--good)">Consistent</span></div>
+              </div>
+              <div class="step s-flag" style="padding-bottom:0">
+                <div class="step-t">11 · Seek contradictory evidence</div>
+                <div class="step-m">Deliberate search for disconfirmation</div>
+                <div class="step-r"><span class="verdict" style="color:var(--warn)">2 findings do not fit</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <button class="btn btn-sm btn-ghost">View analysis code</button>
+            <button class="btn btn-sm btn-ghost">Re-run</button>
+          </div>
+        </aside>
+
+        <!-- ══════════════ CENTER: the investigation brief ══════════════ -->
+        <div class="card">
+          <div class="card-head" style="padding-bottom:14px;border-bottom:1px solid var(--line-faint)">
+            <div>
+              <div class="ch-t" style="font-size:15px">Investigation brief</div>
+              <div class="ch-s">Generated by Oona · every claim below is labelled by evidence type and links to its source</div>
+            </div>
+          </div>
+          <div class="card-pad brief" style="padding:22px 24px 26px">
+
+            <!-- 1. observation -->
+            <section>
+              <h2>What we observe</h2>
+              <p class="lede">
+                Caregiver acceptance of HPV dose 1 at Kilifi North is 52.6%, compared with a study mean of
+                67.1%. The gap is 14.5 percentage points and is present in every enrolment month.
+              </p>
+              <div class="ev ev-data" style="margin-top:14px">
+                <div class="ev-label">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 16V9M8 16V4M13 16v-5M18 16V7"/></svg>
+                  Our data show
+                </div>
+                188 of 357 eligible caregivers accepted (52.6%, 95% CI 47.4–57.8). The three other sites
+                range from 68.9% to 74.2%, and their confidence intervals do not overlap with Kilifi North's.
+                Sample size is adequate to detect a difference of this magnitude, and outcome missingness is
+                comparable across sites (2.1% vs 1.6%).
+              </div>
+            </section>
+
+            <!-- 2. adjustment -->
+            <section>
+              <h2>What survives adjustment</h2>
+              <p>
+                Oona fitted six specifications, adding covariate blocks in sequence. The site gap narrows as
+                covariates are added and is no longer distinguishable from no difference once provider
+                recommendation enters the model.
+              </p>
+              <div class="viz" id="forest" style="margin:16px 0 8px"></div>
+              <p class="small muted" style="margin-top:14px">
+                Adjusted odds ratio for acceptance at Kilifi North versus the three other sites.
+                Values below 1 indicate lower acceptance. Solid markers indicate a confidence interval that
+                excludes 1; grey markers indicate intervals that include it.
+              </p>
+              <div class="ev ev-data" style="margin-top:14px">
+                <div class="ev-label">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 16V9M8 16V4M13 16v-5M18 16V7"/></svg>
+                  Our data show
+                </div>
+                Adjusting for age, parity, education and wealth quintile moves the odds ratio from 0.44 to
+                0.54 — the gap is not primarily demographic. Adding distance to the nearest vaccinating
+                facility moves it to 0.63. Adding whether the caregiver received a provider recommendation
+                moves it to 0.81 (95% CI 0.58–1.12), which includes no difference.
+              </div>
+            </section>
+
+            <!-- 3. mechanism -->
+            <section>
+              <h2>What Oona thinks is happening</h2>
+              <div class="ev ev-hyp">
+                <div class="ev-label">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M10 2.5v2M4.5 6l1.4 1.4M15.5 6l-1.4 1.4M7 16h6M8 13.5a4 4 0 1 1 4 0z"/></svg>
+                  Oona hypothesises
+                </div>
+                <p>
+                  The Kilifi North gap may not be a gap in <em>willingness</em>. It looks more like a gap in
+                  <em>offer</em>. Only 41% of caregivers at Kilifi North report receiving a provider
+                  recommendation, against 78% study-wide — and provider recommendation is the strongest
+                  single correlate of acceptance in the dataset.
+                </p>
+                <p style="margin-bottom:0">
+                  Greater distance to a vaccinating facility (median 8.4 km vs 3.1 km) plausibly reduces the
+                  number of clinical contacts at which a recommendation could be made, which would make
+                  distance an upstream cause rather than an independent barrier.
+                </p>
+              </div>
+              <p class="small muted" style="margin-top:12px">
+                This is a hypothesis generated from observational data. It is not a causal finding, and the
+                mediation ordering has not been tested with a design capable of supporting it.
+              </p>
+            </section>
+
+            <!-- 4. qualitative -->
+            <section>
+              <h2>What participants told us</h2>
+              <p>
+                Oona re-read the 11 in-depth interviews and 3 focus groups conducted at Kilifi North and
+                compared their coded content against the other sites.
+              </p>
+              <div class="ev ev-qual" style="margin:14px 0">
+                <div class="ev-label">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 10v-.5a7 7 0 0 1 14 0V10"/><rect x="2.6" y="10" width="3" height="5.5" rx="1.5"/><rect x="14.4" y="10" width="3" height="5.5" rx="1.5"/></svg>
+                  Qualitative evidence
+                </div>
+                <div class="theme">
+                  <div>
+                    <b style="font-weight:550;color:var(--ink)">Provider silence</b>
+                    <div class="small muted">Caregivers describe clinic visits where the vaccine was never mentioned</div>
+                  </div>
+                  <div class="theme-n">9 / 14 interviews<br><span style="color:var(--clay)">2.4× other sites</span></div>
+                </div>
+                <div class="theme">
+                  <div>
+                    <b style="font-weight:550;color:var(--ink)">Travel cost and time</b>
+                    <div class="small muted">Distance framed as lost income, not only transport fare</div>
+                  </div>
+                  <div class="theme-n">8 / 14 interviews<br><span style="color:var(--clay)">1.9× other sites</span></div>
+                </div>
+                <div class="theme">
+                  <div>
+                    <b style="font-weight:550;color:var(--ink)">Fertility concern</b>
+                    <div class="small muted">Belief that the vaccine affects future childbearing</div>
+                  </div>
+                  <div class="theme-n">6 / 14 interviews<br><span class="muted">1.1× other sites</span></div>
+                </div>
+                <div class="theme">
+                  <div>
+                    <b style="font-weight:550;color:var(--ink)">Stock availability</b>
+                    <div class="small muted">Reported returning and being told to come back later</div>
+                  </div>
+                  <div class="theme-n">5 / 14 interviews<br><span style="color:var(--clay)">3.1× other sites</span></div>
+                </div>
+              </div>
+
+              <blockquote class="quote">
+                “I took her for the growth check three times. Nobody said anything about this injection.
+                I only heard about it from the neighbour.”
+                <cite>IDI-027 · Kilifi North · caregiver, age 34 · translated from Kiswahili ·
+                  <a href="03-oona-listen.html">open transcript at 14:22 →</a></cite>
+              </blockquote>
+              <blockquote class="quote">
+                “It is not that I refuse. It is that going there is a whole day. A whole day is money.”
+                <cite>IDI-031 · Kilifi North · caregiver, age 29 · translated from Kiswahili ·
+                  <a href="03-oona-listen.html">open transcript at 08:47 →</a></cite>
+              </blockquote>
+              <p class="small muted">
+                Themes were proposed by Oona and confirmed by a researcher. Every theme traces to specific
+                coded excerpts, and every excerpt traces to a timestamp in the original recording.
+              </p>
+            </section>
+
+            <!-- 5. literature -->
+            <section>
+              <h2>How this compares with published evidence</h2>
+              <div class="ev ev-lit">
+                <div class="ev-label">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 3.5h4.6v13H4zM11.4 3.5H16v13h-4.6z"/></svg>
+                  Published literature suggests
+                </div>
+                <div class="lit">
+                  <div>Provider recommendation is the strongest modifiable correlate of HPV vaccine uptake in
+                    sub-Saharan African settings</div>
+                  <div class="small muted" style="text-align:right;white-space:nowrap">6 comparable studies<br><span style="color:var(--good)">agrees</span></div>
+                </div>
+                <div class="lit">
+                  <div>Distance to facility is associated with reduced completion of multi-dose schedules</div>
+                  <div class="small muted" style="text-align:right;white-space:nowrap">4 comparable studies<br><span style="color:var(--good)">agrees</span></div>
+                </div>
+                <div class="lit">
+                  <div>Fertility-related concern is commonly reported as a leading driver of refusal</div>
+                  <div class="small muted" style="text-align:right;white-space:nowrap">5 comparable studies<br><span style="color:var(--warn)">differs from our data</span></div>
+                </div>
+                <p style="margin:12px 0 0">
+                  In this cohort fertility concern is present but is <em>not</em> differentially elevated at the
+                  low-acceptance site, which is where several published studies would predict it to be.
+                </p>
+              </div>
+              <p class="small muted" style="margin-top:10px">
+                <span class="concept-flag" style="margin-right:8px">Concept</span>
+                Literature retrieval is not implemented in this prototype. Counts and comparisons above are
+                placeholders; a production version would carry resolvable citations for every claim.
+              </p>
+            </section>
+
+            <!-- 6. contradictory evidence -->
+            <section>
+              <h2>Evidence that does not fit</h2>
+              <p>
+                Oona searched specifically for findings that would weaken the interpretation above.
+                Two are worth a researcher's attention.
+              </p>
+              <div class="card" style="background:var(--surface-2);box-shadow:none;margin-top:12px">
+                <div class="card-pad" style="padding:14px 16px">
+                  <div class="row gap-8" style="margin-bottom:5px">
+                    <span class="chip chip-warn">Does not fit</span>
+                    <span class="small muted">weight: moderate</span>
+                  </div>
+                  <b style="font-weight:550">Ganze sub-location, inside Kilifi North, reports 69.8% acceptance</b>
+                  <p class="small" style="margin:5px 0 0;color:var(--ink-2)">
+                    n = 86. Distance and wealth resemble the rest of the site, but provider recommendation is
+                    reported at 74%. Consistent with the mechanism, but it means "Kilifi North" is not
+                    internally homogeneous and a site-level framing may be the wrong unit of analysis.
+                  </p>
+                </div>
+              </div>
+              <div class="card" style="background:var(--surface-2);box-shadow:none;margin-top:10px">
+                <div class="card-pad" style="padding:14px 16px">
+                  <div class="row gap-8" style="margin-bottom:5px">
+                    <span class="chip chip-warn">Does not fit</span>
+                    <span class="small muted">weight: low</span>
+                  </div>
+                  <b style="font-weight:550">Two interviews describe recommendation followed by refusal</b>
+                  <p class="small" style="margin:5px 0 0;color:var(--ink-2)">
+                    Both cite a specific rumour circulating locally. Too few cases to generalise, but it
+                    indicates recommendation is not sufficient on its own.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <!-- 7. limitations -->
+            <section>
+              <h2>Limitations the Methods Advisor flagged</h2>
+              <ul style="margin:0;padding-left:20px;color:var(--ink-2);font-size:13px;line-height:1.75">
+                <li>Provider recommendation is <b style="font-weight:550">caregiver-reported</b> and may be subject to
+                  recall bias correlated with the outcome. Facility records would be a stronger measure.</li>
+                <li>Treating recommendation as a mediator assumes it precedes the decision. The instrument does
+                  not establish temporal order.</li>
+                <li>Unmeasured confounding remains plausible — community health worker density was not collected
+                  at baseline and differs across sites.</li>
+                <li>Site was not randomised. These are associations in an observational cohort.</li>
+                <li>Qualitative sampling at Kilifi North was purposive toward non-acceptors, which may
+                  over-represent the provider-silence theme.</li>
+              </ul>
+            </section>
+
+            <!-- 8. next steps -->
+            <section>
+              <h2>What Oona suggests next</h2>
+              <div class="stack gap-10">
+                <div class="row gap-10" style="align-items:flex-start">
+                  <span class="chip chip-primary" style="flex:none">Measure</span>
+                  <div><b style="font-weight:550">Add a facility-record check of recommendation</b>
+                    <div class="small muted">Removes the main source of recall bias. Requires an amendment to the data-sharing agreement with two facilities.</div></div>
+                </div>
+                <div class="row gap-10" style="align-items:flex-start">
+                  <span class="chip chip-primary" style="flex:none">Analyse</span>
+                  <div><b style="font-weight:550">Re-run at sub-location rather than site level</b>
+                    <div class="small muted">The Ganze result suggests the site is the wrong unit. 14 sub-locations have n ≥ 40.</div></div>
+                </div>
+                <div class="row gap-10" style="align-items:flex-start">
+                  <span class="chip chip-clay" style="flex:none">Ask</span>
+                  <div><b style="font-weight:550">Four further IDIs with caregivers who were offered and declined</b>
+                    <div class="small muted">Directly probes the two contradictory interviews. Oona has drafted a probe guide.</div></div>
+                </div>
+                <div class="row gap-10" style="align-items:flex-start">
+                  <span class="chip" style="flex:none">Share</span>
+                  <div><b style="font-weight:550">Take the provider-silence finding to the community advisory board</b>
+                    <div class="small muted">This is actionable now and does not require further analysis.</div></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 9. researcher decision — the human stays in control -->
+            <section>
+              <div class="decision">
+                <div class="eyebrow" style="margin-bottom:8px">Researcher decision required</div>
+                <p style="font-size:13px;color:var(--ink-2)">
+                  Nothing in this brief becomes a study finding until a researcher accepts it. Oona records
+                  who decided, when, and on what version of the data.
+                </p>
+                <div class="row wrap gap-8" style="margin-top:12px">
+                  <button class="btn btn-primary">Accept as a working finding</button>
+                  <button class="btn">Accept with revisions</button>
+                  <button class="btn">Reject</button>
+                  <button class="btn btn-ghost">Request further analysis</button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- ══════════════ RIGHT: provenance ══════════════ -->
+        <div class="inv-rail stack gap-16">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="ch-t">Provenance</div>
+                <div class="ch-s">Trace this finding to its source records</div>
+              </div>
+            </div>
+            <div class="card-pad">
+              <div class="chain">
+                <div class="chain-item"><b>Finding</b>Site gap largely explained by provider recommendation</div>
+                <div class="chain-item"><b>Interpretation</b>Generated by Research Synthesizer, 22 Sep 03:18</div>
+                <div class="chain-item"><b>Statistical analysis</b>Model 5 — logistic regression</div>
+                <div class="chain-item"><b>Specification</b><span class="mono">accept ~ site + age + parity + educ + wealth + dist + provrec</span></div>
+                <div class="chain-item"><b>Variables</b>7 covariates · 2 derived · <a href="#">data dictionary</a></div>
+                <div class="chain-item"><b>Transformations</b>wealth → quintile; dist → km, log</div>
+                <div class="chain-item"><b>Dataset version</b><span class="mono">v2026-09-21.3</span> · frozen</div>
+                <div class="chain-item"><b>Instrument</b><span class="mono">HPV-CG v4</span> · items 12, 18, 31–34</div>
+                <div class="chain-item"><b>Source records</b>1,839 of 1,842 · <a href="#">3 excluded, see why</a></div>
+              </div>
+            </div>
+            <div class="card-foot">
+              <button class="btn btn-sm">Download audit trail</button>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="ch-t">What Oona ruled out</div>
+                <div class="ch-s">Analyses run and discarded</div>
+              </div>
+            </div>
+            <div class="card-pad stack gap-8" style="font-size:12.5px">
+              <div class="row gap-8"><span class="chip">weak</span><span style="color:var(--ink-2)">Maternal age × acceptance</span></div>
+              <div class="row gap-8"><span class="chip">weak</span><span style="color:var(--ink-2)">Religion × acceptance</span></div>
+              <div class="row gap-8"><span class="chip">unstable</span><span style="color:var(--ink-2)">Household size × acceptance</span></div>
+              <div class="row gap-8"><span class="chip">confounded</span><span style="color:var(--ink-2)">Interviewer × acceptance — collinear with site</span></div>
+              <div class="row gap-8"><span class="chip">confounded</span><span style="color:var(--ink-2)">Month of enrolment × acceptance</span></div>
+              <p class="small muted" style="margin:6px 0 0">
+                Oona reports what it discarded so that the surviving finding can be read in context, rather
+                than as the one result that happened to be significant.
+              </p>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div><div class="ch-t">Evidence labels</div></div>
+            </div>
+            <div class="card-pad stack gap-8">
+              <div class="ev ev-data" style="padding:9px 12px;font-size:12px">
+                <div class="ev-label" style="margin-bottom:3px">Our data show</div>
+                An observed result in this dataset
+              </div>
+              <div class="ev ev-qual" style="padding:9px 12px;font-size:12px">
+                <div class="ev-label" style="margin-bottom:3px">Qualitative evidence</div>
+                Coded from transcripts, researcher-confirmed
+              </div>
+              <div class="ev ev-lit" style="padding:9px 12px;font-size:12px">
+                <div class="ev-label" style="margin-bottom:3px">Literature suggests</div>
+                External published evidence, cited
+              </div>
+              <div class="ev ev-hyp" style="padding:9px 12px;font-size:12px">
+                <div class="ev-label" style="margin-bottom:3px">Oona hypothesises</div>
+                A machine-generated explanation, not a result
+              </div>
+              <p class="small muted" style="margin:2px 0 0">
+                These four are never merged into a single voice.
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="prov" style="display:flex;flex-wrap:wrap;gap:8px 18px;font-size:11.5px;color:var(--ink-3);border-top:1px solid var(--line);margin-top:22px;padding-top:14px">
+        <span>Investigation <b class="mono">INV-0142</b></span>
+        <span>Dataset <b class="mono">v2026-09-21.3</b></span>
+        <span>6 models · 11 steps · 4 min 12 s</span>
+        <span class="concept-flag">Concept prototype · synthetic data · no real literature retrieved</span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="assets/shell.js"></script>
+<script src="assets/oona.js"></script>
+<script>
+/* Sequential model specifications. Synthetic but internally coherent: the
+   estimate moves toward the null as mediating covariates enter. */
+Oona.forest(document.getElementById('forest'), {
+  labelWidth: 300, min: 0.2, max: 1.4, nullAt: 1, nullLabel: 'no difference (OR 1.0)',
+  rows: [
+    { label: '1 · Unadjusted',                       est: 0.44, lo: 0.35, hi: 0.56 },
+    { label: '2 · + age, parity',                    est: 0.47, lo: 0.37, hi: 0.60 },
+    { label: '3 · + education, wealth quintile',     est: 0.54, lo: 0.41, hi: 0.71 },
+    { label: '4 · + distance to facility',           est: 0.63, lo: 0.47, hi: 0.84 },
+    { label: '5 · + provider recommendation',        est: 0.81, lo: 0.58, hi: 1.12, note: 'includes no difference' },
+    { label: '6 · Mixed-effects, CHW cluster',       est: 0.79, lo: 0.55, hi: 1.14, note: 'sensitivity check' }
+  ],
+  aria: 'Forest plot of six model specifications. The odds ratio moves from 0.44 unadjusted to 0.81 once provider recommendation is included, at which point the interval includes 1.'
+});
+</script>
+</body>
+</html>

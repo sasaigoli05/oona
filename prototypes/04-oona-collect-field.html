@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oona Collect &amp; Field — offline-first</title>
+<meta name="description" content="Oona concept prototype: offline-first field collection and the supervisor day view.">
+<link rel="stylesheet" href="assets/oona.css">
+<style>
+  .phones { display: flex; gap: 28px; flex-wrap: wrap; justify-content: flex-start; }
+  .ph-cap { width: 372px; flex: none; }
+  .ph-cap .cap-t { font-size: 13px; font-weight: 550; color: var(--ink); margin-top: 14px; }
+  .ph-cap .cap-s { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+  @media (max-width: 860px) { .ph-cap, .phone { width: 100%; max-width: 372px; } }
+
+  /* ── in-phone chrome ── */
+  .p-head { padding: 14px 18px 10px; flex: none; }
+  .p-title { font-family: var(--display); font-size: 21px; color: var(--deep); letter-spacing: -.02em; }
+  .p-sub { font-size: 11.5px; color: var(--ink-3); margin-top: 1px; }
+  .p-body { flex: 1; overflow: hidden; padding: 0 14px 12px; }
+  .p-tabs { flex: none; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line);
+            padding: 7px 4px 12px; background: var(--surface-2); }
+  .p-tab { display: grid; justify-items: center; gap: 3px; font-size: 9.5px; color: var(--ink-3); font-weight: 500; }
+  .p-tab.on { color: var(--primary); }
+  .p-tab svg { width: 19px; height: 19px; }
+
+  .task { display: flex; gap: 10px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line);
+          border-radius: var(--r); padding: 10px 12px; }
+  .task + .task { margin-top: 8px; }
+  .task-t { font-size: 12.5px; font-weight: 500; color: var(--ink); }
+  .task-m { font-size: 11px; color: var(--ink-3); margin-top: 1px; }
+  .task-time { font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); flex: none; }
+  .task.done { background: var(--surface-2); }
+  .task.done .task-t { color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--line-strong); }
+  .tick { width: 17px; height: 17px; border-radius: 50%; flex: none; display: grid; place-items: center;
+          border: 1.5px solid var(--line-strong); }
+  .tick.on { background: var(--good); border-color: var(--good); color: #fff; }
+
+  /* ── form ── */
+  .q { font-size: 14px; color: var(--ink); line-height: 1.45; }
+  .q-num { font-size: 10.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
+  .opt { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: var(--r);
+         padding: 11px 13px; font-size: 13px; background: var(--surface); }
+  .opt + .opt { margin-top: 7px; }
+  .opt.sel { border-color: var(--primary); background: var(--primary-tint); font-weight: 500; }
+  .radio { width: 17px; height: 17px; border-radius: 50%; border: 1.5px solid var(--line-strong); flex: none; }
+  .opt.sel .radio { border-color: var(--primary); border-width: 5px; }
+  .branch { border-left: 2px solid var(--primary-tint-2); margin-left: 8px; padding-left: 14px; margin-top: 10px; }
+  .saved { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--good); font-weight: 500; }
+
+  /* ── sync ── */
+  .sq { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line-faint); }
+  .sq:last-child { border-bottom: 0; }
+  .sq-i { width: 26px; height: 26px; border-radius: 8px; background: var(--surface-3); flex: none;
+          display: grid; place-items: center; color: var(--ink-3); }
+  .sq-t { font-size: 12px; font-weight: 500; color: var(--ink); }
+  .sq-m { font-size: 10.5px; color: var(--ink-3); }
+
+  /* ── supervisor ── */
+  .sup-grid { display: grid; grid-template-columns: minmax(0,1.45fr) minmax(300px,1fr); gap: 16px; align-items: start; }
+  @media (max-width: 1160px) { .sup-grid { grid-template-columns: 1fr; } }
+  .team { display: grid; grid-template-columns: 1fr auto auto; gap: 4px 14px; align-items: center;
+          padding: 11px 0; border-bottom: 1px solid var(--line-faint); }
+  .team:last-child { border-bottom: 0; }
+  .dev { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--ink-3); }
+  .dev i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+</style>
+</head>
+<body>
+<div class="app">
+  <main class="main" data-shell="collect"
+        data-crumbs="HPV Vaccine Acceptance &amp; Access|Collect &amp; Field|Kilifi North"
+        data-actions='<button class="btn btn-sm">Assign work</button><button class="btn btn-sm btn-primary">Open day plan</button>'>
+
+    <div class="page">
+
+      <div class="page-head">
+        <div style="max-width:720px">
+          <h1 class="page-title">Offline is not a feature. It is the architecture.</h1>
+          <div class="page-sub">
+            <span>Field researchers work for days without a usable connection. The application is
+              designed so that never puts a single record at risk.</span>
+          </div>
+        </div>
+        <div class="page-head-aside">
+          <span class="chip chip-outline">Oona Collect</span>
+          <span class="chip chip-outline">Oona Field</span>
+        </div>
+      </div>
+
+      <!-- ─────────────── the four questions a field researcher asks ─────────────── -->
+      <div class="tiles" style="margin-bottom:26px">
+        <div class="tile">
+          <div class="tile-label">Is my work saved?</div>
+          <div style="font-family:var(--display);font-size:19px;color:var(--good);margin-top:8px;letter-spacing:-.02em">Always, on the device</div>
+          <div class="tile-meta">Encrypted local store, written on every field change</div>
+        </div>
+        <div class="tile">
+          <div class="tile-label">Am I online?</div>
+          <div style="font-family:var(--display);font-size:19px;color:var(--ink-2);margin-top:8px;letter-spacing:-.02em">No — since 09:12</div>
+          <div class="tile-meta">Stated plainly, never hidden behind a spinner</div>
+        </div>
+        <div class="tile">
+          <div class="tile-label">What has synchronised?</div>
+          <div style="font-family:var(--display);font-size:19px;color:var(--ink);margin-top:8px;letter-spacing:-.02em">31 of 43 records</div>
+          <div class="tile-meta">Confirmed received by the server, not merely sent</div>
+        </div>
+        <div class="tile">
+          <div class="tile-label">What still needs to go?</div>
+          <div style="font-family:var(--display);font-size:19px;color:var(--warn);margin-top:8px;letter-spacing:-.02em">12 items queued</div>
+          <div class="tile-meta">9 forms · 2 voice notes · 1 consent signature</div>
+        </div>
+      </div>
+
+      <!-- ─────────────── three device screens ─────────────── -->
+      <div class="phones" style="margin-bottom:34px">
+
+        <!-- ═══ 1. today's plan ═══ -->
+        <div class="ph-cap">
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="phone-status">
+                <span>09:41</span>
+                <span class="mla row gap-6">
+                  <svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l14 14M6.5 12.5a5 5 0 0 1 7 0M10 16h.01"/></svg>
+                  <span>84%</span>
+                </span>
+              </div>
+              <div class="offline-banner">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 3l14 14M6.5 12.5a5 5 0 0 1 7 0M10 16h.01"/></svg>
+                <span><b style="font-weight:600">Working offline</b> · everything is saved here</span>
+              </div>
+              <div class="p-head">
+                <div class="p-title">Today</div>
+                <div class="p-sub">Tuesday 22 September · Kilifi North · Team 3</div>
+                <div class="row gap-6 wrap" style="margin-top:9px">
+                  <span class="chip chip-primary">8 visits</span>
+                  <span class="chip chip-warn">2 overdue</span>
+                  <span class="chip">1 referral</span>
+                </div>
+              </div>
+              <div class="p-body">
+                <div class="task done">
+                  <span class="tick on"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 6.4 4.6 9 10 3.4"/></svg></span>
+                  <div style="min-width:0">
+                    <div class="task-t">OONA-KFN-0392 · Month 3 visit</div>
+                    <div class="task-m">Saved on device · 08:52</div>
+                  </div>
+                  <span class="task-time">08:30</span>
+                </div>
+                <div class="task done">
+                  <span class="tick on"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 6.4 4.6 9 10 3.4"/></svg></span>
+                  <div style="min-width:0">
+                    <div class="task-t">OONA-KFN-0404 · Baseline</div>
+                    <div class="task-m">Saved on device · 09:20</div>
+                  </div>
+                  <span class="task-time">09:00</span>
+                </div>
+                <div class="task" style="border-color:var(--primary);box-shadow:var(--shadow-2)">
+                  <span class="tick" style="border-color:var(--primary)"></span>
+                  <div style="min-width:0">
+                    <div class="task-t">OONA-KFN-0418 · Month 6 visit</div>
+                    <div class="task-m" style="color:var(--primary);font-weight:500">In progress — question 14 of 38</div>
+                  </div>
+                  <span class="task-time">09:30</span>
+                </div>
+                <div class="task">
+                  <span class="tick"></span>
+                  <div style="min-width:0">
+                    <div class="task-t">OONA-KFN-0421 · Month 6 visit</div>
+                    <div class="task-m">Household 214 · 1.2 km</div>
+                  </div>
+                  <span class="task-time">10:15</span>
+                </div>
+                <div class="task" style="border-color:var(--warn)">
+                  <span class="tick" style="border-color:var(--warn)"></span>
+                  <div style="min-width:0">
+                    <div class="task-t">OONA-KFN-0377 · Month 3 visit</div>
+                    <div class="task-m" style="color:var(--warn);font-weight:500">Overdue by 9 days · 2nd attempt</div>
+                  </div>
+                  <span class="task-time">11:00</span>
+                </div>
+                <div class="task" style="border-color:var(--serious)">
+                  <span class="tick" style="border-color:var(--serious)"></span>
+                  <div style="min-width:0">
+                    <div class="task-t">OONA-KFN-0380 · Referral follow-up</div>
+                    <div class="task-m" style="color:var(--serious);font-weight:500">Referred to facility 11 days ago — outcome unknown</div>
+                  </div>
+                  <span class="task-time">11:45</span>
+                </div>
+              </div>
+              <div class="p-tabs">
+                <div class="p-tab on">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2.5v3M13 2.5v3"/></svg>
+                  Today
+                </div>
+                <div class="p-tab">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="8" cy="7" r="3"/><path d="M2.5 17c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M15 6.5h3M16.5 5v3"/></svg>
+                  Participants
+                </div>
+                <div class="p-tab">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M10 3v10M6.5 9.5 10 13l3.5-3.5M4 16.5h12"/></svg>
+                  Sync
+                </div>
+                <div class="p-tab">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 10v-.5a7 7 0 0 1 14 0V10"/><rect x="2.6" y="10" width="3" height="5.5" rx="1.5"/><rect x="14.4" y="10" width="3" height="5.5" rx="1.5"/></svg>
+                  Record
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="cap-t">The day arrives before the connection does</div>
+          <div class="cap-s">
+            Assignments, participant records and instruments are already on the device. Overdue visits and
+            unresolved referrals are surfaced rather than buried in a list.
+          </div>
+        </div>
+
+        <!-- ═══ 2. interview in progress ═══ -->
+        <div class="ph-cap">
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="phone-status">
+                <span>10:02</span>
+                <span class="mla row gap-6">
+                  <svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l14 14M6.5 12.5a5 5 0 0 1 7 0M10 16h.01"/></svg>
+                  <span>81%</span>
+                </span>
+              </div>
+              <div class="p-head" style="border-bottom:1px solid var(--line);padding-bottom:12px">
+                <div class="row gap-8">
+                  <span class="mono" style="font-size:11px;font-weight:500">OONA-KFN-0418</span>
+                  <span class="chip chip-good mla">Consent on file</span>
+                </div>
+                <div class="p-sub" style="margin-top:4px">Month 6 visit · HPV-CG v4 · Kiswahili</div>
+                <div class="meter" style="margin-top:10px"><span style="width:37%"></span></div>
+                <div class="row" style="justify-content:space-between;margin-top:5px">
+                  <span class="small muted">Question 14 of 38</span>
+                  <span class="saved">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 6.4 4.6 9 10 3.4"/></svg>
+                    Saved 10:02
+                  </span>
+                </div>
+              </div>
+              <div class="p-body" style="padding-top:14px">
+                <div class="q-num">Question 14</div>
+                <div class="q" style="margin:6px 0 14px">
+                  Since our last visit, has a health worker recommended the HPV vaccine for your daughter?
+                  <div class="small muted" style="margin-top:5px;font-style:italic">
+                    Tangu tulipoonana mwisho, mtoa huduma ya afya amependekeza chanjo ya HPV kwa binti yako?
+                  </div>
+                </div>
+                <div class="opt sel"><span class="radio"></span>Yes, and they explained it</div>
+                <div class="opt"><span class="radio"></span>Yes, but only briefly</div>
+                <div class="opt"><span class="radio"></span>No</div>
+                <div class="opt"><span class="radio"></span>Don't know / can't recall</div>
+
+                <div class="branch">
+                  <div class="row gap-6" style="margin-bottom:7px">
+                    <span class="chip chip-primary">Branch opened</span>
+                    <span class="small muted">because Q14 = Yes</span>
+                  </div>
+                  <div class="q-num">Question 14a</div>
+                  <div class="q" style="margin:5px 0 9px;font-size:13px">Who made the recommendation?</div>
+                  <div class="opt" style="padding:9px 12px"><span class="radio"></span>Nurse at the facility</div>
+                  <div class="opt" style="padding:9px 12px"><span class="radio"></span>Community health worker</div>
+                  <div class="opt" style="padding:9px 12px"><span class="radio"></span>Doctor</div>
+                </div>
+              </div>
+              <div style="flex:none;padding:10px 14px 14px;border-top:1px solid var(--line);display:flex;gap:8px">
+                <button class="btn" style="flex:none">Back</button>
+                <button class="btn btn-primary" style="flex:1;justify-content:center">Next</button>
+                <button class="btn" style="flex:none" title="Add a voice note">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="7.5" y="2.5" width="5" height="9" rx="2.5"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="cap-t">Branching, validation and autosave, with no connection</div>
+          <div class="cap-s">
+            Skip logic and calculated variables run locally. The instrument is bilingual because the
+            interview is conducted in Kiswahili and analysed in English.
+          </div>
+        </div>
+
+        <!-- ═══ 3. sync queue ═══ -->
+        <div class="ph-cap">
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="phone-status">
+                <span>17:24</span>
+                <span class="mla row gap-6">
+                  <svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12.5a7 7 0 0 1 12 0M7 15a4 4 0 0 1 6 0M10 17.5h.01"/></svg>
+                  <span>62%</span>
+                </span>
+              </div>
+              <div style="display:flex;align-items:center;gap:9px;padding:9px 14px;background:var(--good-tint);border-bottom:1px solid var(--line);font-size:12px;color:var(--good);font-weight:500;flex:none">
+                <span class="pulse"></span>
+                Connection found — synchronising
+              </div>
+              <div class="p-head">
+                <div class="p-title">Sync</div>
+                <div class="p-sub">12 items queued · 43 collected today</div>
+                <div class="meter m-good" style="margin-top:12px"><span style="width:58%"></span></div>
+                <div class="row" style="justify-content:space-between;margin-top:5px">
+                  <span class="small muted">7 of 12 sent</span>
+                  <span class="small muted">est. 2 min on this signal</span>
+                </div>
+              </div>
+              <div class="p-body">
+                <div class="sq">
+                  <span class="sq-i" style="background:var(--good-tint);color:var(--good)">
+                    <svg width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 6.4 4.6 9 10 3.4"/></svg>
+                  </span>
+                  <div style="min-width:0;flex:1">
+                    <div class="sq-t">OONA-KFN-0392 · Month 3</div>
+                    <div class="sq-m">Received and confirmed by server · 17:22</div>
+                  </div>
+                </div>
+                <div class="sq">
+                  <span class="sq-i" style="background:var(--good-tint);color:var(--good)">
+                    <svg width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 6.4 4.6 9 10 3.4"/></svg>
+                  </span>
+                  <div style="min-width:0;flex:1">
+                    <div class="sq-t">OONA-KFN-0404 · Baseline</div>
+                    <div class="sq-m">Received and confirmed by server · 17:23</div>
+                  </div>
+                </div>
+                <div class="sq">
+                  <span class="sq-i" style="background:var(--primary-tint);color:var(--primary)">
+                    <svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 3v10M6.5 9.5 10 13l3.5-3.5"/></svg>
+                  </span>
+                  <div style="min-width:0;flex:1">
+                    <div class="sq-t">OONA-KFN-0418 · Month 6</div>
+                    <div class="sq-m" style="color:var(--primary)">Sending · 64%</div>
+                  </div>
+                </div>
+                <div class="sq">
+                  <span class="sq-i">
+                    <svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7.5" y="2.5" width="5" height="9" rx="2.5"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5"/></svg>
+                  </span>
+                  <div style="min-width:0;flex:1">
+                    <div class="sq-t">2 voice notes · 14 MB</div>
+                    <div class="sq-m">Waiting for Wi-Fi — will not use mobile data</div>
+                  </div>
+                </div>
+                <div class="sq">
+                  <span class="sq-i" style="background:var(--warn-tint);color:var(--warn)">
+                    <svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M10 4v7M10 14.5h.01"/></svg>
+                  </span>
+                  <div style="min-width:0;flex:1">
+                    <div class="sq-t">OONA-KFN-0377 · conflict</div>
+                    <div class="sq-m" style="color:var(--warn)">Edited on two devices — needs your decision</div>
+                  </div>
+                </div>
+                <div class="sq">
+                  <span class="sq-i" style="background:var(--good-tint);color:var(--good)">
+                    <svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="8" width="13" height="9" rx="2"/><path d="M6.8 8V5.8a3.2 3.2 0 0 1 6.4 0V8"/></svg>
+                  </span>
+                  <div style="min-width:0;flex:1">
+                    <div class="sq-t">1 consent signature</div>
+                    <div class="sq-m">Encrypted separately from the response data</div>
+                  </div>
+                </div>
+              </div>
+              <div style="flex:none;padding:11px 14px 14px;border-top:1px solid var(--line)">
+                <p class="small muted" style="margin:0 0 9px">
+                  Nothing is deleted from this device until the server confirms it has the record.
+                </p>
+                <button class="btn" style="width:100%;justify-content:center">Resolve 1 conflict</button>
+              </div>
+            </div>
+          </div>
+          <div class="cap-t">Synchronisation you can actually audit</div>
+          <div class="cap-s">
+            Sent is not the same as received. Conflicts are surfaced to a human rather than silently
+            resolved by last-write-wins, because a research record is not a chat message.
+          </div>
+        </div>
+      </div>
+
+      <hr class="hr" style="margin:0 0 26px">
+
+      <!-- ─────────────── supervisor view ─────────────── -->
+      <div class="page-head" style="margin-bottom:18px">
+        <div>
+          <h2 class="page-title" style="font-size:24px">Supervisor day view</h2>
+          <div class="page-sub"><span>Oona Field · Kilifi North · Tuesday 22 September</span></div>
+        </div>
+      </div>
+
+      <div class="sup-grid">
+        <div class="stack gap-16">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="ch-t">Field teams</div>
+                <div class="ch-s">6 teams · 18 field researchers · 12 community health workers</div>
+              </div>
+              <div class="ch-a"><button class="btn btn-sm">Rebalance workload</button></div>
+            </div>
+            <div class="card-pad" style="padding-top:12px">
+              <div class="team">
+                <div>
+                  <div style="font-weight:500">Team 1 — Mtwapa</div>
+                  <div class="small muted">4 researchers · 2 CHWs</div>
+                </div>
+                <div class="stack gap-4" style="min-width:132px">
+                  <div class="meter" style="margin:0"><span style="width:88%"></span></div>
+                  <span class="small muted num">22 / 25 visits</span>
+                </div>
+                <span class="dev"><i style="background:var(--good)"></i>6 synced</span>
+              </div>
+              <div class="team">
+                <div>
+                  <div style="font-weight:500">Team 2 — Kwale Town</div>
+                  <div class="small muted">3 researchers · 2 CHWs</div>
+                </div>
+                <div class="stack gap-4" style="min-width:132px">
+                  <div class="meter" style="margin:0"><span style="width:76%"></span></div>
+                  <span class="small muted num">19 / 25 visits</span>
+                </div>
+                <span class="dev"><i style="background:var(--good)"></i>5 synced</span>
+              </div>
+              <div class="team">
+                <div>
+                  <div style="font-weight:500">Team 3 — Kilifi North</div>
+                  <div class="small muted">3 researchers · 3 CHWs · <span style="color:var(--warn)">2 overdue, 1 referral open</span></div>
+                </div>
+                <div class="stack gap-4" style="min-width:132px">
+                  <div class="meter m-warn" style="margin:0"><span style="width:52%"></span></div>
+                  <span class="small muted num">13 / 25 visits</span>
+                </div>
+                <span class="dev"><i style="background:var(--warn)"></i>4 of 6 synced</span>
+              </div>
+              <div class="team">
+                <div>
+                  <div style="font-weight:500">Team 4 — Kilifi North (Ganze)</div>
+                  <div class="small muted">2 researchers · 2 CHWs</div>
+                </div>
+                <div class="stack gap-4" style="min-width:132px">
+                  <div class="meter" style="margin:0"><span style="width:81%"></span></div>
+                  <span class="small muted num">17 / 21 visits</span>
+                </div>
+                <span class="dev"><i style="background:var(--good)"></i>4 synced</span>
+              </div>
+              <div class="team">
+                <div>
+                  <div style="font-weight:500">Team 5 — Msambweni</div>
+                  <div class="small muted">3 researchers · 2 CHWs</div>
+                </div>
+                <div class="stack gap-4" style="min-width:132px">
+                  <div class="meter" style="margin:0"><span style="width:92%"></span></div>
+                  <span class="small muted num">23 / 25 visits</span>
+                </div>
+                <span class="dev"><i style="background:var(--good)"></i>6 synced</span>
+              </div>
+              <div class="team">
+                <div>
+                  <div style="font-weight:500">Team 6 — Msambweni (coastal)</div>
+                  <div class="small muted">3 researchers · 1 CHW · <span style="color:var(--ink-3)">device offline since 09:12</span></div>
+                </div>
+                <div class="stack gap-4" style="min-width:132px">
+                  <div class="meter" style="margin:0"><span style="width:100%;background:var(--ink-4)"></span></div>
+                  <span class="small muted num">unknown — offline</span>
+                </div>
+                <span class="dev"><i style="background:var(--ink-4)"></i>1 not synced</span>
+              </div>
+            </div>
+            <div class="card-foot">
+              <span>A device that has not synchronised is reported as unknown, never as zero.</span>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="ch-t">Interviews completed per day</div>
+                <div class="ch-s">Last 21 days across all sites · weekends shown in grey</div>
+              </div>
+            </div>
+            <div class="card-pad">
+              <div class="viz" id="daily"></div>
+            </div>
+          </section>
+        </div>
+
+        <div class="stack gap-16">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="ch-t">Needs a decision today</div>
+                <div class="ch-s">Raised by Oona Rules, routed to a person</div>
+              </div>
+            </div>
+            <div class="card-pad stack gap-10">
+              <div class="row gap-10" style="align-items:flex-start">
+                <span class="chip chip-serious" style="flex:none">4</span>
+                <div><b style="font-weight:550">Unresolved referrals</b>
+                  <div class="small muted">Referred to a facility more than 7 days ago with no recorded outcome.</div></div>
+              </div>
+              <div class="row gap-10" style="align-items:flex-start">
+                <span class="chip chip-warn" style="flex:none">8</span>
+                <div><b style="font-weight:550">Overdue visits</b>
+                  <div class="small muted">Outside the protocol window. 5 are second attempts.</div></div>
+              </div>
+              <div class="row gap-10" style="align-items:flex-start">
+                <span class="chip chip-warn" style="flex:none">6</span>
+                <div><b style="font-weight:550">Missing consent confirmation</b>
+                  <div class="small muted">Records held back from the analysis dataset until resolved.</div></div>
+              </div>
+              <div class="row gap-10" style="align-items:flex-start">
+                <span class="chip" style="flex:none">3</span>
+                <div><b style="font-weight:550">Devices not synchronised</b>
+                  <div class="small muted">Longest: 2 days 4 hours. All three are in low-coverage areas.</div></div>
+              </div>
+              <div class="row gap-10" style="align-items:flex-start">
+                <span class="chip" style="flex:none">1</span>
+                <div><b style="font-weight:550">Sync conflict</b>
+                  <div class="small muted">OONA-KFN-0377 edited on two devices. Both versions preserved.</div></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="ch-t">Community health worker tasks</div>
+                <div class="ch-s">Lightweight workflows, not the full research app</div>
+              </div>
+            </div>
+            <div class="card-pad stack gap-10">
+              <div class="row gap-10">
+                <span class="chip chip-clay" style="min-width:96px">WhatsApp</span>
+                <div style="flex:1">
+                  <div style="font-weight:500;font-size:12.5px">27 follow-up reminders due</div>
+                  <div class="small muted">Sent only to participants who consented to this channel</div>
+                </div>
+              </div>
+              <div class="row gap-10">
+                <span class="chip" style="min-width:96px">Task list</span>
+                <div style="flex:1">
+                  <div style="font-weight:500;font-size:12.5px">14 home visits assigned</div>
+                  <div class="small muted">Generated by a rule when a visit passes its window</div>
+                </div>
+              </div>
+              <div class="row gap-10">
+                <span class="chip" style="min-width:96px">SMS</span>
+                <div style="flex:1">
+                  <div style="font-weight:500;font-size:12.5px">9 appointment reminders</div>
+                  <div class="small muted">For participants without a smartphone</div>
+                </div>
+              </div>
+              <p class="small muted" style="margin:4px 0 0">
+                A CHW can complete a task, confirm a referral outcome or flag a concern without ever opening
+                the research application. The response still lands on the same longitudinal record.
+              </p>
+            </div>
+            <div class="card-foot">
+              <a href="05-participant-journey.html" style="font-weight:500">See how this lands on a participant record →</a>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="ch-t">What is not in this prototype</div>
+              </div>
+            </div>
+            <div class="card-pad">
+              <p class="small" style="color:var(--ink-2);margin:0">
+                These screens are static. There is no real device, no encrypted store, no background sync
+                worker, no conflict-resolution engine and no messaging integration behind them. The scope
+                document specifies each of those as Foundation-phase engineering, because the behaviour
+                shown here cannot be added to a platform later — it has to be designed in from the start.
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px 18px;font-size:11.5px;color:var(--ink-3);border-top:1px solid var(--line);margin-top:22px;padding-top:14px">
+        <span>Instrument <b class="mono">HPV-CG v4</b></span>
+        <span>App build <b class="mono">collect-0.9.2</b></span>
+        <span>36 devices enrolled</span>
+        <span class="concept-flag">Concept prototype · synthetic data</span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="assets/shell.js"></script>
+<script src="assets/oona.js"></script>
+<script>
+/* 21 days of completed interviews. Weekends are dimmed rather than removed so
+   the weekly rhythm of fieldwork stays visible. */
+const DAILY = [64,71,68,79,73,22,0, 70,76,72,84,78,26,0, 68,82,74,88,76,24,0];
+const LABELS = DAILY.map((_, i) => {
+  const d = new Date(2026, 8, 2 + i);
+  return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+});
+Oona.sparkBars(document.getElementById('daily'), {
+  height: 96, unit: 'interviews', values: DAILY, labels: LABELS,
+  colorFor: (i, d) => (d === 0 ? '--surface-4' : (i % 7 === 5 ? '--seq-300' : '--seq-500')),
+  aria: 'Interviews completed per day over 21 days, showing a consistent weekday rhythm with reduced Saturday activity and no Sunday fieldwork.'
+});
+</script>
+</body>
+</html>

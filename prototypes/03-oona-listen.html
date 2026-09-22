@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oona Listen — IDI workspace</title>
+<meta name="description" content="Oona concept prototype: multilingual qualitative research workspace with traceable coding.">
+<link rel="stylesheet" href="assets/oona.css">
+<style>
+  .ls-grid { display: grid; grid-template-columns: 252px minmax(0,1fr) 316px; gap: 16px; align-items: start; }
+  @media (max-width: 1400px) { .ls-grid { grid-template-columns: 232px minmax(0,1fr); } .ls-rail { grid-column: 1 / -1; } }
+  @media (max-width: 900px)  { .ls-grid { grid-template-columns: 1fr; } }
+
+  /* ── pipeline ── */
+  .pipe { display: grid; grid-template-columns: repeat(9, 1fr); border: 1px solid var(--line);
+          border-radius: var(--r-lg); overflow: hidden; background: var(--surface); margin-bottom: 18px; }
+  .pipe-s { padding: 11px 10px 12px 14px; position: relative; min-width: 0;
+            border-left: 1px solid var(--line-faint); }
+  .pipe-s:first-child { border-left: 0; }
+  .pipe-n { font-size: 11px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+  @media (max-width: 1240px) { .pipe { grid-template-columns: repeat(5, 1fr); }
+    .pipe-s:nth-child(5n+1) { border-left: 0; }
+    .pipe-s:nth-child(n+6) { border-top: 1px solid var(--line-faint); } }
+  @media (max-width: 760px) { .pipe { grid-template-columns: repeat(3, 1fr); }
+    .pipe-s:nth-child(5n+1) { border-left: 1px solid var(--line-faint); }
+    .pipe-s:nth-child(3n+1) { border-left: 0; }
+    .pipe-s:nth-child(n+4) { border-top: 1px solid var(--line-faint); } }
+  .pipe-m { font-size: 10px; color: var(--ink-3); margin-top: 1px; }
+  .pipe-ico { width: 15px; height: 15px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 6px; }
+  .pipe-s.done .pipe-ico { background: var(--primary); color: #fff; }
+  .pipe-s.active .pipe-ico { background: var(--intel); color: #fff; box-shadow: 0 0 0 3px var(--intel-tint); }
+  .pipe-s.todo .pipe-ico { background: var(--surface-4); color: var(--ink-3); }
+  .pipe-s.todo .pipe-n { color: var(--ink-3); font-weight: 500; }
+
+  /* ── interview list ── */
+  .iv { display: block; width: 100%; text-align: left; background: transparent; border: 0; border-radius: var(--r-sm);
+        padding: 9px 10px; }
+  .iv:hover { background: var(--surface-2); }
+  .iv[aria-current="true"] { background: var(--primary-tint); }
+  .iv-id { font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--ink); }
+  .iv-m { font-size: 11px; color: var(--ink-3); margin-top: 1px; }
+  .iv-row { display: flex; align-items: center; gap: 6px; margin-top: 5px; }
+
+  /* ── waveform ── */
+  .wave { position: relative; height: 58px; cursor: pointer; }
+  .wave svg { display: block; width: 100%; height: 58px; }
+  .play { width: 40px; height: 40px; border-radius: 50%; background: var(--primary); color: #fff; border: 0;
+          display: grid; place-items: center; flex: none; box-shadow: var(--shadow-2); }
+  .play:hover { background: var(--primary-hover); }
+
+  /* ── transcript ── */
+  .turn { display: grid; grid-template-columns: 74px 1fr; gap: 0 14px; padding: 11px 0; }
+  .turn + .turn { border-top: 1px solid var(--line-faint); }
+  .turn:hover { background: var(--surface-2); }
+  .turn-meta { text-align: right; }
+  .turn-time { font-family: var(--mono); font-size: 10.5px; color: var(--ink-4); }
+  .turn-spk { font-size: 10.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; margin-top: 2px; }
+  .spk-i { color: var(--ink-3); }
+  .spk-p { color: var(--primary); }
+  .spk-p2 { color: var(--series-5); }
+  .turn-orig { font-size: 13.5px; color: var(--ink); line-height: 1.62; }
+  .turn-tr { font-size: 12.5px; color: var(--ink-3); line-height: 1.55; margin-top: 5px; font-style: italic; }
+  body[data-lang="en"] .turn-orig { color: var(--ink-3); font-size: 12.5px; font-style: italic; order: 2; margin-top: 5px; line-height: 1.55; }
+  body[data-lang="en"] .turn-tr { color: var(--ink); font-size: 13.5px; font-style: normal; order: 1; margin-top: 0; line-height: 1.62; }
+  body[data-lang="en"] .turn-body { display: flex; flex-direction: column; }
+  body[data-lang="orig"] .turn-body { display: flex; flex-direction: column; }
+
+  mark.c { background: transparent; color: inherit; border-bottom: 2px solid; padding-bottom: 1px; cursor: help; }
+  mark.c-silence { border-color: var(--series-2); background: color-mix(in srgb, var(--series-2) 11%, transparent); }
+  mark.c-travel  { border-color: var(--series-4); background: color-mix(in srgb, var(--series-4) 11%, transparent); }
+  mark.c-fert    { border-color: var(--series-5); background: color-mix(in srgb, var(--series-5) 11%, transparent); }
+  mark.c-stock   { border-color: var(--series-3); background: color-mix(in srgb, var(--series-3) 11%, transparent); }
+  .redact { background: var(--surface-4); color: var(--ink-3); border-radius: 3px; padding: 0 5px;
+            font-size: .88em; font-weight: 500; letter-spacing: .02em; }
+
+  /* ── codebook ── */
+  .code { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line-faint); }
+  .code:last-child { border-bottom: 0; }
+  .code i { width: 9px; height: 9px; border-radius: 2.5px; flex: none; }
+  .code-n { font-size: 12.5px; color: var(--ink); font-weight: 450; }
+  .code-c { margin-left: auto; font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+  .sugg { background: var(--intel-tint); border: 1px solid var(--intel-tint-2); border-radius: var(--r); padding: 11px 13px; }
+
+  /* ── cross-interview matrix ── */
+  .mx { width: 100%; border-collapse: separate; border-spacing: 2px; font-size: 11px; }
+  .mx th { font-weight: 500; color: var(--ink-3); font-size: 10px; padding: 0 2px 4px; text-align: center; }
+  .mx th.rh { text-align: left; white-space: nowrap; padding-right: 8px; }
+  .mx td { text-align: center; border-radius: 4px; padding: 6px 2px; color: var(--ink); font-variant-numeric: tabular-nums;
+           font-weight: 500; }
+</style>
+</head>
+<body data-lang="both">
+<div class="app">
+  <main class="main" data-shell="listen"
+        data-crumbs="HPV Vaccine Acceptance &amp; Access|Listen|IDI-027"
+        data-actions='<button class="btn btn-sm">Cross-interview analysis</button><button class="btn btn-sm btn-primary">Mark review complete</button>'>
+
+    <div class="page">
+
+      <div class="page-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:6px">In-depth interview · IDI-027</div>
+          <h1 class="page-title">Caregiver, 34 · Kilifi North</h1>
+          <div class="page-sub">
+            <span>Recorded 14 September 2026 · 38 min 04 s</span>
+            <span class="muted">·</span>
+            <span>Kiswahili (Coastal)</span>
+            <span class="muted">·</span>
+            <span>Interviewer <b style="font-weight:500;color:var(--ink-2)">J. Mwakio</b></span>
+            <span class="muted">·</span>
+            <span class="chip chip-good">Consent on file · audio retention 24 months</span>
+          </div>
+        </div>
+        <div class="page-head-aside">
+          <div class="row gap-4" style="background:var(--surface-3);border-radius:var(--r-sm);padding:3px">
+            <button class="btn btn-sm btn-ghost" onclick="setLang('orig')" id="b-orig">Kiswahili</button>
+            <button class="btn btn-sm btn-ghost" onclick="setLang('en')" id="b-en">English</button>
+            <button class="btn btn-sm" onclick="setLang('both')" id="b-both">Both</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─────────────── the qualitative pipeline ─────────────── -->
+      <div class="pipe">
+        <div class="pipe-s done">
+          <div class="pipe-ico"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 6.4 4.6 9 10 3.4"/></svg></div>
+          <div class="pipe-n">Record / upload</div><div class="pipe-m">Offline on device</div>
+        </div>
+        <div class="pipe-s done">
+          <div class="pipe-ico"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 6.4 4.6 9 10 3.4"/></svg></div>
+          <div class="pipe-n">Transcription</div><div class="pipe-m">AI · Kiswahili</div>
+        </div>
+        <div class="pipe-s done">
+          <div class="pipe-ico"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 6.4 4.6 9 10 3.4"/></svg></div>
+          <div class="pipe-n">Speaker separation</div><div class="pipe-m">2 speakers</div>
+        </div>
+        <div class="pipe-s done">
+          <div class="pipe-ico"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 6.4 4.6 9 10 3.4"/></svg></div>
+          <div class="pipe-n">Translation</div><div class="pipe-m">Original preserved</div>
+        </div>
+        <div class="pipe-s done">
+          <div class="pipe-ico"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 6.4 4.6 9 10 3.4"/></svg></div>
+          <div class="pipe-n">Redaction</div><div class="pipe-m">7 identifiers</div>
+        </div>
+        <div class="pipe-s active">
+          <div class="pipe-ico"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 2v4l2.4 2"/></svg></div>
+          <div class="pipe-n">Human review</div><div class="pipe-m">In progress · 68%</div>
+        </div>
+        <div class="pipe-s active">
+          <div class="pipe-ico"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 2v4l2.4 2"/></svg></div>
+          <div class="pipe-n">Coding</div><div class="pipe-m">14 applied · 3 to review</div>
+        </div>
+        <div class="pipe-s todo">
+          <div class="pipe-ico"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="6" r="2.4"/></svg></div>
+          <div class="pipe-n">Themes</div><div class="pipe-m">Awaiting coding</div>
+        </div>
+        <div class="pipe-s todo">
+          <div class="pipe-ico"><svg width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="6" r="2.4"/></svg></div>
+          <div class="pipe-n">Cross-interview</div><div class="pipe-m">38 of 46 ready</div>
+        </div>
+      </div>
+
+      <div class="ls-grid">
+
+        <!-- ══════════════ LEFT: interview library ══════════════ -->
+        <aside class="card">
+          <div class="card-head">
+            <div>
+              <div class="ch-t">Interviews</div>
+              <div class="ch-s">31 IDI · 15 FGD</div>
+            </div>
+          </div>
+          <div class="card-pad" style="padding:12px 10px">
+            <div class="row gap-4 wrap" style="padding:0 4px 10px">
+              <span class="chip chip-primary">Kilifi North</span>
+              <span class="chip chip-outline">All sites</span>
+            </div>
+            <button class="iv" aria-current="true">
+              <div class="iv-id">IDI-027</div>
+              <div class="iv-m">Caregiver, 34 · accepted: no</div>
+              <div class="iv-row"><span class="chip chip-warn">Reviewing</span><span class="small muted">38:04</span></div>
+            </button>
+            <button class="iv">
+              <div class="iv-id">IDI-031</div>
+              <div class="iv-m">Caregiver, 29 · accepted: no</div>
+              <div class="iv-row"><span class="chip chip-good">Coded</span><span class="small muted">41:17</span></div>
+            </button>
+            <button class="iv">
+              <div class="iv-id">IDI-033</div>
+              <div class="iv-m">Caregiver, 41 · accepted: yes</div>
+              <div class="iv-row"><span class="chip chip-good">Coded</span><span class="small muted">29:52</span></div>
+            </button>
+            <button class="iv">
+              <div class="iv-id">FGD-009</div>
+              <div class="iv-m">8 caregivers · mixed</div>
+              <div class="iv-row"><span class="chip chip-good">Coded</span><span class="small muted">1:12:40</span></div>
+            </button>
+            <button class="iv">
+              <div class="iv-id">IDI-035</div>
+              <div class="iv-m">CHW, 26 · provider view</div>
+              <div class="iv-row"><span class="chip">Transcribed</span><span class="small muted">33:08</span></div>
+            </button>
+            <button class="iv">
+              <div class="iv-id">IDI-036</div>
+              <div class="iv-m">Nurse-in-charge, 38</div>
+              <div class="iv-row"><span class="chip chip-intel">Uploading</span><span class="small muted">—</span></div>
+            </button>
+          </div>
+          <div class="card-foot">
+            <span>2 recordings queued on 1 offline device</span>
+          </div>
+        </aside>
+
+        <!-- ══════════════ CENTER: transcript ══════════════ -->
+        <div class="stack gap-16">
+
+          <!-- audio -->
+          <section class="card">
+            <div class="card-pad" style="padding:16px 20px">
+              <div class="row gap-16">
+                <button class="play" aria-label="Play recording">
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6 13 8l-8.5 5.4z"/></svg>
+                </button>
+                <div style="flex:1;min-width:0">
+                  <div class="wave viz" id="wave"></div>
+                  <div class="row" style="justify-content:space-between;margin-top:2px">
+                    <span class="mono small muted">14:22</span>
+                    <span class="small muted">Tap the waveform to move to that moment in the recording</span>
+                    <span class="mono small muted">38:04</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-foot">
+              <span class="chip chip-primary">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5 8 14l8-8.5"/></svg>
+                Original audio retained
+              </span>
+              <span>Every coded excerpt links back to this recording at its timestamp</span>
+              <span class="mla small muted">Speaker separation confidence 0.94</span>
+            </div>
+          </section>
+
+          <!-- transcript -->
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="ch-t">Transcript</div>
+                <div class="ch-s">Kiswahili as spoken, with English translation · 7 identifiers automatically redacted</div>
+              </div>
+              <div class="ch-a row gap-6">
+                <span class="chip chip-outline">Jump to 14:22</span>
+                <button class="btn btn-sm btn-ghost">Edit</button>
+              </div>
+            </div>
+            <div class="card-pad" style="padding:8px 20px 16px">
+
+              <div class="turn">
+                <div class="turn-meta"><div class="turn-time">13:58</div><div class="turn-spk spk-i">Interviewer</div></div>
+                <div class="turn-body">
+                  <div class="turn-orig">Naomba unieleze, ulipomchukua mwanao kwenda kliniki, nini kilitokea?</div>
+                  <div class="turn-tr">Please tell me — when you took your daughter to the clinic, what happened?</div>
+                </div>
+              </div>
+
+              <div class="turn" style="background:var(--warn-tint)">
+                <div class="turn-meta"><div class="turn-time">14:22</div><div class="turn-spk spk-p">Participant</div></div>
+                <div class="turn-body">
+                  <div class="turn-orig">
+                    Nilimpeleka kliniki ya <span class="redact">FACILITY</span> mara tatu kwa kupima maendeleo.
+                    <mark class="c c-silence" title="Code: PROVIDER-SILENCE">Hakuna mtu aliyesema kitu kuhusu chanjo hii.</mark>
+                    Nilisikia tu kutoka kwa jirani, <span class="redact">NAME</span>.
+                  </div>
+                  <div class="turn-tr">
+                    I took her to the <span class="redact">FACILITY</span> clinic three times for growth checks.
+                    <mark class="c c-silence" title="Code: PROVIDER-SILENCE">Nobody said anything about this vaccine.</mark>
+                    I only heard about it from the neighbour, <span class="redact">NAME</span>.
+                  </div>
+                </div>
+              </div>
+
+              <div class="turn">
+                <div class="turn-meta"><div class="turn-time">15:06</div><div class="turn-spk spk-i">Interviewer</div></div>
+                <div class="turn-body">
+                  <div class="turn-orig">Ulipojua kuhusu chanjo, ulifikiria nini?</div>
+                  <div class="turn-tr">When you learned about the vaccine, what did you think?</div>
+                </div>
+              </div>
+
+              <div class="turn">
+                <div class="turn-meta"><div class="turn-time">15:19</div><div class="turn-spk spk-p">Participant</div></div>
+                <div class="turn-body">
+                  <div class="turn-orig">
+                    Nilitaka kujua zaidi. Lakini
+                    <mark class="c c-travel" title="Code: TRAVEL-COST">kwenda hospitali kubwa ni siku nzima. Siku nzima ni pesa.</mark>
+                    Nina watoto wengine watatu.
+                  </div>
+                  <div class="turn-tr">
+                    I wanted to know more. But
+                    <mark class="c c-travel" title="Code: TRAVEL-COST">going to the big hospital is a whole day. A whole day is money.</mark>
+                    I have three other children.
+                  </div>
+                </div>
+              </div>
+
+              <div class="turn">
+                <div class="turn-meta"><div class="turn-time">16:44</div><div class="turn-spk spk-p">Participant</div></div>
+                <div class="turn-body">
+                  <div class="turn-orig">
+                    Na wengine wanasema
+                    <mark class="c c-fert" title="Code: FERTILITY-CONCERN">chanjo hii inaweza kuathiri uwezo wake wa kupata watoto baadaye.</mark>
+                    Mimi sijui. Ndio maana nataka mtu wa kliniki aniambie.
+                  </div>
+                  <div class="turn-tr">
+                    And some people say
+                    <mark class="c c-fert" title="Code: FERTILITY-CONCERN">this vaccine can affect her ability to have children later.</mark>
+                    I don't know. That is why I want someone from the clinic to tell me.
+                  </div>
+                </div>
+              </div>
+
+              <div class="turn">
+                <div class="turn-meta"><div class="turn-time">18:02</div><div class="turn-spk spk-i">Interviewer</div></div>
+                <div class="turn-body">
+                  <div class="turn-orig">Ulipofika kliniki mara ya nne, ilikuwaje?</div>
+                  <div class="turn-tr">And the fourth time you went to the clinic — how was it?</div>
+                </div>
+              </div>
+
+              <div class="turn">
+                <div class="turn-meta"><div class="turn-time">18:11</div><div class="turn-spk spk-p">Participant</div></div>
+                <div class="turn-body">
+                  <div class="turn-orig">
+                    <mark class="c c-stock" title="Code: STOCKOUT">Waliniambia dawa haipo, nirudi wiki ijayo.</mark>
+                    Nilirudi. Wakasema bado haipo. Baada ya hapo sikurudi.
+                  </div>
+                  <div class="turn-tr">
+                    <mark class="c c-stock" title="Code: STOCKOUT">They told me the vaccine was not there, and I should come back next week.</mark>
+                    I came back. They said it still was not there. After that I did not go back.
+                  </div>
+                </div>
+              </div>
+
+              <div class="turn">
+                <div class="turn-meta"><div class="turn-time">19:30</div><div class="turn-spk spk-i">Interviewer</div></div>
+                <div class="turn-body">
+                  <div class="turn-orig">Kama muuguzi angekuambia moja kwa moja, ungefanya nini?</div>
+                  <div class="turn-tr">If a nurse had told you directly, what would you have done?</div>
+                </div>
+              </div>
+
+              <div class="turn">
+                <div class="turn-meta"><div class="turn-time">19:41</div><div class="turn-spk spk-p">Participant</div></div>
+                <div class="turn-body">
+                  <div class="turn-orig">
+                    <mark class="c c-silence" title="Code: PROVIDER-SILENCE">Ningekubali. Kama muuguzi anasema ni salama, ninaamini muuguzi.</mark>
+                    Shida ni hakuna aliyesema.
+                  </div>
+                  <div class="turn-tr">
+                    <mark class="c c-silence" title="Code: PROVIDER-SILENCE">I would have agreed. If a nurse says it is safe, I trust the nurse.</mark>
+                    The problem is that nobody said.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-foot">
+              <span>Showing 14:00 – 20:00 of 38:04</span>
+              <button class="btn btn-sm btn-ghost mla">Show full transcript</button>
+            </div>
+          </section>
+
+          <!-- Where this interview is used -->
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="ch-t">Where this interview is used</div>
+                <div class="ch-s">Qualitative evidence flows into analysis rather than sitting beside it</div>
+              </div>
+            </div>
+            <div class="card-pad stack gap-10">
+              <a class="pattern" href="02-oona-intelligence-investigate.html">
+                <div class="pattern-t">
+                  INV-0142 · Why is acceptance lower in Kilifi North?
+                  <svg class="arrow" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10h11M11 6l4 4-4 4"/></svg>
+                </div>
+                <div class="pattern-s">Two excerpts from this interview are cited in the qualitative evidence section</div>
+              </a>
+              <div class="row gap-8 wrap">
+                <span class="chip chip-outline">Theme: Provider silence</span>
+                <span class="chip chip-outline">Theme: Travel cost and time</span>
+                <span class="chip chip-outline">Theme: Stock availability</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ══════════════ RIGHT: codebook & themes ══════════════ -->
+        <div class="ls-rail stack gap-16">
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="ch-t">Codes in this interview</div>
+                <div class="ch-s">14 applied · researcher-confirmed</div>
+              </div>
+            </div>
+            <div class="card-pad" style="padding-top:12px">
+              <div class="code"><i style="background:var(--series-2)"></i><span class="code-n">PROVIDER-SILENCE</span><span class="code-c">4</span></div>
+              <div class="code"><i style="background:var(--series-4)"></i><span class="code-n">TRAVEL-COST</span><span class="code-c">3</span></div>
+              <div class="code"><i style="background:var(--series-5)"></i><span class="code-n">FERTILITY-CONCERN</span><span class="code-c">2</span></div>
+              <div class="code"><i style="background:var(--series-3)"></i><span class="code-n">STOCKOUT</span><span class="code-c">2</span></div>
+              <div class="code"><i style="background:var(--series-1)"></i><span class="code-n">TRUST-IN-NURSE</span><span class="code-c">2</span></div>
+              <div class="code"><i style="background:var(--series-6)"></i><span class="code-n">PEER-INFORMATION</span><span class="code-c">1</span></div>
+            </div>
+            <div class="card-foot">
+              <button class="btn btn-sm btn-ghost">Open codebook (31 codes)</button>
+            </div>
+          </section>
+
+          <!-- AI suggestions, explicitly awaiting human validation -->
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="ch-t">Oona suggests 3 codes</div>
+                <div class="ch-s">Nothing is applied until a researcher accepts it</div>
+              </div>
+            </div>
+            <div class="card-pad stack gap-10">
+              <div class="sugg">
+                <div class="row gap-8">
+                  <span class="chip chip-intel">New code</span>
+                  <span class="small muted mla">confidence 0.81</span>
+                </div>
+                <div style="font-weight:550;font-size:12.5px;margin-top:7px">OPPORTUNITY-MISSED</div>
+                <p class="small" style="margin:4px 0 0;color:var(--ink-2)">
+                  Three clinical contacts occurred without the vaccine being offered. Distinct from
+                  PROVIDER-SILENCE because it describes a system event, not a belief.
+                </p>
+                <div class="row gap-6" style="margin-top:9px">
+                  <button class="btn btn-sm btn-primary">Accept</button>
+                  <button class="btn btn-sm">Merge</button>
+                  <button class="btn btn-sm btn-ghost">Reject</button>
+                </div>
+              </div>
+              <div class="sugg">
+                <div class="row gap-8">
+                  <span class="chip chip-intel">Extend</span>
+                  <span class="small muted mla">confidence 0.74</span>
+                </div>
+                <div style="font-weight:550;font-size:12.5px;margin-top:7px">TRAVEL-COST at 15:19</div>
+                <p class="small" style="margin:4px 0 0;color:var(--ink-2)">
+                  Participant frames distance as forgone income rather than fare. Consider adding the
+                  sub-code TRAVEL-COST/OPPORTUNITY.
+                </p>
+                <div class="row gap-6" style="margin-top:9px">
+                  <button class="btn btn-sm btn-primary">Accept</button>
+                  <button class="btn btn-sm btn-ghost">Reject</button>
+                </div>
+              </div>
+              <div class="sugg">
+                <div class="row gap-8">
+                  <span class="chip chip-warn">Check</span>
+                  <span class="small muted mla">confidence 0.52</span>
+                </div>
+                <div style="font-weight:550;font-size:12.5px;margin-top:7px">Possible translation drift at 16:44</div>
+                <p class="small" style="margin:4px 0 0;color:var(--ink-2)">
+                  “uwezo wake wa kupata watoto” was rendered as “ability to have children”. A researcher
+                  should confirm this carries the intended meaning before the excerpt is quoted.
+                </p>
+                <div class="row gap-6" style="margin-top:9px">
+                  <button class="btn btn-sm">Review translation</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Cross-interview -->
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="ch-t">Theme prevalence by site</div>
+                <div class="ch-s">Share of interviews in which the theme appears</div>
+              </div>
+            </div>
+            <div class="card-pad" style="padding-top:14px">
+              <table class="mx">
+                <thead>
+                  <tr><th class="rh">Theme</th><th>Mtw</th><th>Kwa</th><th>Msa</th><th>KfN</th></tr>
+                </thead>
+                <tbody id="mx-body"></tbody>
+              </table>
+              <p class="small muted" style="margin:12px 0 0">
+                Darker means the theme appears in a larger share of that site's interviews.
+                Provider silence and stock availability are concentrated at Kilifi North;
+                fertility concern is not.
+              </p>
+            </div>
+            <div class="card-foot">
+              <a href="02-oona-intelligence-investigate.html" style="font-weight:500">Used in INV-0142 →</a>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><div><div class="ch-t">Privacy on this record</div></div></div>
+            <div class="card-pad">
+              <dl class="kv">
+                <dt>Consent</dt><dd>Recorded, audio + quotation</dd>
+                <dt>Identifiers</dt><dd>7 auto-redacted, 1 confirmed by reviewer</dd>
+                <dt>Audio retention</dt><dd>24 months from recording</dd>
+                <dt>Quotation</dt><dd>Permitted, de-identified only</dd>
+                <dt>Access</dt><dd>Qualitative team (4) + PI</dd>
+                <dt>Audio leaves device</dt><dd>Encrypted, on Wi-Fi only</dd>
+              </dl>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px 18px;font-size:11.5px;color:var(--ink-3);border-top:1px solid var(--line);margin-top:22px;padding-top:14px">
+        <span>Transcript <b class="mono">IDI-027 v3</b></span>
+        <span>Translation <b class="mono">auto + reviewed</b></span>
+        <span>Codebook <b class="mono">HPV-QUAL v2</b></span>
+        <span class="concept-flag">Concept prototype · synthetic transcript · illustrative translation</span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="assets/shell.js"></script>
+<script src="assets/oona.js"></script>
+<script>
+/* ── language view ─────────────────────────────────────────────────────── */
+function setLang(m) {
+  document.body.setAttribute('data-lang', m);
+  ['orig','en','both'].forEach(k => {
+    const b = document.getElementById('b-' + k);
+    b.className = 'btn btn-sm' + (k === m ? '' : ' btn-ghost');
+  });
+  document.querySelectorAll('.turn-orig').forEach(e => e.style.display = (m === 'en' ? 'none' : ''));
+  document.querySelectorAll('.turn-tr').forEach(e => e.style.display = (m === 'orig' ? 'none' : ''));
+}
+
+/* ── waveform ──────────────────────────────────────────────────────────── */
+(function () {
+  const host = document.getElementById('wave');
+  const W = 1000, H = 58, n = 168, bw = W / n;
+  const NSU = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NSU, 'svg');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', 'Audio waveform, 38 minutes. Playhead at 14 minutes 22 seconds.');
+
+  /* Deterministic pseudo-waveform: speech-like envelope with pauses so the
+     shape reads as conversation rather than noise. */
+  let seed = 7;
+  const rnd = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+  const playhead = Math.round(n * (14 * 60 + 22) / (38 * 60 + 4));
+
+  for (let i = 0; i < n; i++) {
+    const env = 0.35 + 0.65 * Math.abs(Math.sin(i / 7.5)) * (rnd() * 0.6 + 0.55);
+    const pause = (i % 23 === 0 || i % 31 === 0) ? 0.14 : 1;
+    const h = Math.max(2, env * pause * (H - 6));
+    const r = document.createElementNS(NSU, 'rect');
+    r.setAttribute('x', (i * bw + 0.6).toFixed(2));
+    r.setAttribute('width', Math.max(1, bw - 1.2).toFixed(2));
+    r.setAttribute('y', ((H - h) / 2).toFixed(2));
+    r.setAttribute('height', h.toFixed(2));
+    r.setAttribute('rx', 1);
+    r.setAttribute('fill', i <= playhead ? 'var(--primary)' : 'var(--surface-4)');
+    svg.appendChild(r);
+  }
+  const ph = document.createElementNS(NSU, 'rect');
+  ph.setAttribute('x', playhead * bw); ph.setAttribute('y', 0);
+  ph.setAttribute('width', 2); ph.setAttribute('height', H);
+  ph.setAttribute('fill', 'var(--clay)');
+  svg.appendChild(ph);
+  host.appendChild(svg);
+})();
+
+/* ── theme × site matrix (sequential single hue — never a rainbow) ─────── */
+(function () {
+  const THEMES = [
+    { t: 'Provider silence',   v: [0.27, 0.31, 0.22, 0.64] },
+    { t: 'Travel cost / time', v: [0.30, 0.38, 0.25, 0.57] },
+    { t: 'Fertility concern',  v: [0.38, 0.44, 0.33, 0.43] },
+    { t: 'Stock availability', v: [0.11, 0.15, 0.08, 0.36] },
+    { t: 'Trust in nurse',     v: [0.61, 0.58, 0.66, 0.50] }
+  ];
+  const STEPS = ['--seq-100','--seq-200','--seq-300','--seq-400','--seq-500','--seq-600','--seq-700'];
+  const body = document.getElementById('mx-body');
+  body.innerHTML = THEMES.map(r => `
+    <tr>
+      <th class="rh">${r.t}</th>
+      ${r.v.map(v => {
+        const s = Math.min(STEPS.length - 1, Math.floor(v * 9));
+        return `<td style="background:var(${STEPS[s]});color:${s >= 4 ? '#fff' : 'var(--ink)'}"
+                    title="${r.t} — ${Math.round(v * 100)}% of interviews">${Math.round(v * 100)}</td>`;
+      }).join('')}
+    </tr>`).join('');
+})();
+</script>
+</body>
+</html>

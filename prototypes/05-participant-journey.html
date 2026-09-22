@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Participant Journey — Oona Cohort</title>
+<meta name="description" content="Oona concept prototype: a research participant as a person moving through a study over time.">
+<link rel="stylesheet" href="assets/oona.css">
+<style>
+  .pj-grid { display: grid; grid-template-columns: 286px minmax(0,1fr) 330px; gap: 16px; align-items: start; }
+  @media (max-width: 1420px) { .pj-grid { grid-template-columns: 270px minmax(0,1fr); } .pj-rail { grid-column: 1 / -1; } }
+  @media (max-width: 940px)  { .pj-grid { grid-template-columns: 1fr; } }
+
+  /* ── vertical journey ── */
+  .jr { position: relative; padding-left: 30px; }
+  .jr::before { content: ''; position: absolute; left: 9px; top: 10px; bottom: 26px; width: 2px;
+                background: linear-gradient(180deg, var(--primary) 0%, var(--primary) 78%, var(--line-strong) 78%); border-radius: 2px; }
+  .ev-node { position: relative; padding: 0 0 20px; }
+  .ev-node::before {
+    content: ''; position: absolute; left: -26px; top: 4px; width: 14px; height: 14px; border-radius: 50%;
+    background: var(--surface); border: 2.5px solid var(--primary); box-sizing: border-box;
+  }
+  .ev-node.n-future::before { border-color: var(--line-strong); }
+  .ev-node.n-alert::before  { border-color: var(--serious); background: var(--serious); }
+  .ev-node.n-warn::before   { border-color: var(--warn);    background: var(--warn); }
+  .ev-node.n-win::before    { border-color: var(--good);    background: var(--good); }
+
+  .ev-when { font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .ev-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r);
+             padding: 12px 15px; margin-top: 4px; }
+  .ev-node.n-future .ev-card { background: var(--surface-2); border-style: dashed; }
+  .ev-t { font-size: 13.5px; font-weight: 550; color: var(--ink); }
+  .ev-d { font-size: 12.5px; color: var(--ink-2); margin-top: 4px; line-height: 1.55; }
+  .ev-src { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+
+  /* ── channel badges ── */
+  .ch { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 600;
+        letter-spacing: .04em; text-transform: uppercase; border-radius: 5px; padding: 2px 7px; }
+  .ch-app  { background: var(--primary-tint); color: var(--primary); }
+  .ch-wa   { background: var(--clay-tint);    color: var(--clay); }
+  .ch-chw  { background: var(--surface-3);    color: var(--ink-2); }
+  .ch-sms  { background: var(--surface-3);    color: var(--ink-2); }
+  .ch-fac  { background: var(--intel-tint);   color: var(--intel); }
+
+  /* ── whatsapp mock ── */
+  .wa { background: #ECE3DB; border-radius: var(--r); padding: 12px; }
+  .wa-b { max-width: 84%; padding: 8px 11px; border-radius: 10px; font-size: 12.5px; line-height: 1.45;
+          box-shadow: 0 1px 1px rgba(0,0,0,.07); position: relative; color: #1F2C24; }
+  .wa-out { background: #DCF8C6; margin-left: auto; border-bottom-right-radius: 3px; }
+  .wa-in  { background: #FFFFFF; border-bottom-left-radius: 3px; }
+  .wa-t { display: block; font-size: 9.5px; color: rgba(31,44,36,.5); text-align: right; margin-top: 3px; }
+  .wa-row + .wa-row { margin-top: 7px; }
+  .wa-row { display: flex; }
+
+  /* ── horizontal protocol rail ── */
+  .rail { display: grid; gap: 2px; grid-auto-flow: column; grid-auto-columns: 1fr; }
+  .rail-c { text-align: center; padding: 9px 4px; font-size: 11px; position: relative; }
+  .rail-c:first-child { border-radius: var(--r-sm) 0 0 var(--r-sm); }
+  .rail-c:last-child  { border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+  .rail-c b { display: block; font-size: 11.5px; font-weight: 600; }
+  .r-done { background: var(--seq-500); color: #fff; }
+  .r-now  { background: var(--seq-300); color: var(--ink); }
+  .r-next { background: var(--surface-3); color: var(--ink-3); }
+
+  .alt { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r); padding: 13px 15px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <main class="main" data-shell="cohort"
+        data-crumbs="HPV Vaccine Acceptance &amp; Access|Cohort|OONA-KFN-0418"
+        data-actions='<button class="btn btn-sm">Schedule visit</button><button class="btn btn-sm btn-primary">Open record</button>'>
+
+    <div class="page">
+
+      <div class="page-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:6px">Participant record</div>
+          <h1 class="page-title">OONA-KFN-0418</h1>
+          <div class="page-sub">
+            <span>Adolescent girl, 13 · caregiver-consented</span>
+            <span class="muted">·</span>
+            <span>Kilifi North · Household 214</span>
+            <span class="muted">·</span>
+            <span>Study arm: <b style="font-weight:500;color:var(--ink-2)">CHW-supported</b></span>
+            <span class="muted">·</span>
+            <span class="chip chip-good">Active · Month 6 complete</span>
+          </div>
+        </div>
+        <div class="page-head-aside">
+          <div class="stack" style="text-align:right">
+            <span class="eyebrow">Enrolled</span>
+            <span style="font-size:13px;font-weight:500">14 March 2026 · 192 days ago</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─────────────── protocol rail ─────────────── -->
+      <section class="card" style="margin-bottom:18px">
+        <div class="card-head">
+          <div>
+            <div class="ch-t">Protocol position</div>
+            <div class="ch-s">Oona understands a participant as a person moving through a study, not a row in a table</div>
+          </div>
+          <div class="ch-a"><span class="chip chip-primary">6 of 8 stages complete</span></div>
+        </div>
+        <div class="card-pad">
+          <div class="rail">
+            <div class="rail-c r-done"><b>Screening</b>10 Mar</div>
+            <div class="rail-c r-done"><b>Consent</b>14 Mar</div>
+            <div class="rail-c r-done"><b>Enrolment</b>14 Mar</div>
+            <div class="rail-c r-done"><b>Baseline</b>21 Mar</div>
+            <div class="rail-c r-done"><b>Month 3</b>19 Jun</div>
+            <div class="rail-c r-now"><b>Month 6</b>22 Sep</div>
+            <div class="rail-c r-next"><b>Month 12</b>due Mar 2027</div>
+            <div class="rail-c r-next"><b>Exit</b>due Sep 2027</div>
+          </div>
+          <p class="small muted" style="margin:12px 0 0">
+            Every stage carries its own window, instrument version, channel and completion state. A missed
+            window generates a task rather than silently becoming missing data.
+          </p>
+        </div>
+      </section>
+
+      <div class="pj-grid">
+
+        <!-- ══════════════ LEFT: participant summary ══════════════ -->
+        <aside class="stack gap-16">
+          <section class="card">
+            <div class="card-head"><div><div class="ch-t">Identity &amp; eligibility</div></div></div>
+            <div class="card-pad">
+              <dl class="kv">
+                <dt>Research ID</dt><dd class="mono">OONA-KFN-0418</dd>
+                <dt>Identifiers</dt><dd>Held in Oona Vault, separately</dd>
+                <dt>Age at enrolment</dt><dd>12 years 9 months</dd>
+                <dt>Household</dt><dd>214 · 2 other participants</dd>
+                <dt>Site</dt><dd>Kilifi North</dd>
+                <dt>Sub-location</dt><dd>Ganze</dd>
+                <dt>Study arm</dt><dd>CHW-supported</dd>
+                <dt>Eligibility</dt><dd>Met · verified 10 Mar</dd>
+                <dt>Language</dt><dd>Kiswahili</dd>
+              </dl>
+            </div>
+            <div class="card-foot">
+              <span class="chip chip-outline">De-identified view</span>
+              <span>You are seeing the research view</span>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><div><div class="ch-t">Consent</div><div class="ch-s">Recorded per purpose, per channel</div></div></div>
+            <div class="card-pad stack gap-8" style="font-size:12.5px">
+              <div class="row gap-8"><span class="chip chip-good">Yes</span><span>Study participation (caregiver)</span></div>
+              <div class="row gap-8"><span class="chip chip-good">Yes</span><span>Longitudinal follow-up to 18 months</span></div>
+              <div class="row gap-8"><span class="chip chip-good">Yes</span><span>WhatsApp contact for reminders</span></div>
+              <div class="row gap-8"><span class="chip chip-good">Yes</span><span>Audio recording of interviews</span></div>
+              <div class="row gap-8"><span class="chip">No</span><span>Quotation in publications</span></div>
+              <div class="row gap-8"><span class="chip">No</span><span>Re-contact for future studies</span></div>
+              <p class="small muted" style="margin:6px 0 0">
+                Consent was re-confirmed at Month 6. Withdrawing WhatsApp consent would stop the message
+                workflow without removing the participant from the study.
+              </p>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><div><div class="ch-t">Retention signal</div><div class="ch-s">Modelled, not a judgement</div></div></div>
+            <div class="card-pad">
+              <div class="tile-label">Risk of missing Month 12</div>
+              <div class="tile-val num" style="color:var(--warn);font-size:27px">Elevated</div>
+              <div class="meter m-warn"><span style="width:44%"></span></div>
+              <div class="tile-meta">Driven by: distance 9.1 km · 1 previous missed window · household moved once</div>
+              <p class="small muted" style="margin:11px 0 0">
+                Oona surfaces this so a CHW visit can be scheduled early. It is not used to exclude anyone,
+                and it is never shown to the participant.
+              </p>
+            </div>
+          </section>
+        </aside>
+
+        <!-- ══════════════ CENTER: the journey ══════════════ -->
+        <div class="card">
+          <div class="card-head" style="padding-bottom:14px;border-bottom:1px solid var(--line-faint)">
+            <div>
+              <div class="ch-t" style="font-size:15px">Journey</div>
+              <div class="ch-s">31 events across 4 channels · every event carries its source and instrument version</div>
+            </div>
+            <div class="ch-a"><button class="btn btn-sm btn-ghost">Filter channels</button></div>
+          </div>
+          <div class="card-pad" style="padding:20px 24px 24px">
+            <div class="jr">
+
+              <div class="ev-node">
+                <div class="ev-when">10 March 2026 · 09:14</div>
+                <div class="ev-card">
+                  <div class="ev-t">Screened for eligibility</div>
+                  <div class="ev-d">Household listing visit. Age and residency criteria met. Caregiver present.</div>
+                  <div class="ev-src">
+                    <span class="ch ch-app">Field app</span>
+                    <span class="chip chip-outline">SCREEN v2</span>
+                    <span class="chip chip-outline">J. Mwakio</span>
+                    <span class="chip chip-outline">synced 10 Mar 18:40</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ev-node">
+                <div class="ev-when">14 March 2026 · 10:02</div>
+                <div class="ev-card">
+                  <div class="ev-t">Consent obtained and enrolled</div>
+                  <div class="ev-d">
+                    Caregiver consent and adolescent assent recorded, both in Kiswahili. Signature captured
+                    on device and encrypted separately from the response data. Research ID issued; a QR code
+                    was left with the household so later visits do not require re-identification.
+                  </div>
+                  <div class="ev-src">
+                    <span class="ch ch-app">Field app</span>
+                    <span class="chip chip-outline">CONSENT v3</span>
+                    <span class="chip chip-good">Signature on file</span>
+                    <span class="chip chip-outline">offline · synced 14 Mar 19:12</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ev-node">
+                <div class="ev-when">21 March 2026 · 11:30</div>
+                <div class="ev-card">
+                  <div class="ev-t">Baseline interview completed</div>
+                  <div class="ev-d">
+                    38 items in 41 minutes. Primary outcome recorded: HPV dose 1
+                    <b style="font-weight:600;color:var(--serious)">not accepted</b>. Reason given:
+                    wanted to discuss with her husband first. No provider recommendation had been received.
+                  </div>
+                  <div class="ev-src">
+                    <span class="ch ch-app">Field app</span>
+                    <span class="chip chip-outline">HPV-CG v4</span>
+                    <span class="chip chip-outline">41 min</span>
+                    <span class="chip chip-outline">0 validation flags</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ev-node n-warn">
+                <div class="ev-when">21 March 2026 · 11:31</div>
+                <div class="ev-card">
+                  <div class="ev-t">Rule fired — non-acceptance pathway activated</div>
+                  <div class="ev-d">
+                    <span class="mono" style="font-size:11.5px">WHEN dose 1 not accepted AND reason ≠ refusal
+                    THEN add to CHW conversation list AND schedule 6-week check-in</span>
+                  </div>
+                  <div class="ev-src">
+                    <span class="chip chip-intel">Oona Rules</span>
+                    <span class="chip chip-outline">RULE-HPV-07</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ev-node">
+                <div class="ev-when">2 May 2026 · 16:20</div>
+                <div class="ev-card">
+                  <div class="ev-t">CHW conversation at home</div>
+                  <div class="ev-d">
+                    Community health worker visited, answered questions about safety and fertility, and left
+                    printed information. Logged through the lightweight CHW task flow — not the full research
+                    application.
+                  </div>
+                  <div class="ev-src">
+                    <span class="ch ch-chw">CHW task</span>
+                    <span class="chip chip-outline">M. Achieng</span>
+                    <span class="chip chip-outline">12 min</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ev-node">
+                <div class="ev-when">18 May 2026 · 08:00</div>
+                <div class="ev-card">
+                  <div class="ev-t">Study reminder sent</div>
+                  <div class="ev-d">
+                    Approved reminder template delivered in Kiswahili, on the channel this caregiver
+                    consented to. She replied, and the reply was recorded against this record.
+                  </div>
+                  <div class="ev-src">
+                    <span class="ch ch-wa">WhatsApp</span>
+                    <span class="chip chip-outline">TEMPLATE-REMIND-02</span>
+                    <span class="chip chip-good">Consent verified before send</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ev-node n-win">
+                <div class="ev-when">6 June 2026 · 10:45</div>
+                <div class="ev-card">
+                  <div class="ev-t">HPV dose 1 administered</div>
+                  <div class="ev-d">
+                    Recorded at the facility and received into Oona through the facility integration rather
+                    than re-entered by hand. Nurse recommendation was documented at this visit.
+                  </div>
+                  <div class="ev-src">
+                    <span class="ch ch-fac">Facility record</span>
+                    <span class="chip chip-outline">via Oona Connect</span>
+                    <span class="chip chip-outline">OpenMRS · mapped field</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ev-node">
+                <div class="ev-when">19 June 2026 · 09:55</div>
+                <div class="ev-card">
+                  <div class="ev-t">Month 3 visit completed</div>
+                  <div class="ev-d">
+                    Within protocol window. Provider recommendation now recorded as received — the variable
+                    that changed between baseline and this visit.
+                  </div>
+                  <div class="ev-src">
+                    <span class="ch ch-app">Field app</span>
+                    <span class="chip chip-outline">HPV-FU v4</span>
+                    <span class="chip chip-outline">in window</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ev-node n-alert">
+                <div class="ev-when">2 August 2026 · 14:10</div>
+                <div class="ev-card">
+                  <div class="ev-t">Referral raised — and still open</div>
+                  <div class="ev-d">
+                    Caregiver reported a health concern outside the study's scope. Referred to the sub-county
+                    facility. <b style="font-weight:600;color:var(--serious)">No outcome has been recorded in
+                    51 days.</b> This is one of the four unresolved referrals on the supervisor's view.
+                  </div>
+                  <div class="ev-src">
+                    <span class="ch ch-chw">CHW task</span>
+                    <span class="chip chip-serious">Outcome unknown</span>
+                    <span class="chip chip-outline">escalated twice</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ev-node">
+                <div class="ev-when">22 September 2026 · 09:30</div>
+                <div class="ev-card">
+                  <div class="ev-t">Month 6 visit — in progress</div>
+                  <div class="ev-d">
+                    Currently being conducted offline on Team 3's device, at question 14 of 38.
+                    Saved locally; will synchronise this evening.
+                  </div>
+                  <div class="ev-src">
+                    <span class="ch ch-app">Field app</span>
+                    <span class="chip chip-warn">Not yet synced</span>
+                    <a class="chip chip-outline" href="04-oona-collect-field.html">see the device →</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ev-node n-future">
+                <div class="ev-when">March 2027 · scheduled</div>
+                <div class="ev-card">
+                  <div class="ev-t">Month 12 visit</div>
+                  <div class="ev-d">
+                    Window opens 14 March 2027. Given the elevated retention signal, Oona has proposed an
+                    early CHW contact in February rather than a reminder in March.
+                  </div>
+                  <div class="ev-src">
+                    <span class="ch ch-chw">CHW task proposed</span>
+                    <span class="chip chip-intel">Awaiting researcher approval</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span>Showing 11 of 31 events</span>
+            <button class="btn btn-sm btn-ghost mla">Show all events</button>
+          </div>
+        </div>
+
+        <!-- ══════════════ RIGHT: channels & generality ══════════════ -->
+        <div class="pj-rail stack gap-16">
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="ch-t">Messaged follow-up</div>
+                <div class="ch-s">18 May 2026 · consented channel</div>
+              </div>
+            </div>
+            <div class="card-pad">
+              <div class="wa">
+                <div class="wa-row"><div class="wa-b wa-out">
+                  Habari <b>Mama</b>. Hii ni ujumbe kutoka utafiti wa afya wa Kilifi.
+                  Binti yako anaweza kupata chanjo ya HPV bila malipo kliniki ya Ganze wiki hii.
+                  <span class="wa-t">08:00 ✓✓</span>
+                </div></div>
+                <div class="wa-row"><div class="wa-b wa-out">
+                  Jibu <b>1</b> kupata maelezo zaidi, au <b>2</b> kusimamisha ujumbe huu.
+                  <span class="wa-t">08:00 ✓✓</span>
+                </div></div>
+                <div class="wa-row"><div class="wa-b wa-in">
+                  1
+                  <span class="wa-t">12:41</span>
+                </div></div>
+                <div class="wa-row"><div class="wa-b wa-out">
+                  Asante. Muuguzi atakuwa kliniki Jumanne na Alhamisi, saa 2 asubuhi hadi saa 6.
+                  Ukiwa na swali, mfanyakazi wa afya wa jamii atakupigia.
+                  <span class="wa-t">12:41 ✓✓</span>
+                </div></div>
+                <div class="wa-row"><div class="wa-b wa-in">
+                  Nitakuja Jumanne. Asante
+                  <span class="wa-t">12:58</span>
+                </div></div>
+              </div>
+              <p class="small muted" style="margin:12px 0 0">
+                The reply <b>1</b> was recorded as a structured response on this participant's record, and it
+                triggered a CHW callback task. Nothing was sent before consent for this channel was checked.
+              </p>
+            </div>
+            <div class="card-foot">
+              <span class="concept-flag">Concept</span>
+              <span>No messaging provider is connected in this prototype</span>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="ch-t">Where this record's data came from</div>
+                <div class="ch-s">One longitudinal record, four sources</div>
+              </div>
+            </div>
+            <div class="card-pad stack gap-8" style="font-size:12.5px">
+              <div class="row gap-8"><span class="ch ch-app" style="min-width:96px">Field app</span><span>19 events · offline collection</span></div>
+              <div class="row gap-8"><span class="ch ch-wa" style="min-width:96px">WhatsApp</span><span>6 events · reminders and replies</span></div>
+              <div class="row gap-8"><span class="ch ch-chw" style="min-width:96px">CHW task</span><span>4 events · visits and referrals</span></div>
+              <div class="row gap-8"><span class="ch ch-fac" style="min-width:96px">Facility</span><span>2 events · via Oona Connect</span></div>
+              <p class="small muted" style="margin:6px 0 0">
+                The instrument was designed once. The channel changed as the participant's circumstances
+                changed. The record stayed singular.
+              </p>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="ch-t">The same model, a different journey</div>
+                <div class="ch-s">Longitudinal structure is configured per study, not hard-coded</div>
+              </div>
+            </div>
+            <div class="card-pad stack gap-10">
+              <div class="alt">
+                <div class="eyebrow" style="margin-bottom:7px">Maternal health cohort</div>
+                <div class="rail" style="gap:2px">
+                  <div class="rail-c r-done" style="font-size:10px"><b style="font-size:10px">Pregnancy</b></div>
+                  <div class="rail-c r-done" style="font-size:10px"><b style="font-size:10px">ANC</b></div>
+                  <div class="rail-c r-now" style="font-size:10px"><b style="font-size:10px">Delivery</b></div>
+                  <div class="rail-c r-next" style="font-size:10px"><b style="font-size:10px">Postpartum</b></div>
+                  <div class="rail-c r-next" style="font-size:10px"><b style="font-size:10px">Infant</b></div>
+                </div>
+              </div>
+              <div class="alt">
+                <div class="eyebrow" style="margin-bottom:7px">Implementation study</div>
+                <div class="rail" style="gap:2px">
+                  <div class="rail-c r-done" style="font-size:10px"><b style="font-size:10px">Baseline</b></div>
+                  <div class="rail-c r-done" style="font-size:10px"><b style="font-size:10px">Rollout</b></div>
+                  <div class="rail-c r-now" style="font-size:10px"><b style="font-size:10px">Midline</b></div>
+                  <div class="rail-c r-next" style="font-size:10px"><b style="font-size:10px">Endline</b></div>
+                </div>
+              </div>
+              <p class="small muted" style="margin:2px 0 0">
+                Stages, windows, arms and instruments are study configuration. The participant timeline,
+                consent model, task generation and provenance chain are platform.
+              </p>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><div><div class="ch-t">Audit trail on this record</div></div></div>
+            <div class="card-pad stack gap-6" style="font-size:12px">
+              <div><b style="font-weight:500">22 Sep 09:30</b> <span class="muted">— visit opened by J. Mwakio (device D-114)</span></div>
+              <div><b style="font-weight:500">19 Sep 14:02</b> <span class="muted">— retention signal recalculated</span></div>
+              <div><b style="font-weight:500">14 Sep 11:20</b> <span class="muted">— consent re-confirmed at Month 6</span></div>
+              <div><b style="font-weight:500">2 Aug 14:10</b> <span class="muted">— referral raised by M. Achieng</span></div>
+              <div><b style="font-weight:500">6 Jun 10:45</b> <span class="muted">— facility record matched and merged</span></div>
+              <div><b style="font-weight:500">6 Jun 10:45</b> <span class="muted">— match reviewed and approved by A. Wanjiru</span></div>
+              <p class="small muted" style="margin:6px 0 0">
+                Automated actions and human actions are recorded the same way, and both are attributable.
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px 18px;font-size:11.5px;color:var(--ink-3);border-top:1px solid var(--line);margin-top:22px;padding-top:14px">
+        <span>Record <b class="mono">OONA-KFN-0418</b></span>
+        <span>31 events · 4 channels</span>
+        <span>Identifiers held in Oona Vault</span>
+        <span class="concept-flag">Concept prototype · synthetic participant</span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="assets/shell.js"></script>
+<script src="assets/oona.js"></script>
+</body>
+</html>
