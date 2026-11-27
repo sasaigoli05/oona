@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instrument builder — Oona Study</title>
+<meta name="description" content="Oona concept prototype: design a questionnaire once, with logic, validation, translation and a generated data dictionary.">
+<link rel="stylesheet" href="assets/oona.css">
+<style>
+  .sec-head { display:flex; align-items:center; gap:10px; margin:22px 0 10px; }
+  .sec-head:first-child { margin-top: 4px; }
+  .sec-n { font-family: var(--display); font-size: 17px; color: var(--deep); letter-spacing:-.018em; }
+  .sec-line { flex:1; height:1px; background: var(--line); }
+  .outline-i { display:flex; align-items:center; gap:8px; padding:6px 10px; border-radius: var(--r-sm);
+               font-size:12.5px; color:var(--ink-2); cursor:pointer; }
+  .outline-i:hover { background: var(--surface-2); color: var(--ink); }
+  .outline-i.on { background: var(--primary-tint); color: var(--deep); font-weight:500; }
+  .outline-i .c { margin-left:auto; font-size:10.5px; color:var(--ink-4); font-variant-numeric:tabular-nums; }
+  .opt-row { display:flex; align-items:center; gap:9px; padding:6px 0; font-size:12.5px; color:var(--ink-2); }
+  .opt-row .code { font-family: var(--mono); font-size:10.5px; color:var(--ink-4); min-width:18px; }
+  .opt-row .sw { color: var(--ink-3); font-style: italic; font-size:11.5px; }
+  /* preview phone */
+  .pv { max-width: 376px; margin: 0 auto; }
+  .pv-q { font-size:14.5px; color:var(--ink); line-height:1.45; }
+  .pv-sw { font-size:12px; color:var(--ink-3); font-style:italic; margin-top:4px; }
+  .pv-opt { display:flex; align-items:center; gap:10px; border:1px solid var(--line); border-radius:var(--r);
+            padding:11px 13px; font-size:13px; background:var(--surface); margin-top:7px; }
+  .pv-opt .radio { width:17px; height:17px; border-radius:50%; border:1.5px solid var(--line-strong); flex:none; }
+  /* logic graph */
+  .lg-node { background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+             padding:10px 13px; font-size:12.5px; }
+  .lg-cond { font-family:var(--mono); font-size:11px; color:var(--primary); background:var(--primary-tint);
+             border-radius:5px; padding:2px 7px; display:inline-block; }
+  .lg-wrap { position:relative; padding-left:26px; }
+  .lg-wrap::before { content:''; position:absolute; left:9px; top:0; bottom:16px; width:1px; background:var(--line-strong); }
+  .lg-row { position:relative; padding:8px 0; }
+  .lg-row::before { content:''; position:absolute; left:-17px; top:50%; width:13px; height:1px; background:var(--line-strong); }
+</style>
+</head>
+<body data-lang="both">
+<div class="app">
+  <main class="main" data-shell="instr"
+        data-crumbs="HPV Vaccine Acceptance &amp; Access|Instruments|HPV-CG v5 draft"
+        data-actions='<button class="btn btn-sm">Test on a device</button><button class="btn btn-sm btn-primary">Publish v5</button>'>
+
+    <div class="page">
+
+      <div class="page-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:6px">Caregiver questionnaire · <span class="mono">HPV-CG</span></div>
+          <h1 class="page-title">Instrument builder</h1>
+          <div class="page-sub">
+            <span class="chip chip-warn">Draft v5 — 4 changes since v4</span>
+            <span>38 questions · 7 sections</span>
+            <span class="muted">·</span>
+            <span>Median completion 41 min</span>
+            <span class="muted">·</span>
+            <span>v4 is live on 36 devices</span>
+          </div>
+        </div>
+        <div class="page-head-aside">
+          <div class="seg" id="viewseg">
+            <button class="on" onclick="setView('build')">Build</button>
+            <button onclick="setView('logic')">Logic</button>
+            <button onclick="setView('preview')">Preview</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="fb-grid">
+
+        <!-- ══════════ LEFT: outline + palette ══════════ -->
+        <aside class="col">
+          <section class="card">
+            <div class="card-head"><div><div class="ch-t">Sections</div><div class="ch-s">38 questions</div></div></div>
+            <div class="card-pad" style="padding:10px">
+              <div class="outline-i"><span>1 · Consent</span><span class="c">4</span></div>
+              <div class="outline-i"><span>2 · Household</span><span class="c">6</span></div>
+              <div class="outline-i"><span>3 · Caregiver</span><span class="c">7</span></div>
+              <div class="outline-i"><span>4 · Vaccine awareness</span><span class="c">5</span></div>
+              <div class="outline-i on"><span>5 · Provider interaction</span><span class="c">8</span></div>
+              <div class="outline-i"><span>6 · Access &amp; barriers</span><span class="c">6</span></div>
+              <div class="outline-i"><span>7 · Closing</span><span class="c">2</span></div>
+            </div>
+            <div class="card-foot"><button class="btn btn-sm btn-ghost">Add section</button></div>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><div><div class="ch-t">Add a question</div><div class="ch-s">Drag onto the canvas</div></div></div>
+            <div class="card-pad" style="padding:10px">
+              <div class="palette-i">Single choice <b>select_one</b></div>
+              <div class="palette-i">Multiple choice <b>select_many</b></div>
+              <div class="palette-i">Number <b>integer</b></div>
+              <div class="palette-i">Decimal <b>decimal</b></div>
+              <div class="palette-i">Short text <b>text</b></div>
+              <div class="palette-i">Long text <b>note</b></div>
+              <div class="palette-i">Date <b>date</b></div>
+              <div class="palette-i">Likert scale <b>scale</b></div>
+              <div class="palette-i">Calculated <b>calculate</b></div>
+              <div class="palette-i">GPS point <b>geopoint</b></div>
+              <div class="palette-i">Photo <b>image</b></div>
+              <div class="palette-i">Signature <b>signature</b></div>
+              <div class="palette-i">Voice note <b>audio</b></div>
+              <div class="palette-i">Barcode / QR <b>barcode</b></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><div><div class="ch-t">Translation</div><div class="ch-s">2 languages</div></div></div>
+            <div class="card-pad stack gap-10">
+              <div>
+                <div class="row gap-8" style="margin-bottom:5px">
+                  <span style="font-size:12.5px;font-weight:500">English</span>
+                  <span class="small muted mla">38 / 38</span>
+                </div>
+                <div class="bar"><span style="width:100%;background:var(--good)"></span></div>
+              </div>
+              <div>
+                <div class="row gap-8" style="margin-bottom:5px">
+                  <span style="font-size:12.5px;font-weight:500">Kiswahili</span>
+                  <span class="small muted mla">35 / 38</span>
+                </div>
+                <div class="bar"><span style="width:92%;background:var(--warn)"></span></div>
+              </div>
+              <p class="small muted" style="margin:2px 0 0">
+                3 questions added in v5 are not yet translated. Publishing is blocked until they are.
+              </p>
+            </div>
+          </section>
+        </aside>
+
+        <!-- ══════════ CENTER: canvas ══════════ -->
+        <div class="col">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="ch-t" id="canvas-title">Section 5 · Provider interaction</div>
+                <div class="ch-s" id="canvas-sub">8 questions · the section that produced the strongest correlate in the study</div>
+              </div>
+              <div class="ch-a row gap-4" style="background:var(--surface-3);border-radius:var(--r-sm);padding:3px">
+                <button class="btn btn-sm btn-ghost" onclick="setLang('en')" id="l-en">English</button>
+                <button class="btn btn-sm btn-ghost" onclick="setLang('sw')" id="l-sw">Kiswahili</button>
+                <button class="btn btn-sm" onclick="setLang('both')" id="l-both">Both</button>
+              </div>
+            </div>
+            <div class="card-pad" id="canvas" style="padding:16px 20px 20px"></div>
+            <div class="card-foot">
+              <button class="btn btn-sm btn-ghost">+ Add question here</button>
+              <span class="mla small muted">Changes save as draft v5 · last edit 2 minutes ago</span>
+            </div>
+          </section>
+        </div>
+
+        <!-- ══════════ RIGHT: properties ══════════ -->
+        <div class="fb-props col">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="ch-t">Question properties</div>
+                <div class="ch-s" id="prop-sub">Select a question to edit it</div>
+              </div>
+            </div>
+            <div class="card-pad" id="props" style="padding-top:8px"></div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div><div class="ch-t">Where this variable is used</div><div class="ch-s">Changing it is not free</div></div>
+            </div>
+            <div class="card-pad stack gap-8" style="font-size:12.5px" id="usage"></div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <div><div class="ch-t">Version changes</div><div class="ch-s">v4 → v5 draft</div></div>
+            </div>
+            <div class="card-pad stack gap-9" style="font-size:12.5px">
+              <div class="row gap-8" style="align-items:flex-start">
+                <span class="chip chip-good" style="flex:none">Added</span>
+                <span style="color:var(--ink-2)">Q12b — where the recommendation happened</span>
+              </div>
+              <div class="row gap-8" style="align-items:flex-start">
+                <span class="chip chip-warn" style="flex:none">Changed</span>
+                <span style="color:var(--ink-2)">Q13 scale relabelled from 1–4 to 1–5 — <b style="color:var(--serious);font-weight:500">breaks comparability with v4</b></span>
+              </div>
+              <div class="row gap-8" style="align-items:flex-start">
+                <span class="chip chip-good" style="flex:none">Added</span>
+                <span style="color:var(--ink-2)">Q15 — calculated provider recommendation score</span>
+              </div>
+              <div class="row gap-8" style="align-items:flex-start">
+                <span class="chip" style="flex:none">Removed</span>
+                <span style="color:var(--ink-2)">Q19 — duplicate of Q16</span>
+              </div>
+              <p class="small muted" style="margin:4px 0 0">
+                Every submission records the instrument version it was collected with, so v4 and v5
+                responses stay distinguishable in analysis for ever.
+              </p>
+            </div>
+            <div class="card-foot">
+              <button class="btn btn-sm">View data dictionary</button>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px 18px;font-size:11.5px;color:var(--ink-3);border-top:1px solid var(--line);margin-top:22px;padding-top:14px">
+        <span>Instrument <b class="mono">HPV-CG v5 draft</b></span>
+        <span>38 questions · 12 with logic · 3 calculated</span>
+        <span>Data dictionary generated, not maintained by hand</span>
+        <span class="concept-flag">Concept prototype · synthetic data</span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="assets/shell.js"></script>
+<script src="assets/oona.js"></script>
+<script>
+/* ---------------------------------------------------------------------------
+   The instrument is data. The canvas, the logic view, the preview and the
+   generated data dictionary are all renderings of this one array — which is
+   the actual architectural claim the screen is making.
+   --------------------------------------------------------------------------- */
+const QS = [
+  {
+    id:'q12', n:'Q12', type:'select_one', varname:'prov_rec', required:true,
+    en:'Has a health worker ever recommended the HPV vaccine for your daughter?',
+    sw:'Je, mtoa huduma ya afya amewahi kupendekeza chanjo ya HPV kwa binti yako?',
+    opts:[['1','Yes, and they explained it','Ndiyo, na walieleza'],
+          ['2','Yes, but only briefly','Ndiyo, lakini kwa ufupi'],
+          ['3','No','Hapana'],
+          ['0','Don’t know / can’t recall','Sijui / sikumbuki']],
+    meta:['Required','Interviewer-administered'],
+    usage:[['Analysis','Strongest single correlate in INV-0142','02-oona-intelligence-investigate.html'],
+           ['Dashboard','Provider recommendation × acceptance','01-study-command-center.html'],
+           ['Rule','RULE-HPV-07 non-acceptance pathway',null]],
+    note:'Caregiver-reported. The Methods Advisor flagged recall bias on this item; a facility-record check is proposed in INV-0142.'
+  },
+  {
+    id:'q12a', n:'Q12a', type:'select_one', varname:'prov_rec_who', required:false, child:true,
+    cond:'prov_rec = 1 or 2',
+    en:'Who made the recommendation?', sw:'Nani alipendekeza?',
+    opts:[['1','Nurse at the facility','Muuguzi kliniki'],
+          ['2','Community health worker','Mfanyakazi wa afya ya jamii'],
+          ['3','Doctor','Daktari'],
+          ['9','Someone else','Mtu mwingine']],
+    meta:['Shown only if Q12 = Yes'],
+    usage:[['Analysis','Subgroup comparison by recommender',null]],
+    note:'Added in v3 after focus groups showed CHW and nurse recommendations carry different weight.'
+  },
+  {
+    id:'q12b', n:'Q12b', type:'select_one', varname:'prov_rec_where', required:false, child:true, isNew:true,
+    cond:'prov_rec = 1 or 2',
+    en:'Where did this happen?', sw:'Ilitokea wapi?',
+    opts:[['1','At the health facility','Kituo cha afya'],
+          ['2','At home','Nyumbani'],
+          ['3','At a community outreach','Mkutano wa jamii'],
+          ['9','Somewhere else','Mahali pengine']],
+    meta:['New in v5','Not yet translated for 1 option'],
+    usage:[['Analysis','Proposed — tests the outreach hypothesis',null]],
+    note:'Added for v5 to test whether outreach-based recommendation performs differently from facility-based.'
+  },
+  {
+    id:'q13', n:'Q13', type:'scale', varname:'safety_conf', required:true, changed:true,
+    en:'How confident do you feel about the safety of the HPV vaccine?',
+    sw:'Una imani kiasi gani kuhusu usalama wa chanjo ya HPV?',
+    opts:[['1','Not at all confident','Sina imani kabisa'],
+          ['2','Slightly confident','Imani kidogo'],
+          ['3','Moderately confident','Imani ya wastani'],
+          ['4','Very confident','Imani kubwa'],
+          ['5','Completely confident','Imani kamili']],
+    meta:['Changed in v5','1–5 scale, was 1–4'],
+    usage:[['Analysis','Secondary outcome',null],
+           ['Comparability','v4 used a 1–4 scale — not directly poolable',null]],
+    note:'Widening the scale improves sensitivity but breaks comparability with 1,842 v4 responses. Oona will keep both versions separate in analysis rather than silently rescaling.'
+  },
+  {
+    id:'q15', n:'Q15', type:'calculate', varname:'prov_rec_score', required:false, isNew:true,
+    en:'Provider recommendation score (calculated, not asked)',
+    sw:'—',
+    calc:'if(prov_rec=1, 2, if(prov_rec=2, 1, 0)) + if(prov_rec_who=1, 1, 0)',
+    meta:['Calculated','Runs on device','Range 0–3'],
+    usage:[['Analysis','Model 5 covariate in INV-0142','02-oona-intelligence-investigate.html']],
+    note:'Computed on the device so it is available offline and identical everywhere. Never typed by an interviewer.'
+  },
+  {
+    id:'q16', n:'Q16', type:'decimal', varname:'dist_facility', required:true,
+    en:'How far is the nearest facility that offers the vaccine?',
+    sw:'Kituo cha karibu kinachotoa chanjo kiko umbali gani?',
+    validation:'0 ≤ value ≤ 60, in kilometres',
+    meta:['Required','Validated range','Unit: km'],
+    usage:[['Analysis','Model 4 covariate — moved the odds ratio to 0.63','02-oona-intelligence-investigate.html'],
+           ['Lab','Predicts specimen shipment batching','20-lab-home.html']],
+    note:'Out-of-range entries are refused on the device, not cleaned afterwards. 3 records hit this rule last month.'
+  },
+  {
+    id:'q17', n:'Q17', type:'text', varname:'barrier_open', required:false,
+    en:'What would make it easier for you to get your daughter vaccinated?',
+    sw:'Ni nini kingerahisisha kumpatia binti yako chanjo?',
+    meta:['Optional','Free text','Auto-redacted before analysis'],
+    usage:[['Qualitative','Coded alongside IDI transcripts','03-oona-listen.html']],
+    note:'Free text is scanned for names and places and redacted before it reaches any analysis surface.'
+  }
+];
+
+const TYPE_LABEL = { select_one:'Single choice', select_many:'Multiple choice', scale:'Likert scale',
+  calculate:'Calculated', decimal:'Decimal', integer:'Number', text:'Short text' };
+
+let sel = 'q12', lang = 'both', view = 'build';
+
+/* ── canvas ─────────────────────────────────────────────────────────────── */
+function qCard(q) {
+  const showEn = lang !== 'sw', showSw = lang !== 'en';
+  const badges = (q.meta || []).map(m => {
+    const cls = /New in v5/.test(m) ? 'chip-good' : /Changed/.test(m) ? 'chip-warn'
+              : /not yet translated/i.test(m) ? 'chip-serious' : 'chip-outline';
+    return `<span class="chip ${cls}">${m}</span>`;
+  }).join('');
+  return `
+    <div class="q-card${sel === q.id ? ' sel' : ''}" onclick="selectQ('${q.id}')" id="card-${q.id}">
+      <div class="row gap-8">
+        <span class="q-n">${q.n} · ${TYPE_LABEL[q.type] || q.type}</span>
+        <span class="mono-sm mla" style="color:var(--ink-4)">${q.varname}</span>
+      </div>
+      ${showEn ? `<div class="q-t">${q.en}</div>` : ''}
+      ${showSw && q.sw && q.sw !== '—' ? `<div class="q-tr">${q.sw}</div>` : ''}
+      ${q.calc ? `<div class="mono-sm" style="margin-top:6px;background:var(--surface-2);border-radius:6px;padding:6px 9px">${q.calc}</div>` : ''}
+      ${q.opts ? `<div class="q-meta" style="gap:4px">${q.opts.slice(0,4).map(o => `<span class="chip chip-outline">${o[1]}</span>`).join('')}${q.opts.length > 4 ? `<span class="chip chip-outline">+${q.opts.length - 4}</span>` : ''}</div>` : ''}
+      ${badges ? `<div class="q-meta">${badges}</div>` : ''}
+    </div>`;
+}
+function renderCanvas() {
+  const host = document.getElementById('canvas');
+  let html = '';
+  QS.forEach(q => {
+    html += q.child ? `<div class="q-logic">
+        <div class="small" style="color:var(--primary);font-weight:500;margin:8px 0 6px">
+          ↳ shown when <span class="mono">${q.cond}</span></div>${qCard(q)}</div>`
+      : qCard(q);
+  });
+  host.innerHTML = html;
+}
+
+/* ── properties panel ───────────────────────────────────────────────────── */
+function renderProps() {
+  const q = QS.find(x => x.id === sel);
+  document.getElementById('prop-sub').textContent = q.n + ' · ' + (TYPE_LABEL[q.type] || q.type);
+  let html = `
+    <div class="prop-row">
+      <div class="prop-l">Variable name</div>
+      <input class="inp mono" value="${q.varname}" readonly>
+    </div>
+    <div class="prop-row">
+      <div class="prop-l">Question type</div>
+      <div class="prop-v">${TYPE_LABEL[q.type] || q.type}</div>
+    </div>
+    <div class="prop-row">
+      <div class="prop-l">English label</div>
+      <input class="inp" value="${q.en.replace(/"/g, '&quot;')}">
+    </div>
+    <div class="prop-row">
+      <div class="prop-l">Kiswahili label</div>
+      ${q.sw && q.sw !== '—'
+        ? `<input class="inp" value="${q.sw.replace(/"/g, '&quot;')}">`
+        : `<div class="prop-v" style="color:var(--serious)">Not translated — publishing blocked</div>`}
+    </div>`;
+  if (q.opts) {
+    html += `<div class="prop-row"><div class="prop-l">Response options</div>
+      ${q.opts.map(o => `<div class="opt-row"><span class="code">${o[0]}</span>
+        <span style="flex:1">${o[1]}<div class="sw">${o[2]}</div></span></div>`).join('')}</div>`;
+  }
+  if (q.calc) html += `<div class="prop-row"><div class="prop-l">Calculation</div>
+      <div class="mono-sm" style="background:var(--surface-2);border-radius:6px;padding:8px 10px;margin-top:4px">${q.calc}</div></div>`;
+  if (q.validation) html += `<div class="prop-row"><div class="prop-l">Validation</div>
+      <div class="prop-v">${q.validation}</div></div>`;
+  if (q.cond) html += `<div class="prop-row"><div class="prop-l">Shown when</div>
+      <div class="mono-sm" style="background:var(--primary-tint);border-radius:6px;padding:7px 10px;margin-top:4px;color:var(--primary)">${q.cond}</div></div>`;
+  html += `<div class="prop-row"><div class="prop-l">Required</div>
+      <div class="prop-v">${q.required ? 'Yes — cannot be skipped' : 'No'}</div></div>`;
+  html += `<div class="prop-row"><div class="prop-l">Researcher note</div>
+      <div class="prop-v" style="color:var(--ink-2);line-height:1.5">${q.note}</div></div>`;
+  document.getElementById('props').innerHTML = html;
+
+  document.getElementById('usage').innerHTML = (q.usage || []).map(u => `
+    <div class="row gap-8" style="align-items:flex-start">
+      <span class="chip chip-outline" style="flex:none;min-width:74px">${u[0]}</span>
+      <span style="color:var(--ink-2);flex:1">${u[1]}
+        ${u[2] ? ` · <a href="${u[2]}" style="font-weight:500">open</a>` : ''}</span>
+    </div>`).join('') || '<span class="small muted">Not referenced anywhere yet.</span>';
+}
+
+/* ── logic view ─────────────────────────────────────────────────────────── */
+function renderLogic() {
+  document.getElementById('canvas-title').textContent = 'Branching logic';
+  document.getElementById('canvas-sub').textContent = '12 of 38 questions are conditional · this is generated from the instrument, not drawn by hand';
+  document.getElementById('canvas').innerHTML = `
+    <div class="lg-node" style="border-color:var(--primary)">
+      <div class="q-n">Q12 · prov_rec</div>
+      <div style="margin-top:3px">Has a health worker ever recommended the HPV vaccine?</div>
+    </div>
+    <div class="lg-wrap" style="margin-top:10px">
+      <div class="lg-row">
+        <div class="lg-node">
+          <span class="lg-cond">= 1 or 2 (Yes)</span>
+          <div style="margin-top:7px">→ <b style="font-weight:500">Q12a</b> Who made the recommendation?</div>
+          <div style="margin-top:3px">→ <b style="font-weight:500">Q12b</b> Where did this happen? <span class="chip chip-good">new in v5</span></div>
+        </div>
+      </div>
+      <div class="lg-row">
+        <div class="lg-node">
+          <span class="lg-cond">= 3 (No)</span>
+          <div style="margin-top:7px">→ skip to <b style="font-weight:500">Q16</b> distance to facility</div>
+          <div class="small muted" style="margin-top:4px">Fires RULE-HPV-07 on submission: adds the participant to the CHW conversation list.</div>
+        </div>
+      </div>
+      <div class="lg-row">
+        <div class="lg-node">
+          <span class="lg-cond">= 0 (Don't know)</span>
+          <div style="margin-top:7px">→ skip to <b style="font-weight:500">Q16</b> distance to facility</div>
+        </div>
+      </div>
+    </div>
+    <div class="lg-node" style="margin-top:14px;background:var(--surface-2)">
+      <div class="q-n">Q15 · prov_rec_score — calculated after Q12a</div>
+      <div class="mono-sm" style="margin-top:6px">if(prov_rec=1, 2, if(prov_rec=2, 1, 0)) + if(prov_rec_who=1, 1, 0)</div>
+    </div>
+    <div class="ev ev-data" style="margin-top:16px">
+      <div class="ev-label">Our data show</div>
+      In 1,842 v4 submissions this branch was taken 1,436 times (78%). At Kilifi North it was taken
+      147 of 357 times (41%) — which is the gap INV-0142 was opened to explain.
+    </div>`;
+}
+
+/* ── preview ────────────────────────────────────────────────────────────── */
+function renderPreview() {
+  document.getElementById('canvas-title').textContent = 'Preview — as the interviewer sees it';
+  document.getElementById('canvas-sub').textContent = 'Rendered from the same definition that runs on the device, offline';
+  const q = QS.find(x => x.id === sel) || QS[0];
+  document.getElementById('canvas').innerHTML = `
+    <div class="pv">
+      <div class="row gap-8" style="margin-bottom:12px">
+        <span class="mono-sm">OONA-KFN-0418</span>
+        <span class="chip chip-good mla">Consent on file</span>
+      </div>
+      <div class="meter"><span style="width:37%"></span></div>
+      <div class="row" style="justify-content:space-between;margin-top:5px;margin-bottom:16px">
+        <span class="small muted">Question 14 of 38</span>
+        <span class="small" style="color:var(--good);font-weight:500">Saved on device</span>
+      </div>
+      <div class="q-n">${q.n}</div>
+      <div class="pv-q" style="margin-top:5px">${q.en}</div>
+      ${q.sw && q.sw !== '—' ? `<div class="pv-sw">${q.sw}</div>` : ''}
+      <div style="margin-top:14px">
+        ${(q.opts || [['','Free text response','']]).map((o, i) =>
+          `<div class="pv-opt"${i === 0 && q.opts ? ' style="border-color:var(--primary);background:var(--primary-tint);font-weight:500"' : ''}>
+             <span class="radio"${i === 0 && q.opts ? ' style="border-color:var(--primary);border-width:5px"' : ''}></span>${o[1]}</div>`).join('')}
+      </div>
+      ${q.validation ? `<div class="small muted" style="margin-top:10px">Accepted range: ${q.validation}</div>` : ''}
+      <div class="row gap-8" style="margin-top:18px">
+        <button class="btn" style="flex:none">Back</button>
+        <button class="btn btn-primary" style="flex:1;justify-content:center">Next</button>
+      </div>
+      <p class="small muted" style="margin-top:14px;text-align:center">
+        This preview runs the real skip logic. Choosing “No” jumps to Q16.
+      </p>
+    </div>`;
+}
+
+/* ── controls ───────────────────────────────────────────────────────────── */
+function render() {
+  if (view === 'build') {
+    document.getElementById('canvas-title').textContent = 'Section 5 · Provider interaction';
+    document.getElementById('canvas-sub').textContent = '8 questions · the section that produced the strongest correlate in the study';
+    renderCanvas();
+  } else if (view === 'logic') renderLogic();
+  else renderPreview();
+  renderProps();
+}
+function selectQ(id) { sel = id; render(); }
+function setLang(m) {
+  lang = m;
+  ['en','sw','both'].forEach(k => {
+    document.getElementById('l-' + k).className = 'btn btn-sm' + (k === m ? '' : ' btn-ghost');
+  });
+  render();
+}
+function setView(v) {
+  view = v;
+  [...document.querySelectorAll('#viewseg button')].forEach(b =>
+    b.classList.toggle('on', b.textContent.toLowerCase() === v));
+  render();
+}
+render();
+</script>
+</body>
+</html>

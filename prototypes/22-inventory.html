@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventory — Oona</title>
+<meta name="description" content="Oona concept prototype: Inventory.">
+<link rel="stylesheet" href="assets/oona.css">
+
+</head>
+<body>
+<div class="app">
+  <main class="main" data-shell="inventory"
+        data-crumbs="Kilifi Research Consortium|Laboratory|Inventory"
+        data-actions='<button class="btn btn-sm">Cycle count</button><button class="btn btn-sm btn-primary">Raise requisition</button>'>
+    <div class="page">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:6px">Laboratory · consumables and reagents</div>
+          <h1 class="page-title">Inventory</h1>
+          <div class="page-sub"><span class="chip chip-serious">3 stock alerts</span><span>214 line items · 4 storage locations</span><span class="muted">·</span><span>Last cycle count 14 November</span><span class="muted">·</span><span>Stock value KES 6.84M</span></div>
+        </div>
+        
+      </div>
+      <div class="kpi" style="margin-bottom:16px"><div class="kpi-c"><div class="kpi-l">Stock value</div><div class="kpi-v">KES 6.84 <small>M</small></div>
+        <div class="kpi-d trend-flat">214 active line items</div></div><div class="kpi-c"><div class="kpi-l">Below reorder point</div><div class="kpi-v" style='color:var(--warn)'>7</div>
+        <div class="kpi-d trend-down">3 are critical</div></div><div class="kpi-c"><div class="kpi-l">Expiring in 90 days</div><div class="kpi-v" style='color:var(--warn)'>4 <small>lots</small></div>
+        <div class="kpi-d trend-down">KES 214k at risk</div></div><div class="kpi-c"><div class="kpi-l">Wastage this quarter</div><div class="kpi-v">2.1 <small>%</small></div>
+        <div class="kpi-d trend-up">Target under 3%</div></div><div class="kpi-c"><div class="kpi-l">Stock turns</div><div class="kpi-v">4.2 <small>/ year</small></div>
+        <div class="kpi-d trend-up">Up from 3.6 last year</div></div><div class="kpi-c"><div class="kpi-l">Open requisitions</div><div class="kpi-v">6</div>
+        <div class="kpi-d trend-flat">2 awaiting approval</div></div></div>
+      <div class="g-main">
+        <div class="col"><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Stock on hand</div><div class="ch-s">Ordered by urgency — days of cover is computed from actual consumption, not a fixed reorder point</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="scroll-x"><table class="dt"><thead><tr><th>Item</th><th>Lot</th><th class='num'>On hand</th><th class='num'>Days cover</th><th>Expiry</th><th>Status</th></tr></thead><tbody><tr><td><div class="t-main">HPV extraction kit</div><div class="t-sub">96-prep · Qiagen · KES 48,200 each</div></td><td><span class="mono-sm">4471</span></td><td class='num'>3</td><td class='num'>11</td><td>Aug 2027</td><td><span class="pip pip-bad">Reorder now</span></td></tr><tr><td><div class="t-main">Ferritin ELISA plates</div><div class="t-sub">96-well · KES 22,400 each</div></td><td><span class="mono-sm">8830</span></td><td class='num'>2</td><td class='num'>6</td><td>Mar 2027</td><td><span class="pip pip-warn">PO raised</span></td></tr><tr><td><div class="t-main">Pipette tips 200 µL</div><div class="t-sub">Filtered · rack of 960</div></td><td><span class="mono-sm">1192</span></td><td class='num'>14</td><td class='num'>19</td><td>n/a</td><td><span class="pip pip-warn">Below minimum</span></td></tr><tr><td><div class="t-main">Cryovials 2 mL</div><div class="t-sub">Externally threaded · box of 100</div></td><td><span class="mono-sm">7708</span></td><td class='num'>1,400</td><td class='num'>186</td><td><span style="color:var(--serious)">14 Jan 2027</span></td><td><span class="pip pip-warn">Expires before use</span></td></tr><tr><td><div class="t-main">EDTA tubes 4 mL</div><div class="t-sub">Vacutainer · box of 100</div></td><td><span class="mono-sm">5521</span></td><td class='num'>3,100</td><td class='num'>74</td><td>Nov 2027</td><td><span class="pip pip-good">Healthy</span></td></tr><tr><td><div class="t-main">HIV rapid test kit</div><div class="t-sub">Determine · box of 100</div></td><td><span class="mono-sm">6640</span></td><td class='num'>1,800</td><td class='num'>92</td><td>Jun 2027</td><td><span class="pip pip-good">Healthy</span></td></tr><tr><td><div class="t-main">Malaria RDT</div><div class="t-sub">SD Bioline · box of 25</div></td><td><span class="mono-sm">3317</span></td><td class='num'>2,250</td><td class='num'>140</td><td>Sep 2027</td><td><span class="pip pip-good">Healthy</span></td></tr></tbody></table></div></div>
+        <div class="card-foot"><span>Consumption is read from runs on the bench — issuing a plate to RUN-2411-09 decrements stock automatically.</span></div>
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Consumption and cover — HPV extraction kit</div><div class="ch-s">Weekly consumption against stock on hand · the forecast is the dashed projection</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="viz" id="cons"></div></div>
+        <div class="card-foot"><span class="chip chip-serious">Zero on 8 December</span><span>Supplier lead time 21 days — the order needed to be placed on 2 December.</span></div>
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Storage locations</div><div class="ch-s">Where stock physically is</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="scroll-x"><table class="dt"><thead><tr><th>Location</th><th>Condition</th><th class='num'>Items</th><th>Utilisation</th><th>Status</th></tr></thead><tbody><tr><td><div class="t-main">Cold room A</div><div class="t-sub">Reagent storage</div></td><td>2–8 °C</td><td class='num'>68</td><td><div class="bar"><span style="width:61%;background:var(--primary)"></span></div><div class="t-sub">61%</div></td><td><span class="pip pip-good">Normal</span></td></tr><tr><td><div class="t-main">FRZ-01</div><div class="t-sub">Specimen and reagent</div></td><td>−80 °C</td><td class='num'>41</td><td><div class="bar"><span style="width:72%;background:var(--primary)"></span></div><div class="t-sub">72%</div></td><td><span class="pip pip-good">Normal</span></td></tr><tr><td><div class="t-main">FRZ-02</div><div class="t-sub">Specimen</div></td><td>−80 °C</td><td class='num'>38</td><td><div class="bar"><span style="width:91%;background:var(--warn)"></span></div><div class="t-sub">91%</div></td><td><span class="pip pip-warn">Near capacity</span></td></tr><tr><td><div class="t-main">Dry store</div><div class="t-sub">Consumables</div></td><td>Ambient</td><td class='num'>67</td><td><div class="bar"><span style="width:44%;background:var(--primary)"></span></div><div class="t-sub">44%</div></td><td><span class="pip pip-good">Normal</span></td></tr></tbody></table></div></div>
+        <div class="card-foot"><span>FRZ-02 reaches capacity in about six weeks at the current accession rate.</span></div>
+      </section></div>
+        <div class="col"><section class="intel-card">
+        <div class="intel-head">
+          <svg class="intel-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="16" cy="16" r="5"/><path d="M16 4v4M16 24v4M4 16h4M24 16h4M7.5 7.5l2.8 2.8M21.7 21.7l2.8 2.8M24.5 7.5l-2.8 2.8M10.3 21.7l-2.8 2.8"/>
+          </svg>
+          <div class="stack"><span class="intel-t">Stock-out forecast</span><span class="intel-s">From consumption, not a fixed reorder point</span></div>
+        </div>
+        <div class="card-pad stack gap-10"><div class="pattern" style="cursor:default">
+        <div class="pattern-t">HPV extraction kit runs out on 8 December</div>
+        <div class="pattern-s" style="margin-top:5px">Three kits left, consuming 1.3 per week since the HPV run moved to four plates. Supplier lead time is 21 days, so the window to order without stopping the run has already closed.</div>
+        <div class="row gap-6 wrap" style="margin-top:10px"><button class="btn btn-sm btn-primary">Raise urgent requisition</button><button class="btn btn-sm">Find alternate supplier</button></div></div><div class="pattern" style="cursor:default">
+        <div class="pattern-t">Cryovials will expire before they are used</div>
+        <div class="pattern-s" style="margin-top:5px">1,400 units expire 14 January. At 180 per month, roughly 1,100 will be wasted — about KES 96,000. Two partner labs in the consortium could absorb them.</div>
+        <div class="row gap-6" style="margin-top:10px"><button class="btn btn-sm">Offer to partners</button></div></div><div class="audit">
+                      <div style="font-weight:550;color:var(--ink);margin-bottom:7px">Oona checked 214 line items overnight</div>
+                      <div class="audit-row"><span class="audit-n">3</span><span>need an order this week</span></div>
+                      <div class="audit-row"><span class="audit-n">4</span><span>will expire before they are consumed</span></div>
+                      <div class="audit-row"><span class="audit-n">207</span><span>adequately covered</span></div>
+                    </div></div>
+        <div class="card-foot"><a href="23-procurement.html" style="font-weight:500;color:var(--intel)">Open procurement →</a></div>
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Charged to</div><div class="ch-s">Consumables are a real grant cost, so they are allocated like one</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="stack gap-10"><div><div class="row gap-8" style="margin-bottom:5px">
+                       <span style="font-size:12.5px;font-weight:500">Wellcome · HPV study</span>
+                       <span class="small muted mla num">KES 3.41M</span></div><div class="bar"><span style="width:50%;background:var(--series-1)"></span></div></div><div><div class="row gap-8" style="margin-bottom:5px">
+                       <span style="font-size:12.5px;font-weight:500">Gates · maternal anaemia</span>
+                       <span class="small muted mla num">KES 2.26M</span></div><div class="bar"><span style="width:33%;background:var(--series-2)"></span></div></div><div><div class="row gap-8" style="margin-bottom:5px">
+                       <span style="font-size:12.5px;font-weight:500">NIH · CHW retention</span>
+                       <span class="small muted mla num">KES 0.82M</span></div><div class="bar"><span style="width:12%;background:var(--series-3)"></span></div></div><div><div class="row gap-8" style="margin-bottom:5px">
+                       <span style="font-size:12.5px;font-weight:500">Core / unallocated</span>
+                       <span class="small muted mla num">KES 0.35M</span></div><div class="bar"><span style="width:5%;background:var(--ink-4)"></span></div></div></div><p class="small muted" style="margin:10px 0 0">Unallocated stock is the figure auditors ask about. Oona keeps it visible rather than absorbing it into overhead.</p></div>
+        
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Recent movements</div><div class="ch-s">Last 24 hours</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="coc"><div class="coc-e"><div style="font-size:12.5px;color:var(--ink)"><b style="font-weight:500">−1</b> HPV extraction kit</div>
+                      <div class="small muted">Issued to RUN-2411-07 · M. Kazungu · 10:12</div></div><div class="coc-e"><div style="font-size:12.5px;color:var(--ink)"><b style="font-weight:500">−2</b> Ferritin ELISA plates</div>
+                      <div class="small muted">Issued to RUN-2411-09 · M. Kazungu · 09:50</div></div><div class="coc-e"><div style="font-size:12.5px;color:var(--ink)"><b style="font-weight:500">+48</b> EDTA tubes 4 mL</div>
+                      <div class="small muted">Returned unused from Team 3 · 09:05</div></div><div class="coc-e"><div style="font-size:12.5px;color:var(--ink)"><b style="font-weight:500">−140</b> HemoCue cuvettes</div>
+                      <div class="small muted">Issued to RUN-2411-08 · J. Safari · 08:30</div></div><div class="coc-e"><div style="font-size:12.5px;color:var(--ink)"><b style="font-weight:500">+600</b> Pipette tips 200 µL</div>
+                      <div class="small muted">Goods receipt GRN-0214 against PO-2026-0181 · 08:02</div></div></div></div>
+        
+      </section></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px 18px;font-size:11.5px;color:var(--ink-3);border-top:1px solid var(--line);margin-top:22px;padding-top:14px">
+        <span>214 line items · 4 locations</span><span>Stock value <b>KES 6.84M</b></span><span>Last cycle count <b>14 Nov 2026</b></span>
+        <span class="concept-flag">Concept prototype · single-state mock</span>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="assets/shell.js"></script>
+<script src="assets/oona.js"></script>
+<script>
+Oona.lineChart(document.getElementById('cons'), {
+  height: 250,
+  x: ['W41','W42','W43','W44','W45','W46','W47','W48','W49'],
+  series: [
+    { label: 'On hand', values: [11, 10, 8, 7, 6, 4, 3, null, null], area: true },
+    { label: 'Forecast', values: [null, null, null, null, null, null, 3, 1.7, 0.4], dashed: true, color: '--series-3' }
+  ],
+  yMax: 13, yTicks: 4, fmt: v => v + ' kits',
+  aria: 'Stock of HPV extraction kits falling from 11 to 3 over seven weeks, with a forecast reaching zero in week 49.'
+});
+</script>
+</body>
+</html>

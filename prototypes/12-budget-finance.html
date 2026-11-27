@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budget &amp; finance — Oona</title>
+<meta name="description" content="Oona concept prototype: Budget &amp; finance.">
+<link rel="stylesheet" href="assets/oona.css">
+
+</head>
+<body>
+<div class="app">
+  <main class="main" data-shell="finance"
+        data-crumbs="Kilifi Research Consortium|Organisation|Finance"
+        data-actions='<button class="btn btn-sm">Export to QuickBooks</button><button class="btn btn-sm btn-primary">Close period</button>'>
+    <div class="page">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:6px">Budget versus actual · commitments · forecast</div>
+          <h1 class="page-title">Budget &amp; finance</h1>
+          <div class="page-sub"><span class="chip chip-warn">KES 1.5M behind plan</span><span>Period 11 · closed through 31 October</span><span class="muted">·</span><span>5 cost centres · 9 funds</span><span class="muted">·</span><span>Reporting currency KES</span></div>
+        </div>
+        
+      </div>
+      <div class="kpi" style="margin-bottom:16px"><div class="kpi-c"><div class="kpi-l">Budget to date</div><div class="kpi-v">KES 68.4 <small>M</small></div>
+        <div class="kpi-d trend-flat">Phased across 11 periods</div></div><div class="kpi-c"><div class="kpi-l">Actual</div><div class="kpi-v">KES 66.9 <small>M</small></div><div class="bar" style="margin-top:9px"><span style="width:98%;background:var(--primary)"></span></div>
+        <div class="kpi-d trend-flat">97.8% of phased budget</div></div><div class="kpi-c"><div class="kpi-l">Committed</div><div class="kpi-v">KES 2.18 <small>M</small></div>
+        <div class="kpi-d trend-flat">Ordered, not yet invoiced</div></div><div class="kpi-c"><div class="kpi-l">Variance</div><div class="kpi-v" style='color:var(--warn)'>−KES 1.5 <small>M</small></div>
+        <div class="kpi-d trend-down">Underspend, not saving</div></div><div class="kpi-c"><div class="kpi-l">Monthly burn</div><div class="kpi-v">KES 4.6 <small>M</small></div>
+        <div class="kpi-d trend-flat">8% below plan</div></div><div class="kpi-c"><div class="kpi-l">Unposted items</div><div class="kpi-v" style='color:var(--warn)'>14</div>
+        <div class="kpi-d trend-flat">3 over 30 days old</div></div></div>
+      <div class="g-main">
+        <div class="col"><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Budget versus actual by cost centre</div><div class="ch-s">Period 11 · year to date · KES</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="scroll-x"><table class="dt"><thead><tr><th>Cost centre</th><th class='num'>Budget</th><th class='num'>Actual</th><th class='num'>Committed</th><th class='num'>Variance</th><th>Utilisation</th></tr></thead><tbody><tr><td><div class="t-main">KRC-01 Field operations</div><div class="t-sub">Transport, per diem, CHW stipends</div></td><td class='num'>24.60M</td><td class='num'>22.94M</td><td class='num'>0.31M</td><td class='num'><span style="color:var(--warn)">−1.66M</span></td><td><div class="bar"><span style="width:93%;background:var(--primary)"></span></div><div class="t-sub">93%</div></td></tr><tr><td><div class="t-main">KRC-02 Personnel</div><div class="t-sub">64 staff and CHWs</div></td><td class='num'>21.80M</td><td class='num'>20.42M</td><td class='num'>0.00M</td><td class='num'><span style="color:var(--warn)">−1.38M</span></td><td><div class="bar"><span style="width:94%;background:var(--primary)"></span></div><div class="t-sub">94%</div></td></tr><tr><td><div class="t-main">KRC-04 Laboratory</div><div class="t-sub">Reagents, consumables, equipment</div></td><td class='num'>12.90M</td><td class='num'>13.46M</td><td class='num'>1.28M</td><td class='num'><span style="color:var(--serious)">+0.56M</span></td><td><div class="bar"><span style="width:104%;background:var(--serious)"></span></div><div class="t-sub">104%</div></td></tr><tr><td><div class="t-main">KRC-03 Qualitative</div><div class="t-sub">Transcription, translation, coding</div></td><td class='num'>4.20M</td><td class='num'>4.08M</td><td class='num'>0.12M</td><td class='num'>−0.12M</td><td><div class="bar"><span style="width:97%;background:var(--primary)"></span></div><div class="t-sub">97%</div></td></tr><tr><td><div class="t-main">KRC-05 Core and overhead</div><div class="t-sub">Administration, audit, insurance</div></td><td class='num'>4.90M</td><td class='num'>6.00M</td><td class='num'>0.47M</td><td class='num'><span style="color:var(--serious)">+1.10M</span></td><td><div class="bar"><span style="width:122%;background:var(--serious)"></span></div><div class="t-sub">122%</div></td></tr></tbody></table></div></div>
+        <div class="card-foot"><span class="chip chip-serious">Two centres over budget</span><span>Laboratory overspend is largely the CF-01 repair and an early reagent order.</span></div>
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Spend by month and category</div><div class="ch-s">All programmes · KES millions</div></div>
+          <div class="ch-a"><div class="legend" id="lg-fin"></div></div>
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="viz" id="fin"></div></div>
+        <div class="card-foot"><span>Personnel is stable; field operations fell away from July when two posts went vacant.</span></div>
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Variance explanations</div><div class="ch-s">Required above KES 500k — the funder will ask</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="scroll-x"><table class="dt"><thead><tr><th>Centre</th><th class='num'>Variance</th><th>Explanation</th><th>By</th></tr></thead><tbody><tr><td><div class="t-main">KRC-01 Field</div></td><td class='num'>−1.66M</td><td><div class="t-main">Fewer field days than planned</div><div class="t-sub">Two researcher posts vacant since July; recruitment under way</div></td><td>A. Wanjiru</td></tr><tr><td><div class="t-main">KRC-02 Personnel</div></td><td class='num'>−1.38M</td><td><div class="t-main">The same two vacancies</div><div class="t-sub">Offers out, expected start January</div></td><td>A. Wanjiru</td></tr><tr><td><div class="t-main">KRC-04 Laboratory</div></td><td class='num'>+0.56M</td><td><div class="t-main">Unplanned centrifuge repair and early reagent purchase</div><div class="t-sub">Reagent order pulled forward to protect the HPV run</div></td><td>M. Kazungu</td></tr><tr><td><div class="t-main">KRC-05 Core</div></td><td class='num'>+1.10M</td><td><div class="t-main" style="color:var(--serious)">No explanation recorded</div><div class="t-sub">Blocks the Wellcome interim report</div></td><td>—</td></tr></tbody></table></div></div>
+        <div class="card-foot"><span class="chip chip-serious">1 explanation missing</span><span>The interim report cannot be submitted until KRC-05 is explained.</span></div>
+      </section></div>
+        <div class="col"><section class="intel-card">
+        <div class="intel-head">
+          <svg class="intel-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="16" cy="16" r="5"/><path d="M16 4v4M16 24v4M4 16h4M24 16h4M7.5 7.5l2.8 2.8M21.7 21.7l2.8 2.8M24.5 7.5l-2.8 2.8M10.3 21.7l-2.8 2.8"/>
+          </svg>
+          <div class="stack"><span class="intel-t">Financial intelligence</span><span class="intel-s">Thirty-one signals checked nightly</span></div>
+        </div>
+        <div class="card-pad stack gap-10"><div class="pattern" style="cursor:default">
+        <div class="pattern-t">Core and overhead is 22% over budget</div>
+        <div class="pattern-s" style="margin-top:5px">KES 1.10M above plan, driven by audit fees KES 0.4M above quote and an insurance renewal that rose 31%. Neither was re-forecast after the increase.</div>
+        <div class="row gap-6" style="margin-top:10px"><button class="btn btn-sm btn-intel">Open the transactions</button></div></div><div class="pattern" style="cursor:default">
+        <div class="pattern-t">Three unposted items are over 30 days old</div>
+        <div class="pattern-s" style="margin-top:5px">KES 184,000 in total. Unposted items at period close are the most common audit finding in this sector.</div>
+        </div><div class="audit"><div style="font-weight:550;color:var(--ink);margin-bottom:7px">Oona checked 31 signals</div><div class="audit-row"><span class="audit-n">1</span><span>needs a decision this week</span></div><div class="audit-row"><span class="audit-n">3</span><span>worth watching</span></div><div class="audit-row"><span class="audit-n">27</span><span>within normal variance</span></div></div></div>
+        
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Awaiting your approval</div><div class="ch-s">Finance Manager queue</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="att">
+        <span class="att-i" style="background:var(--serious-tint);color:var(--serious)">
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M10 5v6M10 14.4h.01"/></svg>
+        </span>
+        <div style="flex:1"><div class="att-t">REQ-2026-0233 · KES 289,200</div><div class="att-s">HPV extraction kits · budget available · pending 4 hours</div></div>
+      </div><div class="att">
+        <span class="att-i" style="background:var(--warn-tint);color:var(--warn)">
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M10 5v6M10 14.4h.01"/></svg>
+        </span>
+        <div style="flex:1"><div class="att-t">REQ-2026-0232 · KES 64,800</div><div class="att-s">Centrifuge rotor seal · CF-01 down 14 days</div></div>
+      </div><div class="att">
+        <span class="att-i" style="background:var(--warn-tint);color:var(--warn)">
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M10 5v6M10 14.4h.01"/></svg>
+        </span>
+        <div style="flex:1"><div class="att-t">Subaward disbursement · KES 1.84M</div><div class="att-s">Pwani Community Organisation · blocked on expenditure return</div></div>
+      </div><div class="att">
+        <span class="att-i" style="background:var(--surface-3);color:var(--ink-2)">
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M10 5v6M10 14.4h.01"/></svg>
+        </span>
+        <div style="flex:1"><div class="att-t">14 unposted journal items</div><div class="att-s">KES 412,000 · 3 over 30 days</div></div>
+      </div></div>
+        <div class="card-foot"><a href="23-procurement.html" style="font-weight:500">Open procurement →</a></div>
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Cost per participant</div><div class="ch-s">The figure only a connected platform can produce</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="scroll-x"><table class="dt"><thead><tr><th>Site</th><th class='num'>Cost</th><th>vs mean</th></tr></thead><tbody><tr><td><div class="t-main">Kilifi North</div></td><td class='num'>KES 4,180</td><td><span style="color:var(--serious)">+29%</span></td></tr><tr><td><div class="t-main">Kwale Town</div></td><td class='num'>KES 3,410</td><td>+5%</td></tr><tr><td><div class="t-main">Mtwapa</div></td><td class='num'>KES 3,190</td><td>−2%</td></tr><tr><td><div class="t-main">Msambweni</div></td><td class='num'>KES 3,120</td><td>−4%</td></tr></tbody></table></div><div class="ev ev-hyp"><div class="ev-label">Oona hypothesises</div>The Kilifi North difference is transport and specimen shipping, not staff time. Consolidating to twice-weekly lab runs would recover roughly KES 240 per participant.</div></div>
+        <div class="card-foot"><span>Built from finance, cohort, lab and logistics together.</span></div>
+      </section></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px 18px;font-size:11.5px;color:var(--ink-3);border-top:1px solid var(--line);margin-top:22px;padding-top:14px">
+        <span>Period <b class="mono">FY2026-P11</b></span><span>Closed through <b>31 Oct 2026</b></span><span>5 cost centres · 9 funds</span>
+        <span class="concept-flag">Concept prototype · single-state mock</span>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="assets/shell.js"></script>
+<script src="assets/oona.js"></script>
+<script>
+const CATS = [
+  { label: 'Personnel',  values: [1.84,1.86,1.88,1.90,1.92,1.92,1.88,1.84,1.84,1.86,1.84] },
+  { label: 'Field ops',  values: [2.10,2.24,2.18,2.36,2.28,2.30,1.86,1.74,1.80,1.78,1.72] },
+  { label: 'Laboratory', values: [0.94,1.02,1.18,1.24,1.30,1.26,1.34,1.42,1.38,1.46,1.52] },
+  { label: 'Core',       values: [0.42,0.44,0.46,0.48,0.52,0.58,0.62,0.64,0.68,0.72,0.84] }
+];
+Oona.lineChart(document.getElementById('fin'), {
+  height: 270,
+  x: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'],
+  series: CATS, yMax: 2.8, yTicks: 4,
+  yFmt: v => v.toFixed(1) + 'M', fmt: v => 'KES ' + v.toFixed(2) + 'M',
+  aria: 'Monthly spend by category. Field operations falls from July; laboratory rises steadily.'
+});
+document.getElementById('lg-fin').innerHTML = CATS
+  .map((c,i) => '<span><i style="background:var(--series-' + (i+1) + ')"></i>' + c.label + '</span>').join('');
+</script>
+</body>
+</html>

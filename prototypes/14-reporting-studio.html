@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reporting studio — Oona</title>
+<meta name="description" content="Oona concept prototype: Reporting studio.">
+<link rel="stylesheet" href="assets/oona.css">
+
+</head>
+<body>
+<div class="app">
+  <main class="main" data-shell="reporting"
+        data-crumbs="Kilifi Research Consortium|Organisation|Reporting"
+        data-actions='<button class="btn btn-sm">Indicator library</button><button class="btn btn-sm btn-primary">Generate draft</button>'>
+    <div class="page">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:6px">Funder reports · indicators · exports</div>
+          <h1 class="page-title">Reporting studio</h1>
+          <div class="page-sub"><span class="chip chip-warn">4 reports due</span><span>Wellcome interim · due 15 December</span><span class="muted">·</span><span>62% auto-filled</span><span class="muted">·</span><span>41 indicators in the library</span></div>
+        </div>
+        
+      </div>
+      <div class="kpi" style="margin-bottom:16px"><div class="kpi-c"><div class="kpi-l">Reports due</div><div class="kpi-v" style='color:var(--warn)'>4</div>
+        <div class="kpi-d trend-flat">Next in 18 days</div></div><div class="kpi-c"><div class="kpi-l">Auto-filled</div><div class="kpi-v">62 <small>%</small></div><div class="bar" style="margin-top:9px"><span style="width:62%;background:var(--primary)"></span></div>
+        <div class="kpi-d trend-flat">Of this report’s figures</div></div><div class="kpi-c"><div class="kpi-l">Indicators</div><div class="kpi-v">41</div>
+        <div class="kpi-d trend-flat">28 shared across funders</div></div><div class="kpi-c"><div class="kpi-l">Blocking issues</div><div class="kpi-v" style='color:var(--serious)'>2</div>
+        <div class="kpi-d trend-flat">Variance explanation · 1 dataset</div></div><div class="kpi-c"><div class="kpi-l">Last submitted</div><div class="kpi-v">2 Oct</div>
+        <div class="kpi-d trend-flat">Gates quarterly · accepted</div></div><div class="kpi-c"><div class="kpi-l">Export formats</div><div class="kpi-v">5</div>
+        <div class="kpi-d trend-flat">DHIS2 · CSV · Word · PDF · API</div></div></div>
+      <div class="g-main">
+        <div class="col"><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Wellcome interim report — draft</div><div class="ch-s">Every figure carries its source; nothing is typed twice</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div style="font-family:var(--display);font-size:19px;color:var(--deep);margin-bottom:4px">4.1 Progress against objectives</div><div class="ev ev-data"><div class="ev-label">Auto-filled from the platform</div>As of 31 October 2026 the study had enrolled <b style="color:var(--ink)">1,842</b> participants against a target of 2,400 (<b style="color:var(--ink)">76.8%</b>), across four sites in Kilifi and Kwale Counties. Retention at the Month 6 visit is <b style="color:var(--ink)">84.8%</b> (1,156 of 1,364 eligible). <b style="color:var(--ink)">38</b> of 46 planned qualitative interviews have been transcribed and coded.<div class="ask-src" style="margin-top:10px">Sources: <span class="chip chip-outline">Cohort · dataset v2026-10-31.1</span><span class="chip chip-outline">Listen · 38 transcripts</span></div></div><div style="font-family:var(--display);font-size:19px;color:var(--deep);margin:20px 0 4px">4.2 Emerging findings</div><div class="ev ev-hyp"><div class="ev-label">Oona drafted this — a researcher must accept it</div>Caregiver acceptance of HPV dose 1 is 67.1% overall, with substantial variation by site (52.6% to 74.2%). An investigation (INV-0142) found the site difference largely attenuates once provider recommendation is included (aOR 0.81, 95% CI 0.58–1.12), suggesting the gap reflects differential offer rather than differential willingness.<div style="margin-top:9px"><button class="btn btn-sm btn-primary">Accept</button> <button class="btn btn-sm">Edit</button> <button class="btn btn-sm btn-ghost">Reject</button></div></div><div style="font-family:var(--display);font-size:19px;color:var(--deep);margin:20px 0 4px">5.1 Financial summary</div><div class="ev ev-data"><div class="ev-label">Auto-filled from the ledger</div>Expenditure to 31 October 2026 is <b style="color:var(--ink)">KES 29.4M</b> of the KES 48.2M award (61%), against a phased budget of KES 30.6M.<div style="margin-top:9px;color:var(--serious)"><b>Blocked:</b> the KRC-05 variance of KES 1.10M has no recorded explanation. This section cannot be submitted until it does.</div></div></div>
+        <div class="card-foot"><span class="chip chip-warn">2 blocking issues</span><span>62% of the report is already filled from systems of record.</span></div>
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Indicator library</div><div class="ch-s">Define once, report to every funder in their own format</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="scroll-x"><table class="dt"><thead><tr><th>Indicator</th><th>Definition</th><th class='num'>Value</th><th>Used by</th></tr></thead><tbody><tr><td><div class="t-main">Participants enrolled</div></td><td>Count of consented, eligible enrolments</td><td class='num'>1,842</td><td><span class="chip chip-outline">Wellcome</span> <span class="chip chip-outline">County</span></td></tr><tr><td><div class="t-main">Retention at Month 6</div></td><td>Completed M6 / eligible cohort</td><td class='num'>84.8%</td><td><span class="chip chip-outline">Wellcome</span></td></tr><tr><td><div class="t-main">HPV dose 1 acceptance</div></td><td>Accepted / eligible caregivers</td><td class='num'>67.1%</td><td><span class="chip chip-outline">Wellcome</span> <span class="chip chip-outline">DHIS2</span></td></tr><tr><td><div class="t-main">Specimens processed</div></td><td>Accessioned and released</td><td class='num'>4,972</td><td><span class="chip chip-outline">Wellcome</span></td></tr><tr><td><div class="t-main">CHWs trained</div></td><td>Completed the full module</td><td class='num'>212</td><td><span class="chip chip-outline">NIH</span> <span class="chip chip-outline">County</span></td></tr><tr><td><div class="t-main">Cost per participant</div></td><td>Total programme cost / enrolled</td><td class='num'>KES 3,610</td><td><span class="chip chip-outline">Gates</span></td></tr></tbody></table></div></div>
+        <div class="card-foot"><span>One definition per indicator means two funders cannot be given two different numbers for the same thing.</span></div>
+      </section></div>
+        <div class="col"><section class="intel-card">
+        <div class="intel-head">
+          <svg class="intel-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="16" cy="16" r="5"/><path d="M16 4v4M16 24v4M4 16h4M24 16h4M7.5 7.5l2.8 2.8M21.7 21.7l2.8 2.8M24.5 7.5l-2.8 2.8M10.3 21.7l-2.8 2.8"/>
+          </svg>
+          <div class="stack"><span class="intel-t">Narrative drafting</span><span class="intel-s">Drafts from your own data, never from memory</span></div>
+        </div>
+        <div class="card-pad stack gap-10"><div class="pattern" style="cursor:default">
+        <div class="pattern-t">62% of this report filled automatically</div>
+        <div class="pattern-s" style="margin-top:5px">Enrolment, retention, qualitative progress, specimen counts and the financial summary all come from systems of record with a citation attached to each figure.</div>
+        </div><div class="pattern" style="cursor:default">
+        <div class="pattern-t">Two sections still need a human</div>
+        <div class="pattern-s" style="margin-top:5px">The emerging-findings narrative is machine-drafted and awaits researcher acceptance. The financial section is blocked on a missing variance explanation.</div>
+        </div><div class="audit"><div style="font-weight:550;color:var(--ink);margin-bottom:7px">Rules Oona follows when drafting</div><div class="audit-row"><span class="audit-n">1</span><span>every number carries its source and dataset version</span></div><div class="audit-row"><span class="audit-n">2</span><span>machine-written narrative is labelled, never passed off as yours</span></div><div class="audit-row"><span class="audit-n">3</span><span>if a figure cannot be sourced, it is left blank</span></div></div></div>
+        
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Report calendar</div><div class="ch-s">Next six months</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="coc"><div class="coc-e warn"><div style="font-size:12.5px;color:var(--ink)"><b style="font-weight:500">Overdue</b> — County cervical screening dataset</div><div class="small muted">UNFPA · 12 days late · export is ready</div></div><div class="coc-e warn"><div style="font-size:12.5px;color:var(--ink)"><b style="font-weight:500">15 Dec</b> — Wellcome interim</div><div class="small muted">Narrative, financial and indicators · drafting</div></div><div class="coc-e"><div style="font-size:12.5px;color:var(--ink)"><b style="font-weight:500">31 Dec</b> — Gates annual</div><div class="small muted">Annual narrative and indicator return</div></div><div class="coc-e"><div style="font-size:12.5px;color:var(--ink)"><b style="font-weight:500">31 Jan</b> — County quarterly × 2</div><div class="small muted">Standard county template</div></div><div class="coc-e"><div style="font-size:12.5px;color:var(--ink)"><b style="font-weight:500">31 Mar</b> — Wellcome audited statement</div><div class="small muted">External audit required</div></div></div></div>
+        
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Where reports go</div><div class="ch-s">Same indicators, different destinations</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="stack gap-11"><div class="row gap-10" style="align-items:flex-start">
+          <span style="flex:none;min-width:100px"><span class="chip chip-primary">DHIS2</span></span>
+          <div style="flex:1"><b style="font-weight:500;font-size:12.5px">Kenya HIS · monthly aggregate</b>
+            <div class="small muted" style="line-height:1.45">Approved indicators only · no identifiers ever leave</div></div></div><div class="row gap-10" style="align-items:flex-start">
+          <span style="flex:none;min-width:100px"><span class="chip chip-outline">Word</span></span>
+          <div style="flex:1"><b style="font-weight:500;font-size:12.5px">Funder narrative templates</b>
+            <div class="small muted" style="line-height:1.45">Wellcome, Gates and NIH templates held in the platform</div></div></div><div class="row gap-10" style="align-items:flex-start">
+          <span style="flex:none;min-width:100px"><span class="chip chip-outline">CSV</span></span>
+          <div style="flex:1"><b style="font-weight:500;font-size:12.5px">De-identified dataset export</b>
+            <div class="small muted" style="line-height:1.45">Runs the export de-identification profile and needs approval</div></div></div><div class="row gap-10" style="align-items:flex-start">
+          <span style="flex:none;min-width:100px"><span class="chip chip-outline">API</span></span>
+          <div style="flex:1"><b style="font-weight:500;font-size:12.5px">Partner dashboards</b>
+            <div class="small muted" style="line-height:1.45">Scoped token, rate-limited, every call audited</div></div></div></div></div>
+        
+      </section></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px 18px;font-size:11.5px;color:var(--ink-3);border-top:1px solid var(--line);margin-top:22px;padding-top:14px">
+        <span>41 indicators · 28 shared</span><span>4 reports due this quarter</span><span>Dataset <b class="mono">v2026-10-31.1</b></span>
+        <span class="concept-flag">Concept prototype · single-state mock</span>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="assets/shell.js"></script>
+<script src="assets/oona.js"></script>
+
+</body>
+</html>

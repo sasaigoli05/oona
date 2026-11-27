@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field logistics — Oona</title>
+<meta name="description" content="Oona concept prototype: Field logistics.">
+<link rel="stylesheet" href="assets/oona.css">
+
+</head>
+<body>
+<div class="app">
+  <main class="main" data-shell="logistics"
+        data-crumbs="Kilifi Research Consortium|Organisation|Logistics"
+        data-actions='<button class="btn btn-sm">Trip schedule</button><button class="btn btn-sm btn-primary">New travel request</button>'>
+    <div class="page">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:6px">Vehicles · travel · per diems · field assets</div>
+          <h1 class="page-title">Field logistics</h1>
+          <div class="page-sub"><span class="chip chip-good">6 teams deployed</span><span>5 vehicles · 3 counties</span><span class="muted">·</span><span>14 site visits this week</span><span class="muted">·</span><span>31 specimen shipments this month</span></div>
+        </div>
+        
+      </div>
+      <div class="kpi" style="margin-bottom:16px"><div class="kpi-c"><div class="kpi-l">Vehicles</div><div class="kpi-v">5</div>
+        <div class="kpi-d trend-flat">4 available · 1 in service</div></div><div class="kpi-c"><div class="kpi-l">Fuel this month</div><div class="kpi-v">KES 284 <small>k</small></div>
+        <div class="kpi-d trend-down">11% above last month</div></div><div class="kpi-c"><div class="kpi-l">Per diem claims</div><div class="kpi-v" style='color:var(--warn)'>38</div>
+        <div class="kpi-d trend-flat">6 awaiting approval</div></div><div class="kpi-c"><div class="kpi-l">Distance this month</div><div class="kpi-v">11,240 <small>km</small></div>
+        <div class="kpi-d trend-flat">Across 5 vehicles</div></div><div class="kpi-c"><div class="kpi-l">Field assets deployed</div><div class="kpi-v">41</div>
+        <div class="kpi-d trend-flat">36 tablets · 5 cold boxes</div></div><div class="kpi-c"><div class="kpi-l">Cost per field day</div><div class="kpi-v">KES 6,840</div>
+        <div class="kpi-d trend-flat">Including transport and per diem</div></div></div>
+      <div class="g-main">
+        <div class="col"><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Vehicle fleet</div><div class="ch-s">What is on the road, where, and what it costs</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="scroll-x"><table class="dt"><thead><tr><th>Vehicle</th><th>Assigned</th><th class='num'>Odometer</th><th class='num'>Fuel / 100 km</th><th>Service</th><th>State</th></tr></thead><tbody><tr><td><div class="t-main">KBZ 441J</div><div class="t-sub">Toyota Hilux 2021</div></td><td>Team 3 · Kilifi North</td><td class='num'>184,200</td><td class='num'>KES 1,640</td><td>Due 2,800 km</td><td><span class="pip pip-good">On the road</span></td></tr><tr><td><div class="t-main">KCA 118T</div><div class="t-sub">Toyota Land Cruiser 2019</div></td><td>Team 6 · Msambweni</td><td class='num'>241,800</td><td class='num'>KES 2,180</td><td><span style="color:var(--warn)">Due 400 km</span></td><td><span class="pip pip-warn">Service due</span></td></tr><tr><td><div class="t-main">KDD 902M</div><div class="t-sub">Toyota Hilux 2022</div></td><td>Team 1 · Mtwapa</td><td class='num'>96,400</td><td class='num'>KES 1,520</td><td>Due 6,100 km</td><td><span class="pip pip-good">On the road</span></td></tr><tr><td><div class="t-main">KBX 773P</div><div class="t-sub">Nissan NV350 2020</div></td><td>Laboratory courier</td><td class='num'>158,900</td><td class='num'>KES 1,710</td><td>Due 3,400 km</td><td><span class="pip pip-good">On the road</span></td></tr><tr><td><div class="t-main">KCF 205L</div><div class="t-sub">Toyota Hilux 2018</div></td><td>Unassigned</td><td class='num'>312,600</td><td class='num'>KES 2,440</td><td>In workshop</td><td><span class="pip pip-bad">In service 6 days</span></td></tr></tbody></table></div></div>
+        <div class="card-foot"><span>Fuel per 100 km is computed from logged trips and fuel cards, not from a claim form.</span></div>
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Trip schedule</div><div class="ch-s">This week · 14 site visits</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="scroll-x"><table class="dt"><thead><tr><th>Date</th><th>Team</th><th>Destination</th><th>Purpose</th><th>Vehicle</th></tr></thead><tbody><tr><td>Mon 24</td><td>Team 3</td><td>Kilifi North · Ganze</td><td>Month 6 visits × 12</td><td>KBZ 441J</td></tr><tr><td>Tue 25</td><td>Team 3</td><td>Kilifi North · Bamba</td><td>Month 6 visits × 9 · 2 referral follow-ups</td><td>KBZ 441J</td></tr><tr><td>Wed 26</td><td>Team 1</td><td>Mtwapa</td><td>Baseline × 14</td><td>KDD 902M</td></tr><tr><td>Wed 26</td><td>Courier</td><td>Kilifi North → lab</td><td>Specimen shipment SHP-0031</td><td>KBX 773P</td></tr><tr><td>Thu 27</td><td>Team 6</td><td>Msambweni coastal</td><td>Month 3 visits × 11</td><td>KCA 118T</td></tr><tr><td>Fri 28</td><td>Team 5</td><td>Msambweni</td><td>CHW supervision · 4 CHWs</td><td>KCA 118T</td></tr></tbody></table></div></div>
+        <div class="card-foot"><span>A trip is generated from the visits due, so the schedule and the fieldwork cannot drift apart.</span></div>
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Fuel and transport cost</div><div class="ch-s">Last eight months · KES thousands</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="viz" id="fuel"></div></div>
+        <div class="card-foot"><span>The rise from September tracks the extra lab courier runs from Kilifi North.</span></div>
+      </section></div>
+        <div class="col"><section class="intel-card">
+        <div class="intel-head">
+          <svg class="intel-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="16" cy="16" r="5"/><path d="M16 4v4M16 24v4M4 16h4M24 16h4M7.5 7.5l2.8 2.8M21.7 21.7l2.8 2.8M24.5 7.5l-2.8 2.8M10.3 21.7l-2.8 2.8"/>
+          </svg>
+          <div class="stack"><span class="intel-t">Logistics intelligence</span><span class="intel-s">From trips, shipments and fuel</span></div>
+        </div>
+        <div class="card-pad stack gap-10"><div class="pattern" style="cursor:default">
+        <div class="pattern-t">Specimen shipping from Kilifi North is inefficient</div>
+        <div class="pattern-s" style="margin-top:5px">31 shipments this month, average 14 specimens each, on a 62 km round trip. Consolidating to twice weekly would cut 11 trips and about KES 74,000 a month — and would also help the HPV turnaround, because plates would fill faster.</div>
+        <div class="row gap-6" style="margin-top:10px"><button class="btn btn-sm btn-intel">Model the consolidation</button></div></div><div class="pattern" style="cursor:default">
+        <div class="pattern-t">KCF 205L costs more to run than it is worth</div>
+        <div class="pattern-s" style="margin-top:5px">KES 2,440 per 100 km against a fleet average of KES 1,760, 312,600 km on the clock and six days in the workshop this month.</div>
+        </div></div>
+        
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Per diem claims</div><div class="ch-s">38 this month · 6 awaiting approval</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="scroll-x"><table class="dt"><thead><tr><th>Claimant</th><th class='num'>Days</th><th class='num'>Amount</th><th>State</th></tr></thead><tbody><tr><td><div class="t-main">J. Mwakio</div></td><td class='num'>5</td><td class='num'>KES 12,500</td><td><span class="pip pip-warn">Awaiting approval</span></td></tr><tr><td><div class="t-main">M. Achieng</div></td><td class='num'>4</td><td class='num'>KES 10,000</td><td><span class="pip pip-warn">Awaiting approval</span></td></tr><tr><td><div class="t-main">P. Chengo</div></td><td class='num'>5</td><td class='num'>KES 12,500</td><td><span class="pip pip-good">Approved</span></td></tr><tr><td><div class="t-main">S. Mwarabu</div></td><td class='num'>3</td><td class='num'>KES 7,500</td><td><span class="pip pip-good">Paid</span></td></tr><tr><td><div class="t-main">31 others</div></td><td class='num'>—</td><td class='num'>KES 268,000</td><td><span class="pip pip-good">Processed</span></td></tr></tbody></table></div></div>
+        <div class="card-foot"><span>Claims are matched to logged trips automatically; a claim without a trip is flagged.</span></div>
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Field assets</div><div class="ch-s">41 items deployed with teams</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="stack gap-11"><div class="row gap-10" style="align-items:flex-start">
+          <span style="flex:none;min-width:100px"><span class="chip chip-primary">36</span></span>
+          <div style="flex:1"><b style="font-weight:500;font-size:12.5px">Android tablets</b>
+            <div class="small muted" style="line-height:1.45">33 synced · 3 offline · all encrypted and remotely wipeable</div></div></div><div class="row gap-10" style="align-items:flex-start">
+          <span style="flex:none;min-width:100px"><span class="chip chip-outline">5</span></span>
+          <div style="flex:1"><b style="font-weight:500;font-size:12.5px">Cold boxes with loggers</b>
+            <div class="small muted" style="line-height:1.45">LG-218 to LG-222 · calibrated to Feb 2027</div></div></div><div class="row gap-10" style="align-items:flex-start">
+          <span style="flex:none;min-width:100px"><span class="chip chip-outline">6</span></span>
+          <div style="flex:1"><b style="font-weight:500;font-size:12.5px">Portable HemoCue units</b>
+            <div class="small muted" style="line-height:1.45">Calibrated to Feb 2027</div></div></div><div class="row gap-10" style="align-items:flex-start">
+          <span style="flex:none;min-width:100px"><span class="chip chip-outline">4</span></span>
+          <div style="flex:1"><b style="font-weight:500;font-size:12.5px">Solar charging kits</b>
+            <div class="small muted" style="line-height:1.45">Kilifi North and Msambweni, where mains power is unreliable</div></div></div></div></div>
+        
+      </section></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px 18px;font-size:11.5px;color:var(--ink-3);border-top:1px solid var(--line);margin-top:22px;padding-top:14px">
+        <span>5 vehicles · 11,240 km this month</span><span>31 specimen shipments</span><span>41 field assets deployed</span>
+        <span class="concept-flag">Concept prototype · single-state mock</span>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="assets/shell.js"></script>
+<script src="assets/oona.js"></script>
+<script>
+Oona.lineChart(document.getElementById('fuel'), {
+  height: 240,
+  x: ['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'],
+  series: [
+    { label: 'Fuel', values: [196,204,212,198,206,241,268,284], area: true },
+    { label: 'Vehicle service', values: [41,38,62,44,40,58,46,88], color: '--series-3' }
+  ],
+  yMax: 320, yTicks: 4, yFmt: v => Math.round(v) + 'k', fmt: v => 'KES ' + v + 'k',
+  aria: 'Fuel cost rising from 196 to 284 thousand shillings a month, with service costs spiking in November.'
+});
+</script>
+</body>
+</html>

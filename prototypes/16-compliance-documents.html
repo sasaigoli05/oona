@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compliance &amp; documents — Oona</title>
+<meta name="description" content="Oona concept prototype: Compliance &amp; documents.">
+<link rel="stylesheet" href="assets/oona.css">
+
+</head>
+<body>
+<div class="app">
+  <main class="main" data-shell="compliance"
+        data-crumbs="Kilifi Research Consortium|Organisation|Compliance"
+        data-actions='<button class="btn btn-sm">Audit pack</button><button class="btn btn-sm btn-primary">Upload document</button>'>
+    <div class="page">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:6px">Ethics · policies · registrations · audit</div>
+          <h1 class="page-title">Compliance &amp; documents</h1>
+          <div class="page-sub"><span class="chip chip-serious">2 approvals expiring</span><span>148 controlled documents</span><span class="muted">·</span><span>1 open audit finding</span><span class="muted">·</span><span>Next external audit March 2027</span></div>
+        </div>
+        
+      </div>
+      <div class="kpi" style="margin-bottom:16px"><div class="kpi-c"><div class="kpi-l">Controlled documents</div><div class="kpi-v">148</div>
+        <div class="kpi-d trend-flat">Versioned, with owners</div></div><div class="kpi-c"><div class="kpi-l">Expiring in 90 days</div><div class="kpi-v" style='color:var(--warn)'>5</div>
+        <div class="kpi-d trend-flat">2 are ethics approvals</div></div><div class="kpi-c"><div class="kpi-l">Open audit findings</div><div class="kpi-v" style='color:var(--serious)'>1</div>
+        <div class="kpi-d trend-flat">Procurement · single source</div></div><div class="kpi-c"><div class="kpi-l">Ethics approvals</div><div class="kpi-v">5</div>
+        <div class="kpi-d trend-flat">One per active study</div></div><div class="kpi-c"><div class="kpi-l">Policies current</div><div class="kpi-v">18 <small>/ 19</small></div>
+        <div class="kpi-d trend-flat">Data protection due for review</div></div><div class="kpi-c"><div class="kpi-l">Days to external audit</div><div class="kpi-v">124</div>
+        <div class="kpi-d trend-flat">March 2027</div></div></div>
+      <div class="g-main">
+        <div class="col"><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Ethics and regulatory approvals</div><div class="ch-s">The documents without which the research simply stops</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="scroll-x"><table class="dt"><thead><tr><th>Study</th><th>Approval</th><th>Reference</th><th>Expires</th><th>State</th></tr></thead><tbody><tr><td><div class="t-main">Adolescent Mental Health Pilot</div></td><td>KEMRI SERU</td><td><span class="mono-sm">SERU/4412/2025</span></td><td><span style="color:var(--serious)">14 Jan 2027</span></td><td><span class="pip pip-bad">48 days · renewal not filed</span></td></tr><tr><td><div class="t-main">Cervical Screening</div></td><td>Kilifi County ethics</td><td><span class="mono-sm">KC-ERC-2025-08</span></td><td><span style="color:var(--warn)">28 Feb 2027</span></td><td><span class="pip pip-warn">93 days</span></td></tr><tr><td><div class="t-main">HPV Acceptance &amp; Access</div></td><td>KEMRI SERU</td><td><span class="mono-sm">SERU/4188/2024</span></td><td>30 Sep 2027</td><td><span class="pip pip-good">Current</span></td></tr><tr><td><div class="t-main">Maternal Anaemia Cohort</div></td><td>KEMRI SERU</td><td><span class="mono-sm">SERU/4301/2025</span></td><td>15 Mar 2028</td><td><span class="pip pip-good">Current</span></td></tr><tr><td><div class="t-main">CHW Retention Study</div></td><td>KEMRI SERU + NIH IRB</td><td><span class="mono-sm">SERU/4466/2025</span></td><td>2 Nov 2028</td><td><span class="pip pip-good">Current</span></td></tr></tbody></table></div></div>
+        <div class="card-foot"><span class="chip chip-serious">Renewal lead time is typically 10 weeks</span><span>At 48 days, the Adolescent pilot is already inside the window where a gap is likely.</span></div>
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Audit findings</div><div class="ch-s">Open and closed, with the evidence attached</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="scroll-x"><table class="dt"><thead><tr><th>Finding</th><th>Raised</th><th>Owner</th><th>State</th></tr></thead><tbody><tr><td><div class="t-main">Single-source procurement above threshold</div><div class="t-sub">PO-2026-0174 liquid nitrogen · KES 240,000 · sole regional supplier</div></td><td>Internal · 12 Nov</td><td>Procurement</td><td><span class="pip pip-bad">Open · justification requested</span></td></tr><tr><td><div class="t-main">Unposted journal items over 30 days</div><div class="t-sub">Resolved by a monthly posting rule</div></td><td>External · Mar 2026</td><td>Finance</td><td><span class="pip pip-good">Closed 18 Jul</span></td></tr><tr><td><div class="t-main">Consent forms stored with response data</div><div class="t-sub">Resolved by separating identifiers into the Vault</div></td><td>External · Mar 2026</td><td>Data</td><td><span class="pip pip-good">Closed 2 Sep</span></td></tr><tr><td><div class="t-main">Subaward returns not consistently collected</div><div class="t-sub">Resolved by blocking disbursement on an overdue return</div></td><td>Internal · Jun 2026</td><td>Finance</td><td><span class="pip pip-good">Closed 14 Oct</span></td></tr></tbody></table></div></div>
+        <div class="card-foot"><span>Three of the four findings were closed by changing a rule in the platform, not by writing a memo.</span></div>
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Document register</div><div class="ch-s">Policies, agreements and registrations</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="scroll-x"><table class="dt"><thead><tr><th>Document</th><th>Version</th><th>Owner</th><th>Review due</th><th>State</th></tr></thead><tbody><tr><td><div class="t-main">Data protection policy</div><div class="t-sub">Kenya DPA 2019 compliance</div></td><td>v3</td><td>Data Manager</td><td><span style="color:var(--warn)">31 Dec 2026</span></td><td><span class="pip pip-warn">Review due</span></td></tr><tr><td><div class="t-main">Procurement policy</div></td><td>v3</td><td>Finance Manager</td><td>14 Jun 2027</td><td><span class="pip pip-good">Current</span></td></tr><tr><td><div class="t-main">NGO registration certificate</div></td><td>—</td><td>Executive Director</td><td>31 Mar 2027</td><td><span class="pip pip-good">Current</span></td></tr><tr><td><div class="t-main">Professional indemnity insurance</div></td><td>—</td><td>Finance Manager</td><td><span style="color:var(--warn)">31 Dec 2026</span></td><td><span class="pip pip-warn">Renewal quote received</span></td></tr><tr><td><div class="t-main">Standard subaward agreement</div></td><td>v4</td><td>Executive Director</td><td>1 Sep 2027</td><td><span class="pip pip-good">Current</span></td></tr><tr><td><div class="t-main">Laboratory SOP set</div></td><td>v9 · 41 procedures</td><td>Lab Manager</td><td>12 Apr 2027</td><td><span class="pip pip-good">Current</span></td></tr></tbody></table></div></div>
+        
+      </section></div>
+        <div class="col"><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Expiring soon</div><div class="ch-s">Ordered by how long the replacement takes, not by date</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="att">
+        <span class="att-i" style="background:var(--serious-tint);color:var(--serious)">
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M10 5v6M10 14.4h.01"/></svg>
+        </span>
+        <div style="flex:1"><div class="att-t">KEMRI SERU approval — 48 days</div><div class="att-s">Adolescent Mental Health Pilot · renewal takes about 10 weeks · already tight</div></div>
+      </div><div class="att">
+        <span class="att-i" style="background:var(--warn-tint);color:var(--warn)">
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M10 5v6M10 14.4h.01"/></svg>
+        </span>
+        <div style="flex:1"><div class="att-t">Professional indemnity insurance — 34 days</div><div class="att-s">Quote received, 31% higher than last year · not yet re-budgeted</div></div>
+      </div><div class="att">
+        <span class="att-i" style="background:var(--warn-tint);color:var(--warn)">
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M10 5v6M10 14.4h.01"/></svg>
+        </span>
+        <div style="flex:1"><div class="att-t">Data protection policy review — 34 days</div><div class="att-s">Annual review · Kenya DPA 2019</div></div>
+      </div><div class="att">
+        <span class="att-i" style="background:var(--warn-tint);color:var(--warn)">
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M10 5v6M10 14.4h.01"/></svg>
+        </span>
+        <div style="flex:1"><div class="att-t">County ethics approval — 93 days</div><div class="att-s">Cervical screening · study closes before this expires</div></div>
+      </div></div>
+        <div class="card-foot"><span>Lead time, not the date, is what makes something urgent.</span></div>
+      </section><section class="intel-card">
+        <div class="intel-head">
+          <svg class="intel-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="16" cy="16" r="5"/><path d="M16 4v4M16 24v4M4 16h4M24 16h4M7.5 7.5l2.8 2.8M21.7 21.7l2.8 2.8M24.5 7.5l-2.8 2.8M10.3 21.7l-2.8 2.8"/>
+          </svg>
+          <div class="stack"><span class="intel-t">Compliance intelligence</span><span class="intel-s">Checked nightly against the register</span></div>
+        </div>
+        <div class="card-pad stack gap-10"><div class="pattern" style="cursor:default">
+        <div class="pattern-t">The Adolescent pilot will likely have an approval gap</div>
+        <div class="pattern-s" style="margin-top:5px">Renewal takes about 10 weeks here and nothing has been filed with 48 days left. A gap means suspending enrolment, and the study already has only 148 participants.</div>
+        <div class="row gap-6" style="margin-top:10px"><button class="btn btn-sm btn-intel">Start the renewal</button></div></div><div class="pattern" style="cursor:default">
+        <div class="pattern-t">Three GCP certifications have lapsed</div>
+        <div class="pattern-s" style="margin-top:5px">Two field researchers and one laboratory technologist. The platform has already removed consent-taking from their devices, so the control is working — but three people cannot do part of their job.</div>
+        </div></div>
+        
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Retention schedule</div><div class="ch-s">What is kept, for how long, and then deleted</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="scroll-x"><table class="dt"><thead><tr><th>Record type</th><th>Retention</th></tr></thead><tbody><tr><td><div class="t-main">Consent forms</div></td><td>10 years after study close</td></tr><tr><td><div class="t-main">Research data</div></td><td>10 years after publication</td></tr><tr><td><div class="t-main">Audio recordings</div></td><td>24 months after recording</td></tr><tr><td><div class="t-main">Specimens</div></td><td>Per participant consent · to Sep 2029</td></tr><tr><td><div class="t-main">Financial records</div></td><td>7 years</td></tr><tr><td><div class="t-main">Audit logs</div></td><td>Indefinite</td></tr></tbody></table></div><p class="small muted" style="margin:10px 0 0">Deletion is scheduled and logged. Keeping data longer than consent allows is as much a breach as losing it.</p></div>
+        
+      </section></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px 18px;font-size:11.5px;color:var(--ink-3);border-top:1px solid var(--line);margin-top:22px;padding-top:14px">
+        <span>148 controlled documents</span><span>1 open audit finding</span><span>External audit <b>March 2027</b></span>
+        <span class="concept-flag">Concept prototype · single-state mock</span>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="assets/shell.js"></script>
+<script src="assets/oona.js"></script>
+
+</body>
+</html>

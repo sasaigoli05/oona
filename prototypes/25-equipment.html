@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipment &amp; assets — Oona</title>
+<meta name="description" content="Oona concept prototype: Equipment &amp; assets.">
+<link rel="stylesheet" href="assets/oona.css">
+
+</head>
+<body>
+<div class="app">
+  <main class="main" data-shell="equipment"
+        data-crumbs="Kilifi Research Consortium|Laboratory|Equipment"
+        data-actions='<button class="btn btn-sm">Log service</button><button class="btn btn-sm btn-primary">Add asset</button>'>
+    <div class="page">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:6px">Asset register · calibration · maintenance</div>
+          <h1 class="page-title">Equipment &amp; assets</h1>
+          <div class="page-sub"><span class="chip chip-warn">1 out of service</span><span>12 laboratory assets · 41 organisation-wide</span><span class="muted">·</span><span>Replacement value KES 18.4M</span><span class="muted">·</span><span>Next calibration 6 December</span></div>
+        </div>
+        
+      </div>
+      <div class="kpi" style="margin-bottom:16px"><div class="kpi-c"><div class="kpi-l">Assets in service</div><div class="kpi-v">11 <small>/ 12</small></div>
+        <div class="kpi-d trend-flat">Centrifuge CF-01 down 14 days</div></div><div class="kpi-c"><div class="kpi-l">Calibrations current</div><div class="kpi-v" style='color:var(--warn)'>11 <small>/ 12</small></div>
+        <div class="kpi-d trend-flat">1 due in 9 days</div></div><div class="kpi-c"><div class="kpi-l">Unplanned downtime</div><div class="kpi-v">4.1 <small>%</small></div>
+        <div class="kpi-d trend-flat">Target under 5%</div></div><div class="kpi-c"><div class="kpi-l">Replacement value</div><div class="kpi-v">KES 18.4 <small>M</small></div>
+        <div class="kpi-d trend-flat">Laboratory assets only</div></div><div class="kpi-c"><div class="kpi-l">Under warranty</div><div class="kpi-v">7 <small>/ 12</small></div>
+        <div class="kpi-d trend-flat">2 expire within 6 months</div></div><div class="kpi-c"><div class="kpi-l">Open work orders</div><div class="kpi-v">2</div>
+        <div class="kpi-d trend-flat">1 awaiting a part</div></div></div>
+      <div class="g-main">
+        <div class="col"><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Asset register</div><div class="ch-s">Laboratory equipment · calibration and service state</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="scroll-x"><table class="dt"><thead><tr><th>Asset</th><th>Serial</th><th>Calibration</th><th>Last service</th><th>State</th></tr></thead><tbody><tr><td><div class="t-main">Centrifuge CF-01</div><div class="t-sub">Eppendorf 5810R · 2021</div></td><td><span class="mono-sm">58102-4471</span></td><td>Current to Jun 2027</td><td>14 Nov 2026</td><td><span class="pip pip-bad">Out of service</span></td></tr><tr><td><div class="t-main">Thermocycler TC-02</div><div class="t-sub">Bio-Rad CFX96 · 2022</div></td><td><span class="mono-sm">CFX-99120</span></td><td><span style="color:var(--warn)">Due 6 Dec 2026</span></td><td>6 Dec 2025</td><td><span class="pip pip-warn">Calibration due</span></td></tr><tr><td><div class="t-main">Freezer FRZ-02</div><div class="t-sub">Thermo TSX −80 · 2020</div></td><td><span class="mono-sm">TSX-40086A</span></td><td>Current to Apr 2027</td><td>25 Nov 2026</td><td><span class="pip pip-warn">Under observation</span></td></tr><tr><td><div class="t-main">Thermocycler TC-01</div><div class="t-sub">Bio-Rad CFX96 · 2022</div></td><td><span class="mono-sm">CFX-99118</span></td><td>Current to Mar 2027</td><td>14 Mar 2026</td><td><span class="pip pip-good">In service</span></td></tr><tr><td><div class="t-main">Freezer FRZ-01</div><div class="t-sub">Thermo TSX −80 · 2021</div></td><td><span class="mono-sm">TSX-40082B</span></td><td>Current to Apr 2027</td><td>12 Oct 2026</td><td><span class="pip pip-good">In service</span></td></tr><tr><td><div class="t-main">Centrifuge CF-02</div><div class="t-sub">Eppendorf 5702 · 2023</div></td><td><span class="mono-sm">57021-8830</span></td><td>Current to Sep 2027</td><td>2 Sep 2026</td><td><span class="pip pip-good">In service</span></td></tr><tr><td><div class="t-main">ELISA reader</div><div class="t-sub">BioTek 800TS · 2022</div></td><td><span class="mono-sm">800TS-2214</span></td><td>Current to Jan 2027</td><td>18 Jan 2026</td><td><span class="pip pip-good">In service</span></td></tr><tr><td><div class="t-main">HemoCue Hb 801 × 4</div><div class="t-sub">Field units</div></td><td><span class="mono-sm">various</span></td><td>Current to Feb 2027</td><td>4 Feb 2026</td><td><span class="pip pip-good">In service</span></td></tr></tbody></table></div></div>
+        <div class="card-foot"><span>A lapsed calibration blocks the runs that depend on that instrument — the platform refuses, it does not warn.</span></div>
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Work order WO-0044 — Centrifuge CF-01</div><div class="ch-s">Rotor seal failure · opened 14 November</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="coc">
+                   <div class="coc-e warn"><div style="font-size:12.5px;color:var(--ink)"><b style="font-weight:500">Fault reported</b> — abnormal vibration and seal leak</div>
+                     <div class="small muted">J. Safari · 14 Nov 09:12 · instrument taken out of service immediately</div></div>
+                   <div class="coc-e"><div style="font-size:12.5px;color:var(--ink)"><b style="font-weight:500">Diagnosed</b> by supplier engineer, remote</div>
+                     <div class="small muted">Rotor seal assembly · part 5810-R-SEAL · 16 Nov</div></div>
+                   <div class="coc-e"><div style="font-size:12.5px;color:var(--ink)"><b style="font-weight:500">Requisition raised</b> REQ-2026-0232</div>
+                     <div class="small muted">KES 64,800 · awaiting Finance Manager approval · 27 Nov</div></div>
+                   <div class="coc-e"><div style="font-size:12.5px;color:var(--ink-3)">Then: part shipped, 14-day lead time</div>
+                     <div class="small muted">Estimated return to service 15 December</div></div>
+                 </div><div class="ev ev-data"><div class="ev-label">Our data show</div>CF-02 has absorbed the load for 13 days. Processing time per batch is up 22 minutes, which is a measurable part of why HPV turnaround sits at 8.9 days against a 7-day target.</div></div>
+        <div class="card-foot"><a href="23-procurement.html" style="font-weight:500">Open the requisition →</a></div>
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Temperature monitoring</div><div class="ch-s">FRZ-02 · last 7 days · 5-minute interval</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="viz" id="temps"></div></div>
+        <div class="card-foot"><span class="chip chip-serious">Excursion 24 Nov</span><span>Reached −64 °C for 22 minutes. 118 specimens flagged for integrity review.</span></div>
+      </section></div>
+        <div class="col"><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Calibration calendar</div><div class="ch-s">Next 12 months</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="coc"><div class="coc-e warn"><div style="font-size:12.5px;color:var(--ink)"><b style="font-weight:500">6 Dec 2026</b> — Thermocycler TC-02</div>
+                      <div class="small muted">Annual · blocks HPV runs if lapsed · <b style="color:var(--warn)">9 days</b></div></div><div class="coc-e"><div style="font-size:12.5px;color:var(--ink)"><b style="font-weight:500">18 Jan 2027</b> — ELISA reader</div>
+                      <div class="small muted">Annual · blocks ferritin runs</div></div><div class="coc-e"><div style="font-size:12.5px;color:var(--ink)"><b style="font-weight:500">4 Feb 2027</b> — HemoCue × 4</div>
+                      <div class="small muted">Annual · field units, calibrate in rotation</div></div><div class="coc-e"><div style="font-size:12.5px;color:var(--ink)"><b style="font-weight:500">14 Mar 2027</b> — Thermocycler TC-01</div>
+                      <div class="small muted">Annual</div></div><div class="coc-e"><div style="font-size:12.5px;color:var(--ink)"><b style="font-weight:500">12 Apr 2027</b> — FRZ-01 and FRZ-02</div>
+                      <div class="small muted">Annual probe verification</div></div></div></div>
+        
+      </section><section class="intel-card">
+        <div class="intel-head">
+          <svg class="intel-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="16" cy="16" r="5"/><path d="M16 4v4M16 24v4M4 16h4M24 16h4M7.5 7.5l2.8 2.8M21.7 21.7l2.8 2.8M24.5 7.5l-2.8 2.8M10.3 21.7l-2.8 2.8"/>
+          </svg>
+          <div class="stack"><span class="intel-t">Maintenance intelligence</span><span class="intel-s">From service history across 41 assets</span></div>
+        </div>
+        <div class="card-pad stack gap-10"><div class="pattern" style="cursor:default">
+        <div class="pattern-t">CF-01 seal failures are becoming more frequent</div>
+        <div class="pattern-s" style="margin-top:5px">Third seal replacement in 26 months, against a 36-month expected interval. Cumulative repair cost is now 41% of replacement cost.</div>
+        <div class="row gap-6" style="margin-top:9px"><button class="btn btn-sm btn-intel">Model replace vs repair</button></div></div><div class="pattern" style="cursor:default">
+        <div class="pattern-t">FRZ-02 compressor is drawing more current</div>
+        <div class="pattern-s" style="margin-top:5px">Up 9% over six months, and it now holds −78.1 °C rather than −79.4 °C. Often an early sign of compressor wear. Worth a service visit before failure.</div>
+        </div><div class="audit">
+                      <div style="font-weight:550;color:var(--ink);margin-bottom:7px">A failed −80 freezer is the single largest research risk here</div>
+                      <div class="audit-row"><span class="audit-n">2,840</span><span>specimens in FRZ-01</span></div>
+                      <div class="audit-row"><span class="audit-n">1</span><span>backup freezer, at 91% capacity</span></div>
+                      <div class="audit-row"><span class="audit-n">0</span><span>spare capacity if both fill</span></div>
+                    </div></div>
+        
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Asset cost allocation</div><div class="ch-s">Depreciation charged to the grants that use the instrument</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="stack gap-10"><div><div class="row gap-8" style="margin-bottom:5px">
+                       <span style="font-size:12.5px;font-weight:500">Wellcome · HPV study</span>
+                       <span class="small muted mla num">KES 1.42M</span></div><div class="bar"><span style="width:48%;background:var(--series-1)"></span></div></div><div><div class="row gap-8" style="margin-bottom:5px">
+                       <span style="font-size:12.5px;font-weight:500">Gates · maternal anaemia</span>
+                       <span class="small muted mla num">KES 0.98M</span></div><div class="bar"><span style="width:33%;background:var(--series-2)"></span></div></div><div><div class="row gap-8" style="margin-bottom:5px">
+                       <span style="font-size:12.5px;font-weight:500">NIH · CHW retention</span>
+                       <span class="small muted mla num">KES 0.34M</span></div><div class="bar"><span style="width:11%;background:var(--series-3)"></span></div></div><div><div class="row gap-8" style="margin-bottom:5px">
+                       <span style="font-size:12.5px;font-weight:500">Core</span>
+                       <span class="small muted mla num">KES 0.24M</span></div><div class="bar"><span style="width:8%;background:var(--ink-4)"></span></div></div></div><p class="small muted" style="margin:10px 0 0">Usage is drawn from run records, so allocation reflects which study actually used the instrument.</p></div>
+        
+      </section></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px 18px;font-size:11.5px;color:var(--ink-3);border-top:1px solid var(--line);margin-top:22px;padding-top:14px">
+        <span>12 laboratory assets · 41 organisation-wide</span><span>Replacement value <b>KES 18.4M</b></span><span>2 open work orders</span>
+        <span class="concept-flag">Concept prototype · single-state mock</span>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="assets/shell.js"></script>
+<script src="assets/oona.js"></script>
+<script>
+Oona.lineChart(document.getElementById('temps'), {
+  height: 240,
+  x: ['21 Nov','22 Nov','23 Nov','24 Nov','25 Nov','26 Nov','27 Nov'],
+  series: [{ label: 'FRZ-02', values: [-79.2, -79.0, -78.8, -64.0, -78.4, -78.2, -78.1] }],
+  yMin: -84, yMax: -58, yTicks: 4,
+  ref: -70, refLabel: 'alarm threshold −70 °C',
+  yFmt: v => Math.round(v) + '°',
+  fmt: v => v.toFixed(1) + ' °C',
+  aria: 'Freezer FRZ-02 temperature over seven days, normally about minus 79 degrees, with an excursion to minus 64 on 24 November.'
+});
+</script>
+</body>
+</html>

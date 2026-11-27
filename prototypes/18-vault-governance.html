@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vault &amp; governance — Oona</title>
+<meta name="description" content="Oona concept prototype: Vault &amp; governance.">
+<link rel="stylesheet" href="assets/oona.css">
+
+</head>
+<body>
+<div class="app">
+  <main class="main" data-shell="vault"
+        data-crumbs="Kilifi Research Consortium|Organisation|Vault"
+        data-actions='<button class="btn btn-sm">Export audit log</button><button class="btn btn-sm btn-primary">Review access</button>'>
+    <div class="page">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:6px">Identity · consent · provenance · audit · export</div>
+          <h1 class="page-title">Vault &amp; governance</h1>
+          <div class="page-sub"><span class="chip chip-good">All controls active</span><span>64 users · 11 roles</span><span class="muted">·</span><span>18 frozen dataset versions</span><span class="muted">·</span><span>412,886 audit events this year</span></div>
+        </div>
+        
+      </div>
+      <div class="kpi" style="margin-bottom:16px"><div class="kpi-c"><div class="kpi-l">Users</div><div class="kpi-v">64</div>
+        <div class="kpi-d trend-flat">Across 11 roles and 6 organisations</div></div><div class="kpi-c"><div class="kpi-l">Identifier access</div><div class="kpi-v" style='color:var(--warn)'>4 <small>people</small></div>
+        <div class="kpi-d trend-flat">Can re-identify a participant</div></div><div class="kpi-c"><div class="kpi-l">Frozen datasets</div><div class="kpi-v">18</div>
+        <div class="kpi-d trend-flat">Every analysis cites one</div></div><div class="kpi-c"><div class="kpi-l">Audit events</div><div class="kpi-v">412,886</div>
+        <div class="kpi-d trend-flat">This year · append-only</div></div><div class="kpi-c"><div class="kpi-l">Export requests</div><div class="kpi-v" style='color:var(--warn)'>2 <small>pending</small></div>
+        <div class="kpi-d trend-flat">Both need approval</div></div><div class="kpi-c"><div class="kpi-l">Consent records</div><div class="kpi-v">4,218</div>
+        <div class="kpi-d trend-flat">Per purpose and per channel</div></div></div>
+      <div class="g-main">
+        <div class="col"><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Who can see what</div><div class="ch-s">Permissions derive from position in the organisation, not a list someone maintains</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="scroll-x"><table class="dt"><thead><tr><th>Role</th><th class='num'>People</th><th>Participant data</th><th>Identifiers</th><th>Finance</th><th>Export</th></tr></thead><tbody><tr><td><div class="t-main">Executive Director</div></td><td class='num'>1</td><td>All studies</td><td><span class="pip pip-warn">Yes · logged</span></td><td>Full</td><td><span class="pip pip-good">Approve</span></td></tr><tr><td><div class="t-main">Principal Investigator</div></td><td class='num'>3</td><td>Own studies</td><td><span class="pip pip-warn">Yes · logged</span></td><td>Own grants</td><td><span class="pip pip-good">Request</span></td></tr><tr><td><div class="t-main">Data Manager</div></td><td class='num'>2</td><td>All studies · de-identified</td><td><span class="pip pip-warn">Yes · logged</span></td><td>None</td><td><span class="pip pip-good">Approve</span></td></tr><tr><td><div class="t-main">Field Researcher</div></td><td class='num'>38</td><td>Assigned participants only</td><td><span class="pip pip-idle">No</span></td><td>None</td><td><span class="pip pip-idle">No</span></td></tr><tr><td><div class="t-main">Laboratory Technologist</div></td><td class='num'>12</td><td>Specimen records only</td><td><span class="pip pip-idle">No</span></td><td>None</td><td><span class="pip pip-idle">No</span></td></tr><tr><td><div class="t-main">Finance Manager</div></td><td class='num'>1</td><td>Aggregate only</td><td><span class="pip pip-idle">No</span></td><td>Full</td><td><span class="pip pip-idle">No</span></td></tr><tr><td><div class="t-main">Partner staff</div></td><td class='num'>7</td><td>Own site only</td><td><span class="pip pip-idle">No</span></td><td>None</td><td><span class="pip pip-idle">No</span></td></tr></tbody></table></div></div>
+        <div class="card-foot"><span>A field researcher at Mtwapa cannot open a Kilifi North participant. That is derived from the org hierarchy, not configured per person.</span></div>
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Dataset versions</div><div class="ch-s">Frozen, immutable, and cited by every analysis</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="scroll-x"><table class="dt"><thead><tr><th>Version</th><th>Frozen</th><th class='num'>Records</th><th>Cited by</th><th>State</th></tr></thead><tbody><tr><td><span class="mono-sm">v2026-10-31.1</span></td><td>31 Oct 2026</td><td class='num'>1,842</td><td>Wellcome interim report</td><td><span class="pip pip-good">Current</span></td></tr><tr><td><span class="mono-sm">v2026-09-21.3</span></td><td>21 Sep 2026</td><td class='num'>1,839</td><td>INV-0142 · 6 model runs</td><td><span class="pip pip-good">Retained</span></td></tr><tr><td><span class="mono-sm">v2026-09-21.2</span></td><td>21 Sep 2026</td><td class='num'>1,839</td><td>—</td><td><span class="pip pip-idle">Superseded same day</span></td></tr><tr><td><span class="mono-sm">v2026-06-30.1</span></td><td>30 Jun 2026</td><td class='num'>1,204</td><td>Gates quarterly report</td><td><span class="pip pip-good">Retained</span></td></tr><tr><td><span class="mono-sm">v2026-03-31.1</span></td><td>31 Mar 2026</td><td class='num'>684</td><td>Baseline paper · under review</td><td><span class="pip pip-good">Retained</span></td></tr></tbody></table></div></div>
+        <div class="card-foot"><span>Re-running an analysis on a newer version produces a new result, never a quietly updated old one.</span></div>
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Audit log</div><div class="ch-s">Human and automated actions recorded identically</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="scroll-x"><table class="dt"><thead><tr><th>When</th><th>Actor</th><th>Action</th><th>Subject</th></tr></thead><tbody><tr><td>27 Nov 10:22</td><td>M. Kazungu</td><td><div class="t-main">Raised requisition REQ-2026-0233</div></td><td>KES 289,200</td></tr><tr><td>27 Nov 09:41</td><td>M. Kazungu</td><td><div class="t-main">Stored specimen aliquots</div></td><td>SPC-26-04412 × 3</td></tr><tr><td>27 Nov 08:42</td><td>J. Safari</td><td><div class="t-main">Accessioned specimen</div></td><td>SPC-26-04412</td></tr><tr><td>27 Nov 03:14</td><td><span class="chip chip-intel">Oona</span></td><td><div class="t-main">Opened investigation</div></td><td>INV-0142</td></tr><tr><td>24 Nov 23:14</td><td><span class="chip chip-intel">Oona</span></td><td><div class="t-main">Held 118 specimens for integrity review</div></td><td>FRZ-02 excursion</td></tr><tr><td>24 Nov 16:20</td><td>A. Mwangome</td><td><div class="t-main">Released result to participant record</div></td><td>OONA-KFN-0418</td></tr><tr><td>21 Nov 11:08</td><td>A. Wanjiru</td><td><div class="t-main">Re-identified participant</div></td><td><span style="color:var(--warn)">OONA-KFN-0380 · reason: referral follow-up</span></td></tr></tbody></table></div></div>
+        <div class="card-foot"><span class="chip chip-warn">Re-identification is reason-coded</span><span>Four people can do it; every instance is logged with a reason and reviewed monthly.</span></div>
+      </section></div>
+        <div class="col"><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Export requests</div><div class="ch-s">Nothing leaves without approval</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="att">
+        <span class="att-i" style="background:var(--warn-tint);color:var(--warn)">
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M10 5v6M10 14.4h.01"/></svg>
+        </span>
+        <div style="flex:1"><div class="att-t">De-identified dataset → Pwani University</div><div class="att-s">Qualitative analysis collaboration · 1,842 records · de-identification profile applied · awaiting Data Manager</div></div>
+      </div><div class="att">
+        <span class="att-i" style="background:var(--warn-tint);color:var(--warn)">
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M10 5v6M10 14.4h.01"/></svg>
+        </span>
+        <div style="flex:1"><div class="att-t">Aggregate indicators → UNFPA</div><div class="att-s">Cervical screening deliverable · 11 indicators · no record-level data</div></div>
+      </div><div class="att">
+        <span class="att-i" style="background:var(--good-tint);color:var(--good)">
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M10 5v6M10 14.4h.01"/></svg>
+        </span>
+        <div style="flex:1"><div class="att-t">Monthly aggregate → DHIS2</div><div class="att-s">Standing approval · approved indicators only · last run 1 Nov</div></div>
+      </div></div>
+        <div class="card-foot"><span>Every export records who approved it, what profile was applied, and exactly which records left.</span></div>
+      </section><section class="intel-card">
+        <div class="intel-head">
+          <svg class="intel-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="16" cy="16" r="5"/><path d="M16 4v4M16 24v4M4 16h4M24 16h4M7.5 7.5l2.8 2.8M21.7 21.7l2.8 2.8M24.5 7.5l-2.8 2.8M10.3 21.7l-2.8 2.8"/>
+          </svg>
+          <div class="stack"><span class="intel-t">Governance intelligence</span><span class="intel-s">Access patterns reviewed nightly</span></div>
+        </div>
+        <div class="card-pad stack gap-10"><div class="pattern" style="cursor:default">
+        <div class="pattern-t">No unusual access this month</div>
+        <div class="pattern-s" style="margin-top:5px">Four re-identification events, all reason-coded and all by people whose role permits it. No access outside assigned sites. No bulk reads.</div>
+        <div class="row gap-6" style="margin-top:9px"><span class="chip chip-good">Clean</span></div></div><div class="pattern" style="cursor:default">
+        <div class="pattern-t">Two users have more access than their work requires</div>
+        <div class="pattern-s" style="margin-top:5px">A field supervisor who moved teams in August retains access to their former site, and a partner account has not been used in 94 days.</div>
+        <div class="row gap-6" style="margin-top:10px"><button class="btn btn-sm">Review these two</button></div></div></div>
+        
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Consent at a glance</div><div class="ch-s">Enforced at point of use, not at enrolment</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="stack gap-10"><div><div class="row gap-8" style="margin-bottom:5px"><span style="font-size:12.5px;font-weight:500">Study participation</span><span class="small muted mla num">4,218 / 4,218</span></div><div class="bar"><span style="width:100%;background:var(--good)"></span></div></div><div><div class="row gap-8" style="margin-bottom:5px"><span style="font-size:12.5px;font-weight:500">Longitudinal follow-up</span><span class="small muted mla num">4,102 / 4,218</span></div><div class="bar"><span style="width:97%;background:var(--good)"></span></div></div><div><div class="row gap-8" style="margin-bottom:5px"><span style="font-size:12.5px;font-weight:500">Specimen storage</span><span class="small muted mla num">3,884 / 4,218</span></div><div class="bar"><span style="width:92%;background:var(--primary)"></span></div></div><div><div class="row gap-8" style="margin-bottom:5px"><span style="font-size:12.5px;font-weight:500">WhatsApp contact</span><span class="small muted mla num">3,370 / 4,218</span></div><div class="bar"><span style="width:80%;background:var(--clay)"></span></div></div><div><div class="row gap-8" style="margin-bottom:5px"><span style="font-size:12.5px;font-weight:500">Quotation in publications</span><span class="small muted mla num">1,964 / 4,218</span></div><div class="bar"><span style="width:47%;background:var(--ink-4)"></span></div></div><div><div class="row gap-8" style="margin-bottom:5px"><span style="font-size:12.5px;font-weight:500">Future studies</span><span class="small muted mla num">1,102 / 4,218</span></div><div class="bar"><span style="width:26%;background:var(--ink-4)"></span></div></div></div><p class="small muted" style="margin:10px 0 0">848 participants declined WhatsApp contact. The platform will not send to them even if a rule asks it to.</p></div>
+        
+      </section></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px 18px;font-size:11.5px;color:var(--ink-3);border-top:1px solid var(--line);margin-top:22px;padding-top:14px">
+        <span>64 users · 11 roles</span><span>18 frozen datasets</span><span>412,886 audit events this year</span>
+        <span class="concept-flag">Concept prototype · single-state mock</span>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="assets/shell.js"></script>
+<script src="assets/oona.js"></script>
+
+</body>
+</html>

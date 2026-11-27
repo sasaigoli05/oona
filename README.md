@@ -10,45 +10,68 @@ technology platform for women's health, community health and global health resea
 
 ---
 
-## The three deliverables
+## What this is
+
+**One platform, three workspaces** — because a research organisation runs a study, a laboratory
+and an institution, and today those live in a survey tool, a spreadsheet and an accounting package.
+The thesis: *the one place where a participant, their specimen, and the grant that funded both are
+the same record.*
 
 | | What | Where |
 |---|---|---|
-| **A** | Five HTML concept prototypes + design system | [`prototypes/index.html`](prototypes/index.html) |
+| **A** | 23 prototype screens across 3 workspaces | [`prototypes/index.html`](prototypes/index.html) |
 | **B** | Technical and product scope document | [`docs/Oona-Technical-Scope.docx`](docs/Oona-Technical-Scope.docx) |
-| **C** | Pitch deck (19 slides) | [`deck/Oona-Pitch-Deck.pptx`](deck/Oona-Pitch-Deck.pptx) |
+| **C** | Pitch deck — *covers the research layer only; predates the lab and org workspaces* | [`deck/Oona-Pitch-Deck.pptx`](deck/Oona-Pitch-Deck.pptx) |
 
-They are three representations of one product vision, built in that order —
-the prototypes informed the scope document, and the deck uses screenshots of the
-prototypes rather than mockups of them.
+### Organisation — 9 screens
+The nonprofit management layer: portfolio, grants, budget and finance, people and effort
+allocation, reporting studio, partners and subawards, compliance, field logistics, vault.
+
+### Research — 8 screens
+Study command center, Intelligence & Investigate, instrument builder, Listen, Collect & Field,
+participant journey, rules engine, Connect.
+
+### Laboratory — 6 screens
+A full LIMS: lab home, specimen tracking with chain of custody, inventory with stock-out
+forecasting, procurement, testing and results, equipment and calibration.
+
+**Nine screens are interactive** (tabs, selection, view switching, chart hover). **Fourteen are
+single realistic states** — right in a screenshot, nothing clicks. No backend, database,
+encrypted store, messaging provider, literature retrieval or AI model behind any of it.
+
+Press `/` on any screen for **Ask Oona** — a scripted cross-workspace answer showing true cost
+per participant drawn from finance, lab, cohort and logistics at once.
 
 ---
 
 ## Running the prototypes
 
-The screens share `assets/oona.css`, `assets/oona.js` and `assets/shell.js`, so they need
-to be served over HTTP rather than opened from the filesystem:
+The screens share `assets/oona.css`, `assets/oona.js` and `assets/shell.js`, so serve them over
+HTTP rather than opening from the filesystem:
 
 ```bash
 python3 -m http.server 4173 --directory prototypes
 ```
 
-Then open <http://localhost:4173>. In Claude Code, `.claude/launch.json` defines the same
-server as `oona-prototypes`.
+Then open <http://localhost:4173>. In Claude Code, `.claude/launch.json` defines the same server
+as `oona-prototypes`.
 
-### The five screens
+---
 
-| # | Screen | What it argues |
-|---|---|---|
-| 01 | [Study Command Center](prototypes/01-study-command-center.html) | A study's state answered at a glance, with intelligence on the front page rather than in a separate tab |
-| 02 | [Intelligence & Investigate](prototypes/02-oona-intelligence-investigate.html) | The contract an agentic analysis must honour: trace, model comparison, triangulation, contradictory evidence, limitations, provenance, human decision |
-| 03 | [Oona Listen](prototypes/03-oona-listen.html) | Qualitative data as research data — parallel languages, redaction, human-validated coding, themes that trace to timestamps |
-| 04 | [Collect & Field](prototypes/04-oona-collect-field.html) | The four questions a field researcher always has, and synchronisation you can audit |
-| 05 | [Participant Journey](prototypes/05-participant-journey.html) | A participant as a timeline across four channels, with consent, referrals, rules and an audit trail on one record |
+## How the screens are built
 
-`Rules`, `Network`, `Connect`, `Vault`, `Library` and `Community` appear in the navigation
-and in the scope document, and are referenced from the screens above where they do real
-work — but they are deliberately not prototyped, so the five screens stay sharp.
+- **Hand-written and interactive:** `10-org-home`, `20-lab-home`, `06-instrument-builder`, plus the
+  five original research screens.
+- **Generated:** the 15 single-state modules come from `tools/build-modules.py` (laboratory) and
+  `tools/build-modules-org.py` (organisation and remaining research), which share one page template
+  and block helpers. A design-system change is a one-line edit rather than fifteen.
+
+```bash
+python3 tools/build-modules.py        # laboratory modules
+python3 tools/build-modules-org.py    # organisation + research modules
+```
+
+Edit the generator, not the generated HTML — regenerating overwrites it.
 
 ---
 

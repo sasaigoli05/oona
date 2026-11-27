@@ -3,392 +3,323 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oona — concept prototypes</title>
-<meta name="description" content="Oona by AIMCorp: concept prototypes, design language and product architecture for a women's and community health research platform.">
+<title>Oona — platform prototype</title>
+<meta name="description" content="Oona by AIMCorp: one platform for the study, the laboratory and the organisation that runs them.">
 <link rel="stylesheet" href="assets/oona.css">
 <style>
   body { background: var(--canvas); }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 46px 28px 72px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 44px 28px 72px; }
 
-  .hero { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 40px; align-items: center;
-          margin-bottom: 48px; }
-  @media (max-width: 800px) { .hero { grid-template-columns: 1fr; gap: 26px; } .hero-mark { order: -1; } }
-  .hero h1 { font-family: var(--display); font-size: clamp(34px, 5.2vw, 52px); line-height: 1.08;
+  .hero { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 44px; align-items: center; margin-bottom: 40px; }
+  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; gap: 24px; } .hero-mark { order: -1; } }
+  .hero h1 { font-family: var(--display); font-size: clamp(32px, 4.6vw, 47px); line-height: 1.1;
              letter-spacing: -.03em; color: var(--deep); }
-  .hero p { font-size: 16.5px; line-height: 1.6; color: var(--ink-2); max-width: 60ch; margin-top: 16px; }
-  .hero-mark img { width: 152px; height: 152px; display: block; }
+  .hero-mark img { width: 140px; height: 140px; display: block; }
 
-  .lifecycle { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; margin: 0 0 48px;
-               border-radius: var(--r-lg); overflow: hidden; }
-  @media (max-width: 760px) { .lifecycle { grid-template-columns: repeat(2, 1fr); } }
-  .lc { background: var(--surface); padding: 16px 18px 18px; }
-  .lc-n { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--primary); }
-  .lc-t { font-family: var(--display); font-size: 18px; color: var(--deep); margin-top: 7px; letter-spacing: -.02em; }
-  .lc-s { font-size: 12px; color: var(--ink-3); margin-top: 5px; line-height: 1.5; }
+  .thesis { background: var(--surface); border: 1px solid var(--primary-tint-2); border-radius: var(--r-lg);
+            padding: 22px 26px; margin-bottom: 40px; box-shadow: var(--shadow-1); }
+  .thesis p { font-family: var(--display); font-size: 20px; line-height: 1.45; color: var(--deep); margin: 0; letter-spacing: -.015em; }
 
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(324px, 1fr)); gap: 18px; }
+  .ws-block { margin-bottom: 38px; }
+  .ws-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+  .ws-title { font-family: var(--display); font-size: 27px; color: var(--deep); letter-spacing: -.024em; }
+  .ws-count { font-size: 12px; color: var(--ink-3); }
+  .ws-sub { font-size: 14px; color: var(--ink-2); margin-bottom: 18px; max-width: 76ch; line-height: 1.6; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(282px, 1fr)); gap: 14px; }
   .pc { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg);
         overflow: hidden; box-shadow: var(--shadow-1); transition: transform .14s, box-shadow .14s, border-color .14s; }
   .pc:hover { transform: translateY(-2px); box-shadow: var(--shadow-3); border-color: var(--primary-tint-2); }
-  .pc-top { height: 6px; background: var(--primary); }
-  .pc-body { padding: 18px 20px 20px; }
-  .pc-n { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-4); }
-  .pc-t { font-family: var(--display); font-size: 22px; color: var(--deep); margin-top: 6px; letter-spacing: -.022em; }
-  .pc-d { font-size: 13px; color: var(--ink-2); line-height: 1.6; margin-top: 8px; }
-  .pc-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 14px; }
-  .pc-go { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 550;
-           color: var(--primary); margin-top: 15px; }
+  .pc-top { height: 5px; background: var(--primary); }
+  .pc-body { padding: 15px 17px 17px; }
+  .pc-n { font-size: 10px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-4); }
+  .pc-t { font-family: var(--display); font-size: 19px; color: var(--deep); margin-top: 5px; letter-spacing: -.02em; }
+  .pc-d { font-size: 12.5px; color: var(--ink-2); line-height: 1.55; margin-top: 7px; }
+  .pc-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 11px; }
 
-  h2.sec { font-family: var(--display); font-size: 26px; color: var(--deep); letter-spacing: -.024em;
-           margin: 54px 0 6px; }
-  p.sec { font-size: 14px; color: var(--ink-3); margin-bottom: 22px; max-width: 72ch; }
-
-  .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 10px; }
-  .sw { border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
-  .sw-c { height: 62px; }
-  .sw-l { padding: 8px 10px 9px; }
-  .sw-n { font-size: 11.5px; font-weight: 550; color: var(--ink); }
-  .sw-h { font-family: var(--mono); font-size: 10px; color: var(--ink-3); }
-
-  .type-row { display: grid; grid-template-columns: 118px 1fr; gap: 16px; padding: 15px 0;
-              border-bottom: 1px solid var(--line); align-items: baseline; }
-  .type-row:last-child { border-bottom: 0; }
-  .type-meta { font-size: 11px; color: var(--ink-3); }
-
-  .prin { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2px;
-          border-radius: var(--r-lg); overflow: hidden; }
-  .pr { background: var(--surface); padding: 16px 18px; }
-  .pr-t { font-size: 13.5px; font-weight: 550; color: var(--deep); }
-  .pr-d { font-size: 12.5px; color: var(--ink-2); margin-top: 5px; line-height: 1.55; }
+  h2.sec { font-family: var(--display); font-size: 25px; color: var(--deep); letter-spacing: -.024em; margin: 50px 0 6px; }
+  p.sec { font-size: 14px; color: var(--ink-3); margin-bottom: 20px; max-width: 76ch; line-height: 1.6; }
 
   .note { background: var(--surface-2); border: 1px solid var(--line); border-left: 3px solid var(--clay);
           border-radius: var(--r); padding: 15px 18px; font-size: 13px; color: var(--ink-2); line-height: 1.6; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px,1fr)); gap: 2px;
+           border-radius: var(--r-lg); overflow: hidden; }
+  .st { background: var(--surface); padding: 15px 17px; }
+  .st-n { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--primary); }
+  .st-t { font-size: 13.5px; font-weight: 550; color: var(--ink); margin-top: 6px; }
+  .st-d { font-size: 12px; color: var(--ink-3); margin-top: 4px; line-height: 1.5; }
+  .st a { font-weight: 500; }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <!-- ─────────────────────── hero ─────────────────────── -->
   <header class="hero">
     <div>
-      <div class="wordmark" style="margin-bottom:26px">
+      <div class="wordmark" style="margin-bottom:24px">
         <img src="assets/oona-mark.png" width="34" height="34" alt="Oona">
         <span class="stack">
           <span class="wordmark-text" style="font-size:25px">oona</span>
           <span class="wordmark-sub">by AIMCorp</span>
         </span>
       </div>
-      <h1>Research built around women.<br>Designed around communities.</h1>
-      <p>
-        Oona is a concept for a research technology platform purpose-built for women's health,
-        community health and global health research — designed for intermittent connectivity, multiple
-        languages, distributed field teams and mixed methods.
-      </p>
-      <p style="font-size:14px;color:var(--ink-3);margin-top:14px">
-        What follows are <b style="font-weight:550;color:var(--ink-2)">concept prototypes</b>: enough of the
-        product to make the idea tangible, with synthetic research data throughout. Nothing here is
-        production software.
+      <h1>One platform for the study,<br>the laboratory, and the<br>organisation that runs them.</h1>
+      <p style="font-size:16px;line-height:1.6;color:var(--ink-2);max-width:62ch;margin-top:16px">
+        Research technology built for women's health, community health and global health —
+        designed for intermittent connectivity, multiple languages, distributed field teams and
+        the institutions that have to account for all of it.
       </p>
     </div>
-    <div class="hero-mark">
-      <img src="assets/oona-mark.png" alt="">
-    </div>
+    <div class="hero-mark"><img src="assets/oona-mark.png" alt=""></div>
   </header>
 
-  <!-- ─────────────────────── lifecycle ─────────────────────── -->
-  <div class="lifecycle">
-    <div class="lc">
-      <div class="lc-n">01</div><div class="lc-t">Design</div>
-      <div class="lc-s">Protocols, instruments, consent, multilingual questionnaires, reusable templates</div>
-    </div>
-    <div class="lc">
-      <div class="lc-n">02</div><div class="lc-t">Collect</div>
-      <div class="lc-s">Offline-first field collection across app, web, WhatsApp, SMS and interview</div>
-    </div>
-    <div class="lc">
-      <div class="lc-n">03</div><div class="lc-t">Connect</div>
-      <div class="lc-s">DHIS2, EHR and FHIR, REDCap, Kobo — coexisting rather than replacing</div>
-    </div>
-    <div class="lc">
-      <div class="lc-n">04</div><div class="lc-t">Understand</div>
-      <div class="lc-s">Quantitative, qualitative, longitudinal and literature evidence, triangulated</div>
-    </div>
-    <div class="lc">
-      <div class="lc-n">05</div><div class="lc-t">Act</div>
-      <div class="lc-s">Rules, tasks, referrals, community feedback and dissemination</div>
-    </div>
+  <div class="thesis">
+    <p>A research organisation runs a study, a laboratory and an institution. Today those live in
+      a survey tool, a spreadsheet and an accounting package. Oona is the one place where a
+      participant, their specimen, and the grant that funded both are the same record.</p>
   </div>
 
-  <!-- ─────────────────────── prototypes ─────────────────────── -->
-  <h2 class="sec">Five screens</h2>
+  <!-- ══════════ ORGANISATION ══════════ -->
+  <section class="ws-block">
+    <div class="ws-head">
+      <span class="ws-title">Organisation</span>
+      <span class="ws-count">9 screens · for the executive director, finance manager and grants team</span>
+    </div>
+    <p class="ws-sub">
+      The nonprofit management layer. Portfolio, grants, money, people, partners and the compliance
+      that keeps the doors open — with effort allocation and cost-per-participant figures that only
+      exist because the research and laboratory data sit alongside the ledger.
+    </p>
+    <div class="cards">
+      <a class="pc" href="10-org-home.html"><div class="pc-top"></div><div class="pc-body">
+        <div class="pc-n">Interactive</div><div class="pc-t">Portfolio</div>
+        <div class="pc-d">Five programmes, KES 121.1M awarded, burn rate, what needs attention today, and a nightly financial forecast.</div>
+        <div class="pc-tags"><span class="chip chip-outline">Charts</span><span class="chip chip-intel">AI forecast</span></div>
+      </div></a>
+      <a class="pc" href="11-grants-funding.html"><div class="pc-top"></div><div class="pc-body">
+        <div class="pc-n">Module</div><div class="pc-t">Grants &amp; funding</div>
+        <div class="pc-d">Award register, grant terms turned into trackable obligations, restricted fund balances, report calendar.</div>
+        <div class="pc-tags"><span class="chip chip-outline">9 awards</span><span class="chip chip-outline">Deliverables</span></div>
+      </div></a>
+      <a class="pc" href="12-budget-finance.html"><div class="pc-top"></div><div class="pc-body">
+        <div class="pc-n">Module</div><div class="pc-t">Budget &amp; finance</div>
+        <div class="pc-d">Budget versus actual by cost centre, commitments, variance explanations, and cost per participant by site.</div>
+        <div class="pc-tags"><span class="chip chip-outline">Charts</span><span class="chip chip-intel">Anomalies</span></div>
+      </div></a>
+      <a class="pc" href="13-people-effort.html"><div class="pc-top"></div><div class="pc-body">
+        <div class="pc-n">Module</div><div class="pc-t">People &amp; effort</div>
+        <div class="pc-d">Effort allocation across grants — the figure every funder audit tests — plus certifications that block work when they lapse.</div>
+        <div class="pc-tags"><span class="chip chip-outline">64 staff</span><span class="chip chip-outline">Timesheets</span></div>
+      </div></a>
+      <a class="pc" href="14-reporting-studio.html"><div class="pc-top"></div><div class="pc-body">
+        <div class="pc-n">Module</div><div class="pc-t">Reporting studio</div>
+        <div class="pc-d">A funder report 62% auto-filled from systems of record, with every figure carrying its source — and the AI-drafted sections clearly labelled.</div>
+        <div class="pc-tags"><span class="chip chip-intel">AI narrative</span><span class="chip chip-outline">DHIS2</span></div>
+      </div></a>
+      <a class="pc" href="15-partners-subawards.html"><div class="pc-top"></div><div class="pc-body">
+        <div class="pc-n">Module</div><div class="pc-t">Partners &amp; subawards</div>
+        <div class="pc-d">Six implementing partners, KES 18.6M in subawards, and disbursement that blocks automatically on an overdue return.</div>
+        <div class="pc-tags"><span class="chip chip-outline">Subawards</span></div>
+      </div></a>
+      <a class="pc" href="16-compliance-documents.html"><div class="pc-top"></div><div class="pc-body">
+        <div class="pc-n">Module</div><div class="pc-t">Compliance &amp; documents</div>
+        <div class="pc-d">Ethics approvals, policies, registrations and audit findings — ordered by how long the replacement takes, not by date.</div>
+        <div class="pc-tags"><span class="chip chip-outline">148 documents</span></div>
+      </div></a>
+      <a class="pc" href="17-field-logistics.html"><div class="pc-top"></div><div class="pc-body">
+        <div class="pc-n">Module</div><div class="pc-t">Field logistics</div>
+        <div class="pc-d">Vehicles, fuel, trips, per diems and field assets — with a shipping-consolidation insight that also fixes lab turnaround.</div>
+        <div class="pc-tags"><span class="chip chip-outline">Charts</span></div>
+      </div></a>
+      <a class="pc" href="18-vault-governance.html"><div class="pc-top"></div><div class="pc-body">
+        <div class="pc-n">Module</div><div class="pc-t">Vault &amp; governance</div>
+        <div class="pc-d">Who can see what, frozen dataset versions, the audit log, export approvals and consent enforced at point of use.</div>
+        <div class="pc-tags"><span class="chip chip-outline">Audit</span><span class="chip chip-outline">Consent</span></div>
+      </div></a>
+    </div>
+  </section>
+
+  <!-- ══════════ RESEARCH ══════════ -->
+  <section class="ws-block">
+    <div class="ws-head">
+      <span class="ws-title">Research</span>
+      <span class="ws-count">8 screens · for the principal investigator, data manager and field teams</span>
+    </div>
+    <p class="ws-sub">
+      The study itself: design the instrument, collect offline, follow participants over time, treat
+      qualitative data as research data, and investigate what the numbers are actually saying.
+    </p>
+    <div class="cards">
+      <a class="pc" href="01-study-command-center.html"><div class="pc-top" style="background:var(--series-1)"></div><div class="pc-body">
+        <div class="pc-n">Interactive</div><div class="pc-t">Study command center</div>
+        <div class="pc-d">A study answered at a glance: enrolment, retention, data quality, field activity, and three patterns worth investigating.</div>
+        <div class="pc-tags"><span class="chip chip-outline">Charts</span><span class="chip chip-intel">AI patterns</span></div>
+      </div></a>
+      <a class="pc" href="02-oona-intelligence-investigate.html"><div class="pc-top" style="background:var(--intel)"></div><div class="pc-body">
+        <div class="pc-n">Interactive · the differentiator</div><div class="pc-t">Intelligence &amp; Investigate</div>
+        <div class="pc-d">Eleven analysis steps, six models compared, qualitative and literature triangulation, contradictory evidence, provenance, and a researcher decision.</div>
+        <div class="pc-tags"><span class="chip chip-intel">Agentic analysis</span><span class="chip chip-outline">Provenance</span></div>
+      </div></a>
+      <a class="pc" href="06-instrument-builder.html"><div class="pc-top" style="background:var(--series-1)"></div><div class="pc-body">
+        <div class="pc-n">Interactive</div><div class="pc-t">Instrument builder</div>
+        <div class="pc-d">Build, logic and preview views over one definition. Click any question to edit it; the branching graph and the device preview are generated, not drawn.</div>
+        <div class="pc-tags"><span class="chip chip-good">Fully clickable</span><span class="chip chip-outline">Bilingual</span></div>
+      </div></a>
+      <a class="pc" href="03-oona-listen.html"><div class="pc-top" style="background:var(--clay)"></div><div class="pc-body">
+        <div class="pc-n">Interactive</div><div class="pc-t">Oona Listen</div>
+        <div class="pc-d">Kiswahili beside English, speaker separation, automatic redaction, AI coding proposals awaiting human validation, themes by site.</div>
+        <div class="pc-tags"><span class="chip chip-outline">Language toggle</span><span class="chip chip-intel">AI coding</span></div>
+      </div></a>
+      <a class="pc" href="04-oona-collect-field.html"><div class="pc-top" style="background:var(--seq-500)"></div><div class="pc-body">
+        <div class="pc-n">Interactive</div><div class="pc-t">Collect &amp; field</div>
+        <div class="pc-d">Three device screens answering the only four questions a field researcher has, plus the supervisor day view.</div>
+        <div class="pc-tags"><span class="chip chip-outline">Offline-first</span><span class="chip chip-outline">Sync queue</span></div>
+      </div></a>
+      <a class="pc" href="05-participant-journey.html"><div class="pc-top" style="background:var(--seq-400)"></div><div class="pc-body">
+        <div class="pc-n">Interactive</div><div class="pc-t">Participant journey</div>
+        <div class="pc-d">One participant across 192 days and four channels — field app, WhatsApp, CHW task and facility record — on a single longitudinal record.</div>
+        <div class="pc-tags"><span class="chip chip-outline">Multichannel</span><span class="chip chip-outline">Consent</span></div>
+      </div></a>
+      <a class="pc" href="07-rules-engine.html"><div class="pc-top" style="background:var(--series-1)"></div><div class="pc-body">
+        <div class="pc-n">Module</div><div class="pc-t">Rules</div>
+        <div class="pc-d">WHEN → IF → THEN over study, lab and ledger events — and the five things a rule may never be allowed to do.</div>
+        <div class="pc-tags"><span class="chip chip-outline">23 rules</span></div>
+      </div></a>
+      <a class="pc" href="08-connect-integrations.html"><div class="pc-top" style="background:var(--series-1)"></div><div class="pc-body">
+        <div class="pc-n">Module</div><div class="pc-t">Connect</div>
+        <div class="pc-d">DHIS2, REDCap and OpenMRS, field mappings held as versioned data, and a plain answer to what leaves the platform.</div>
+        <div class="pc-tags"><span class="chip chip-outline">DHIS2</span><span class="chip chip-outline">FHIR-ready</span></div>
+      </div></a>
+    </div>
+  </section>
+
+  <!-- ══════════ LABORATORY ══════════ -->
+  <section class="ws-block">
+    <div class="ws-head">
+      <span class="ws-title">Laboratory</span>
+      <span class="ws-count">6 screens · for the lab manager, technologists and procurement</span>
+    </div>
+    <p class="ws-sub">
+      A full laboratory information system — the part no research platform in this market has.
+      Specimens with chain of custody, assay runs with quality control, inventory that forecasts
+      from consumption, and procurement from requisition to goods received.
+    </p>
+    <div class="cards">
+      <a class="pc" href="20-lab-home.html"><div class="pc-top" style="background:var(--series-2)"></div><div class="pc-body">
+        <div class="pc-n">Interactive</div><div class="pc-t">Lab home</div>
+        <div class="pc-d">Today's worklist, turnaround by assay, a Levey-Jennings quality control chart, cold chain, stock-out forecast and chain of custody.</div>
+        <div class="pc-tags"><span class="chip chip-outline">QC charts</span><span class="chip chip-intel">Stock forecast</span></div>
+      </div></a>
+      <a class="pc" href="21-specimen-tracking.html"><div class="pc-top" style="background:var(--series-2)"></div><div class="pc-body">
+        <div class="pc-n">Module</div><div class="pc-t">Specimen tracking</div>
+        <div class="pc-d">One specimen from household to freezer position: seven custody events, three aliquots, a freezer map, and the consent governing every assay.</div>
+        <div class="pc-tags"><span class="chip chip-outline">Chain of custody</span><span class="chip chip-outline">Freezer map</span></div>
+      </div></a>
+      <a class="pc" href="22-inventory.html"><div class="pc-top" style="background:var(--series-2)"></div><div class="pc-body">
+        <div class="pc-n">Module</div><div class="pc-t">Inventory</div>
+        <div class="pc-d">Stock on hand with days of cover computed from real consumption, expiry risk, storage utilisation, and cost allocated to the grants that used it.</div>
+        <div class="pc-tags"><span class="chip chip-intel">Stock-out forecast</span></div>
+      </div></a>
+      <a class="pc" href="23-procurement.html"><div class="pc-top" style="background:var(--series-2)"></div><div class="pc-body">
+        <div class="pc-n">Module</div><div class="pc-t">Procurement</div>
+        <div class="pc-d">Requisition → approval chain → purchase order → goods receipt → three-way match, with quote comparison and supplier scorecards.</div>
+        <div class="pc-tags"><span class="chip chip-outline">Approvals</span><span class="chip chip-outline">3-way match</span></div>
+      </div></a>
+      <a class="pc" href="24-testing-results.html"><div class="pc-top" style="background:var(--series-2)"></div><div class="pc-body">
+        <div class="pc-n">Module</div><div class="pc-t">Testing &amp; results</div>
+        <div class="pc-d">A live assay run: plate layout, controls, result entry, the four-condition release gate, and what a released result does automatically in four places.</div>
+        <div class="pc-tags"><span class="chip chip-outline">Release gate</span></div>
+      </div></a>
+      <a class="pc" href="25-equipment.html"><div class="pc-top" style="background:var(--series-2)"></div><div class="pc-body">
+        <div class="pc-n">Module</div><div class="pc-t">Equipment</div>
+        <div class="pc-d">Asset register, calibration calendar that blocks runs when it lapses, work orders, and seven days of freezer temperature including the excursion.</div>
+        <div class="pc-tags"><span class="chip chip-outline">Charts</span><span class="chip chip-intel">Failure prediction</span></div>
+      </div></a>
+    </div>
+  </section>
+
+  <!-- ══════════ THE DEMO ══════════ -->
+  <h2 class="sec">The end-to-end demo, in nine steps</h2>
   <p class="sec">
-    Chosen for storytelling rather than coverage. Together they carry the whole thesis: a connected
-    research environment where fieldwork, participants, qualitative data and analysis are the same system.
+    One story that crosses all three workspaces. Each step is a screen; the thread running through
+    them is participant OONA-KFN-0418, specimen SPC-26-04412, and the Wellcome award that paid for both.
   </p>
-
-  <div class="cards">
-    <a class="pc" href="01-study-command-center.html">
-      <div class="pc-top"></div>
-      <div class="pc-body">
-        <div class="pc-n">Prototype 01</div>
-        <div class="pc-t">Study Command Center</div>
-        <div class="pc-d">
-          One study, answered in a glance: enrolment, retention, data quality, field activity, early
-          outcomes — and three patterns Oona thinks are worth investigating.
-        </div>
-        <div class="pc-tags">
-          <span class="chip chip-outline">Oona Study</span>
-          <span class="chip chip-outline">Oona Insights</span>
-          <span class="chip chip-outline">Dashboard</span>
-        </div>
-        <div class="pc-go">Open screen
-          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10h11M11 6l4 4-4 4"/></svg>
-        </div>
-      </div>
-    </a>
-
-    <a class="pc" href="02-oona-intelligence-investigate.html">
-      <div class="pc-top" style="background:var(--intel)"></div>
-      <div class="pc-body">
-        <div class="pc-n">Prototype 02 · the differentiator</div>
-        <div class="pc-t">Intelligence &amp; Investigate</div>
-        <div class="pc-d">
-          "Acceptance is lower at Site 4." Oona runs eleven analysis steps and six models, reads the
-          interviews, checks the literature, hunts for contradictory evidence, and returns an
-          investigation brief a researcher can accept or reject.
-        </div>
-        <div class="pc-tags">
-          <span class="chip chip-intel">Agentic analysis</span>
-          <span class="chip chip-outline">Provenance</span>
-          <span class="chip chip-outline">Triangulation</span>
-        </div>
-        <div class="pc-go" style="color:var(--intel)">Open screen
-          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10h11M11 6l4 4-4 4"/></svg>
-        </div>
-      </div>
-    </a>
-
-    <a class="pc" href="03-oona-listen.html">
-      <div class="pc-top" style="background:var(--clay)"></div>
-      <div class="pc-body">
-        <div class="pc-n">Prototype 03</div>
-        <div class="pc-t">Oona Listen</div>
-        <div class="pc-d">
-          An in-depth interview workspace: original Kiswahili beside English translation, speaker
-          separation, automatic redaction, researcher-confirmed coding, and themes that trace back to a
-          timestamp in the recording.
-        </div>
-        <div class="pc-tags">
-          <span class="chip chip-outline">IDI / FGD</span>
-          <span class="chip chip-outline">Multilingual</span>
-          <span class="chip chip-outline">Human validation</span>
-        </div>
-        <div class="pc-go" style="color:var(--clay)">Open screen
-          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10h11M11 6l4 4-4 4"/></svg>
-        </div>
-      </div>
-    </a>
-
-    <a class="pc" href="04-oona-collect-field.html">
-      <div class="pc-top" style="background:var(--seq-500)"></div>
-      <div class="pc-body">
-        <div class="pc-n">Prototype 04</div>
-        <div class="pc-t">Collect &amp; Field</div>
-        <div class="pc-d">
-          Three device screens answering the only four questions a field researcher has, plus the
-          supervisor's day view. Offline is treated as architecture, not a checkbox.
-        </div>
-        <div class="pc-tags">
-          <span class="chip chip-outline">Offline-first</span>
-          <span class="chip chip-outline">Sync queue</span>
-          <span class="chip chip-outline">CHW tasks</span>
-        </div>
-        <div class="pc-go">Open screen
-          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10h11M11 6l4 4-4 4"/></svg>
-        </div>
-      </div>
-    </a>
-
-    <a class="pc" href="05-participant-journey.html">
-      <div class="pc-top" style="background:var(--seq-400)"></div>
-      <div class="pc-body">
-        <div class="pc-n">Prototype 05</div>
-        <div class="pc-t">Participant Journey</div>
-        <div class="pc-d">
-          One participant across 192 days and four channels — field app, WhatsApp, CHW task and facility
-          record — with consent, referrals, rules and an audit trail on a single longitudinal record.
-        </div>
-        <div class="pc-tags">
-          <span class="chip chip-outline">Oona Cohort</span>
-          <span class="chip chip-outline">Multichannel</span>
-          <span class="chip chip-outline">Consent</span>
-        </div>
-        <div class="pc-go">Open screen
-          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10h11M11 6l4 4-4 4"/></svg>
-        </div>
-      </div>
-    </a>
-
-    <div class="pc" style="box-shadow:none;background:var(--surface-2);border-style:dashed">
-      <div class="pc-top" style="background:var(--line-strong)"></div>
-      <div class="pc-body">
-        <div class="pc-n">Not prototyped this phase</div>
-        <div class="pc-t">Rules · Network · Connect · Vault · Library · Community</div>
-        <div class="pc-d">
-          These appear in the navigation and in the scope document, and they are referenced from the
-          screens above where they do real work — a rule firing, a facility record arriving, identifiers
-          held separately. They are deliberately left unbuilt so the five screens above stay sharp.
-        </div>
-        <div class="pc-tags">
-          <span class="concept-flag">See the scope document</span>
-        </div>
-      </div>
-    </div>
+  <div class="steps">
+    <div class="st"><div class="st-n">Step 1</div><div class="st-t">The organisation</div>
+      <div class="st-d">Five programmes, the money, and what needs attention. <a href="10-org-home.html">Portfolio →</a></div></div>
+    <div class="st"><div class="st-n">Step 2</div><div class="st-t">Design the instrument</div>
+      <div class="st-d">One definition drives the form, the logic and the device. <a href="06-instrument-builder.html">Builder →</a></div></div>
+    <div class="st"><div class="st-n">Step 3</div><div class="st-t">Collect it offline</div>
+      <div class="st-d">Days without a connection, and an auditable sync queue. <a href="04-oona-collect-field.html">Field →</a></div></div>
+    <div class="st"><div class="st-n">Step 4</div><div class="st-t">The specimen</div>
+      <div class="st-d">Household to freezer position, with custody signed at every step. <a href="21-specimen-tracking.html">Specimen →</a></div></div>
+    <div class="st"><div class="st-n">Step 5</div><div class="st-t">Run the assay</div>
+      <div class="st-d">Controls, a release gate, and a result that writes itself onto the participant. <a href="24-testing-results.html">Testing →</a></div></div>
+    <div class="st"><div class="st-n">Step 6</div><div class="st-t">Keep the lab supplied</div>
+      <div class="st-d">A stock-out forecast becomes a requisition becomes an order. <a href="22-inventory.html">Inventory →</a></div></div>
+    <div class="st"><div class="st-n">Step 7</div><div class="st-t">Follow the participant</div>
+      <div class="st-d">192 days, four channels, one record, one consent model. <a href="05-participant-journey.html">Journey →</a></div></div>
+    <div class="st"><div class="st-n">Step 8</div><div class="st-t">Investigate the finding</div>
+      <div class="st-d">Eleven steps, six models, evidence that does not fit, a human decision. <a href="02-oona-intelligence-investigate.html">Investigate →</a></div></div>
+    <div class="st"><div class="st-n">Step 9</div><div class="st-t">Report it to the funder</div>
+      <div class="st-d">62% auto-filled, every figure sourced, AI drafting clearly labelled. <a href="14-reporting-studio.html">Reporting →</a></div></div>
   </div>
 
-  <!-- ─────────────────────── design language ─────────────────────── -->
-  <h2 class="sec">Design language</h2>
+  <!-- ══════════ AI ══════════ -->
+  <h2 class="sec">Where the intelligence shows up</h2>
   <p class="sec">
-    Derived from the Oona mark. The palette is warm and quiet: a salmon disc, pale pink counters,
-    off-white paper, with a deep rose for anything a researcher can act on. Women's health is expressed
-    through the research the product enables, not through decoration.
+    Not a chatbot bolted on the side. The same discipline everywhere: show the evidence, label what
+    is machine-generated, report what was discarded, and leave the decision with a person.
   </p>
-
-  <div class="swatches" style="margin-bottom:12px">
-    <div class="sw"><div class="sw-c" style="background:var(--salmon)"></div>
-      <div class="sw-l"><div class="sw-n">Salmon</div><div class="sw-h">#F1A9AB</div></div></div>
-    <div class="sw"><div class="sw-c" style="background:var(--blush)"></div>
-      <div class="sw-l"><div class="sw-n">Blush</div><div class="sw-h">#FFE6EA</div></div></div>
-    <div class="sw"><div class="sw-c" style="background:var(--canvas)"></div>
-      <div class="sw-l"><div class="sw-n">Canvas</div><div class="sw-h">#FCF4F2</div></div></div>
-    <div class="sw"><div class="sw-c" style="background:var(--primary)"></div>
-      <div class="sw-l"><div class="sw-n">Primary</div><div class="sw-h">#B8455A</div></div></div>
-    <div class="sw"><div class="sw-c" style="background:var(--deep)"></div>
-      <div class="sw-l"><div class="sw-n">Deep</div><div class="sw-h">#7A2A3C</div></div></div>
-    <div class="sw"><div class="sw-c" style="background:var(--clay)"></div>
-      <div class="sw-l"><div class="sw-n">Clay</div><div class="sw-h">#C46A3D</div></div></div>
-    <div class="sw"><div class="sw-c" style="background:var(--intel)"></div>
-      <div class="sw-l"><div class="sw-n">Intelligence</div><div class="sw-h">#7E4AA0</div></div></div>
-    <div class="sw"><div class="sw-c" style="background:var(--ink)"></div>
-      <div class="sw-l"><div class="sw-n">Ink</div><div class="sw-h">#2B1E23</div></div></div>
-  </div>
-
-  <div class="swatches" style="margin-bottom:22px">
-    <div class="sw"><div class="sw-c" style="height:44px;background:var(--series-1)"></div>
-      <div class="sw-l"><div class="sw-n">Series 1</div><div class="sw-h">rose</div></div></div>
-    <div class="sw"><div class="sw-c" style="height:44px;background:var(--series-2)"></div>
-      <div class="sw-l"><div class="sw-n">Series 2</div><div class="sw-h">teal</div></div></div>
-    <div class="sw"><div class="sw-c" style="height:44px;background:var(--series-3)"></div>
-      <div class="sw-l"><div class="sw-n">Series 3</div><div class="sw-h">ochre</div></div></div>
-    <div class="sw"><div class="sw-c" style="height:44px;background:var(--series-4)"></div>
-      <div class="sw-l"><div class="sw-n">Series 4</div><div class="sw-h">peri</div></div></div>
-    <div class="sw"><div class="sw-c" style="height:44px;background:var(--series-5)"></div>
-      <div class="sw-l"><div class="sw-n">Series 5</div><div class="sw-h">moss</div></div></div>
-    <div class="sw"><div class="sw-c" style="height:44px;background:var(--series-6)"></div>
-      <div class="sw-l"><div class="sw-n">Series 6</div><div class="sw-h">violet</div></div></div>
-  </div>
-
-  <div class="note" style="margin-bottom:26px">
-    The chart palette is not chosen by eye. It is validated for lightness band, chroma floor,
-    colour-vision separation and contrast against the page. Its worst adjacent pair sits in the band that
-    is only permissible with a second encoding, which is why every chart in these prototypes carries
-    direct labels and a legend. Remove the labels and the palette stops being accessible.
-  </div>
-
-  <div class="card card-pad" style="margin-bottom:26px">
-    <div class="type-row">
-      <div class="type-meta">Display<br>Newsreader</div>
-      <div style="font-family:var(--display);font-size:30px;color:var(--deep);letter-spacing:-.022em">
-        HPV Vaccine Acceptance &amp; Access
-      </div>
-    </div>
-    <div class="type-row">
-      <div class="type-meta">Interface<br>Inter</div>
-      <div style="font-size:14px;color:var(--ink-2)">
-        Caregiver acceptance of HPV dose 1 at Kilifi North is 52.6%, compared with a study mean of 67.1%.
-      </div>
-    </div>
-    <div class="type-row">
-      <div class="type-meta">Data &amp; provenance<br>IBM Plex Mono</div>
-      <div class="mono" style="font-size:12.5px;color:var(--ink-2)">
-        accept ~ site + age + parity + educ + wealth + dist + provrec &nbsp;·&nbsp; v2026-09-21.3
-      </div>
-    </div>
-  </div>
-
-  <!-- ─────────────────────── principles ─────────────────────── -->
-  <h2 class="sec">Product principles</h2>
-  <p class="sec">These hold across the prototypes, the scope document and the pitch. They are the reason the screens look the way they do.</p>
-
-  <div class="prin">
-    <div class="pr"><div class="pr-t">Researcher in control</div>
-      <div class="pr-d">Oona assists. Nothing becomes a finding until a named person accepts it, on a recorded version of the data.</div></div>
-    <div class="pr"><div class="pr-t">Evidence over answers</div>
-      <div class="pr-d">Show the competing explanations, the models that failed, the evidence that does not fit, and the limitations.</div></div>
-    <div class="pr"><div class="pr-t">Offline is foundational</div>
-      <div class="pr-d">It cannot be added later. Local-first storage, sync semantics and conflict handling are Foundation-phase work.</div></div>
-    <div class="pr"><div class="pr-t">Mixed methods belong together</div>
-      <div class="pr-d">A theme from an interview and a coefficient from a model should live in the same investigation.</div></div>
-    <div class="pr"><div class="pr-t">Connect rather than replace</div>
-      <div class="pr-d">DHIS2, EHRs and existing research systems stay. Oona's job is to make data movement legible.</div></div>
-    <div class="pr"><div class="pr-t">Communities are participants</div>
-      <div class="pr-d">Research should help communities learn from what they contributed, not only extract it.</div></div>
-    <div class="pr"><div class="pr-t">Never conflate four voices</div>
-      <div class="pr-d">Our data show · qualitative evidence · literature suggests · Oona hypothesises. Four treatments, never merged.</div></div>
-    <div class="pr"><div class="pr-t">Simple surface, sophisticated system</div>
-      <div class="pr-d">The platform may become complex underneath. The interface must not feel like it.</div></div>
-  </div>
-
-  <!-- ─────────────────────── deliverables ─────────────────────── -->
-  <h2 class="sec">The other two deliverables</h2>
-  <p class="sec">The prototypes, the scope document and the pitch deck are three representations of the same product vision.</p>
-
   <div class="cards">
-    <div class="pc" style="box-shadow:none">
-      <div class="pc-top" style="background:var(--deep)"></div>
-      <div class="pc-body">
-        <div class="pc-n">Deliverable B</div>
-        <div class="pc-t">Technical &amp; product scope</div>
-        <div class="pc-d">
-          Twenty architectural domains and the full capability map, each classified Foundation / MVP /
-          Expansion / Advanced / Long-term, with dependencies, offline and privacy considerations, and an
-          explicit line between prototype and production.
-        </div>
-        <div class="pc-tags"><span class="chip chip-outline mono">docs/Oona-Technical-Scope.docx</span></div>
-      </div>
-    </div>
-    <div class="pc" style="box-shadow:none">
-      <div class="pc-top" style="background:var(--deep)"></div>
-      <div class="pc-body">
-        <div class="pc-n">Deliverable C</div>
-        <div class="pc-t">Pitch deck</div>
-        <div class="pc-d">
-          The narrative arc — the reality, the gap, the connected environment, research anywhere, meeting
-          communities where they are, research intelligence, trust by design — in the same visual language
-          as the product.
-        </div>
-        <div class="pc-tags"><span class="chip chip-outline mono">deck/Oona-Pitch-Deck.pptx</span></div>
-      </div>
-    </div>
+    <div class="pc" style="box-shadow:none"><div class="pc-top" style="background:var(--intel)"></div><div class="pc-body">
+      <div class="pc-n">Everywhere</div><div class="pc-t">Ask Oona</div>
+      <div class="pc-d">Press <kbd style="font-family:var(--mono);font-size:10px;background:var(--surface-3);border-radius:4px;padding:1px 5px">/</kbd>
+        on any screen. The scripted example answers a question no single system could: true cost per
+        participant, drawn from finance, lab, cohort and logistics at once.</div>
+    </div></div>
+    <div class="pc" style="box-shadow:none"><div class="pc-top" style="background:var(--intel)"></div><div class="pc-body">
+      <div class="pc-n">Research</div><div class="pc-t">Investigate</div>
+      <div class="pc-d">A traced, multi-step investigation with model comparison, triangulation, contradictory evidence, stated limitations and full provenance.</div>
+    </div></div>
+    <div class="pc" style="box-shadow:none"><div class="pc-top" style="background:var(--intel)"></div><div class="pc-body">
+      <div class="pc-n">Laboratory</div><div class="pc-t">Forecasting</div>
+      <div class="pc-d">Stock-out dates from actual consumption against supplier lead time; freezer failure predicted from compressor current; invalid rates compared across lots.</div>
+    </div></div>
+    <div class="pc" style="box-shadow:none"><div class="pc-top" style="background:var(--intel)"></div><div class="pc-body">
+      <div class="pc-n">Organisation</div><div class="pc-t">Financial &amp; funding</div>
+      <div class="pc-d">Underspend risk per award, spend anomalies, funder concentration and replacement risk, effort over-allocation against grant terms.</div>
+    </div></div>
+    <div class="pc" style="box-shadow:none"><div class="pc-top" style="background:var(--intel)"></div><div class="pc-body">
+      <div class="pc-n">Qualitative</div><div class="pc-t">Coding proposals</div>
+      <div class="pc-d">New codes, sub-code suggestions and translation-drift warnings — none of it applied until a researcher accepts it.</div>
+    </div></div>
+    <div class="pc" style="box-shadow:none"><div class="pc-top" style="background:var(--intel)"></div><div class="pc-body">
+      <div class="pc-n">Reporting</div><div class="pc-t">Narrative drafting</div>
+      <div class="pc-d">Drafts a funder narrative from your own indicators, cites every number, labels itself as machine-written, and leaves a blank where it cannot find a source.</div>
+    </div></div>
   </div>
 
   <div class="note" style="margin-top:34px">
-    <b style="font-weight:600;color:var(--ink)">Scope of this phase.</b>
-    These are concept prototypes with synthetic data. There is no backend, no authentication, no database,
-    no encrypted local store, no messaging provider, no literature retrieval and no AI agents behind these
-    screens. Where a screen shows something that does not exist yet, it says so. The purpose is to make the
-    future coherent, technically plausible and visually tangible — not to imply it is built.
+    <b style="font-weight:600;color:var(--ink)">What is real and what is not.</b>
+    Nine screens are interactive — tabs, selection, view switching, hover on every chart. The other
+    fourteen are single, realistic states: they look right in a screenshot and hold up when you talk
+    over them, but nothing clicks. Behind all of it there is no backend, database, encrypted store,
+    messaging provider, literature retrieval or AI model. Every figure is synthetic and internally
+    consistent — the programme budgets sum, the specimen belongs to the participant, and the cost per
+    participant reconciles with the ledger.
   </div>
 
-  <footer style="margin-top:44px;padding-top:20px;border-top:1px solid var(--line);
+  <footer style="margin-top:42px;padding-top:20px;border-top:1px solid var(--line);
                  display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;font-size:12px;color:var(--ink-3)">
     <span class="wordmark" style="gap:8px">
       <img src="assets/oona-mark.png" width="20" height="20" alt="">
       <span style="font-family:var(--display);font-size:15px;color:var(--deep)">oona</span>
     </span>
     <span>by AIMCorp</span>
-    <span class="mla">Concept prototypes · v0.2 · September 2026</span>
+    <span class="mla">23 screens · 3 workspaces · concept prototype v0.3 · November 2026</span>
   </footer>
 </div>
+<script src="assets/oona.js"></script>
 </body>
 </html>

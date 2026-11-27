@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rules — Oona</title>
+<meta name="description" content="Oona concept prototype: Rules.">
+<link rel="stylesheet" href="assets/oona.css">
+
+</head>
+<body>
+<div class="app">
+  <main class="main" data-shell="rules"
+        data-crumbs="HPV Vaccine Acceptance &amp; Access|Act|Rules"
+        data-actions='<button class="btn btn-sm">Rule library</button><button class="btn btn-sm btn-primary">New rule</button>'>
+    <div class="page">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:6px">WHEN → IF → THEN</div>
+          <h1 class="page-title">Rules</h1>
+          <div class="page-sub"><span class="chip chip-good">23 active rules</span><span>1,842 executions this month</span><span class="muted">·</span><span>412 tasks generated</span><span class="muted">·</span><span>Every execution is an audit event</span></div>
+        </div>
+        
+      </div>
+      <div class="kpi" style="margin-bottom:16px"><div class="kpi-c"><div class="kpi-l">Active rules</div><div class="kpi-v">23</div>
+        <div class="kpi-d trend-flat">Across 5 programmes</div></div><div class="kpi-c"><div class="kpi-l">Executions this month</div><div class="kpi-v">1,842</div>
+        <div class="kpi-d trend-flat">All logged</div></div><div class="kpi-c"><div class="kpi-l">Tasks generated</div><div class="kpi-v">412</div>
+        <div class="kpi-d trend-flat">27 CHW · 385 field</div></div><div class="kpi-c"><div class="kpi-l">Messages sent</div><div class="kpi-v">994</div>
+        <div class="kpi-d trend-flat">Consent checked on every one</div></div><div class="kpi-c"><div class="kpi-l">Actions blocked</div><div class="kpi-v" style='color:var(--warn)'>47</div>
+        <div class="kpi-d trend-flat">Consent or certification missing</div></div><div class="kpi-c"><div class="kpi-l">Rules in draft</div><div class="kpi-v">3</div>
+        <div class="kpi-d trend-flat">Awaiting researcher approval</div></div></div>
+      <div class="g-main">
+        <div class="col"><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Active rules</div><div class="ch-s">Plain triggers over study events — no code</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="scroll-x"><table class="dt"><thead><tr><th>Rule</th><th>Trigger</th><th class='num'>Fired</th><th>State</th></tr></thead><tbody><tr><td><div class="t-main">Non-acceptance pathway</div><div class="t-sub"><span class="mono-sm">RULE-HPV-07</span></div></td><td>Dose 1 not accepted and reason is not refusal</td><td class='num'>406</td><td><span class="pip pip-good">Active</span></td></tr><tr><td><div class="t-main">Visit window breach</div><div class="t-sub"><span class="mono-sm">RULE-VISIT-02</span></div></td><td>Visit passes its window without a submission</td><td class='num'>385</td><td><span class="pip pip-good">Active</span></td></tr><tr><td><div class="t-main">Consent confirmation missing</div><div class="t-sub"><span class="mono-sm">RULE-CONSENT-01</span></div></td><td>Form syncs without a consent record</td><td class='num'>6</td><td><span class="pip pip-good">Active</span></td></tr><tr><td><div class="t-main">High-risk HPV result</div><div class="t-sub"><span class="mono-sm">RULE-LAB-11</span></div></td><td>Result released with a high-risk genotype</td><td class='num'>38</td><td><span class="pip pip-good">Active</span></td></tr><tr><td><div class="t-main">Cold chain excursion</div><div class="t-sub"><span class="mono-sm">RULE-LAB-04</span></div></td><td>Freezer passes its alarm threshold</td><td class='num'>1</td><td><span class="pip pip-good">Active</span></td></tr><tr><td><div class="t-main">Stock-out projection</div><div class="t-sub"><span class="mono-sm">RULE-INV-03</span></div></td><td>Days of cover falls below supplier lead time</td><td class='num'>3</td><td><span class="pip pip-good">Active</span></td></tr><tr><td><div class="t-main">Subaward return overdue</div><div class="t-sub"><span class="mono-sm">RULE-FIN-09</span></div></td><td>Expenditure return passes its due date</td><td class='num'>2</td><td><span class="pip pip-good">Active</span></td></tr><tr><td><div class="t-main">Pregnancy pathway</div><div class="t-sub"><span class="mono-sm">RULE-MAT-01</span></div></td><td>Pregnancy recorded on a participant record</td><td class='num'>0</td><td><span class="pip pip-warn">Draft</span></td></tr></tbody></table></div></div>
+        <div class="card-foot"><span>A rule can read the study, the lab and the ledger, because they are the same platform.</span></div>
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">RULE-HPV-07 — non-acceptance pathway</div><div class="ch-s">The rule that produced the CHW visit in the participant journey</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="stack gap-10"><div><div class="prop-l">When</div><div class="mono-sm" style="background:var(--surface-2);border-radius:8px;padding:10px 12px;margin-top:5px">submission.instrument = HPV-CG AND submission.q_accept = 0</div></div><div><div class="prop-l">If</div><div class="mono-sm" style="background:var(--surface-2);border-radius:8px;padding:10px 12px;margin-top:5px">q_reason != "refusal" AND participant.consent.follow_up = true</div></div><div><div class="prop-l">Then</div><div class="mono-sm" style="background:var(--primary-tint);border-radius:8px;padding:10px 12px;margin-top:5px;color:var(--primary)">add_to_list(chw_conversation)<br>schedule_visit(+6 weeks, type: chw_followup)<br>if consent.whatsapp = true: queue_message(TEMPLATE-REMIND-02, +4 weeks)</div></div></div><div class="ev ev-data"><div class="ev-label">Our data show</div>Fired 406 times. 231 of those participants later accepted dose 1 — a 56.9% conversion. Among participants where the rule could not fire because follow-up consent was absent, conversion was 31.2%.</div></div>
+        <div class="card-foot"><span>Changing a rule creates a new version. Executions always record the version that ran.</span></div>
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Execution log</div><div class="ch-s">Last 24 hours</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="scroll-x"><table class="dt"><thead><tr><th>When</th><th>Rule</th><th>Subject</th><th>Outcome</th></tr></thead><tbody><tr><td>27 Nov 10:18</td><td><span class="mono-sm">RULE-INV-03</span></td><td><div class="t-main">HPV extraction kit</div></td><td>Alert raised · requisition suggested</td></tr><tr><td>27 Nov 09:02</td><td><span class="mono-sm">RULE-VISIT-02</span></td><td><div class="t-main">8 participants</div></td><td>8 field tasks created</td></tr><tr><td>27 Nov 08:44</td><td><span class="mono-sm">RULE-CONSENT-01</span></td><td><div class="t-main">OONA-KFN-0421</div></td><td>Record held from the analysis dataset</td></tr><tr><td>26 Nov 16:30</td><td><span class="mono-sm">RULE-LAB-11</span></td><td><div class="t-main">OONA-KFN-0377</div></td><td>Referral created · CHW task created</td></tr><tr><td>26 Nov 11:12</td><td><span class="mono-sm">RULE-HPV-07</span></td><td><div class="t-main">OONA-KFN-0444</div></td><td><span style="color:var(--warn)">Partially blocked — no WhatsApp consent, task created only</span></td></tr></tbody></table></div></div>
+        <div class="card-foot"><span>The blocked message is the control working: 848 participants never receive one.</span></div>
+      </section></div>
+        <div class="col"><section class="intel-card">
+        <div class="intel-head">
+          <svg class="intel-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="16" cy="16" r="5"/><path d="M16 4v4M16 24v4M4 16h4M24 16h4M7.5 7.5l2.8 2.8M21.7 21.7l2.8 2.8M24.5 7.5l-2.8 2.8M10.3 21.7l-2.8 2.8"/>
+          </svg>
+          <div class="stack"><span class="intel-t">Rule intelligence</span><span class="intel-s">From 1,842 executions</span></div>
+        </div>
+        <div class="card-pad stack gap-10"><div class="pattern" style="cursor:default">
+        <div class="pattern-t">RULE-VISIT-02 is generating tasks faster than teams clear them</div>
+        <div class="pattern-s" style="margin-top:5px">385 tasks created, 341 closed. The backlog is concentrated in Kilifi North, where two posts are vacant. A rule cannot fix a staffing gap.</div>
+        <div class="row gap-6" style="margin-top:10px"><button class="btn btn-sm btn-intel">See the backlog</button></div></div><div class="pattern" style="cursor:default">
+        <div class="pattern-t">A proposed rule would have caught the FRZ-02 excursion sooner</div>
+        <div class="pattern-s" style="margin-top:5px">RULE-LAB-04 fires at the alarm threshold. A trend rule firing on rate of change would have alerted 41 minutes earlier, likely saving some of the 118 held specimens.</div>
+        <div class="row gap-6" style="margin-top:10px"><button class="btn btn-sm btn-intel">Review the draft rule</button></div></div></div>
+        
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">What rules may never do</div><div class="ch-s">Limits built into the engine</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="stack gap-9" style="font-size:12.5px"><div class="row gap-8" style="align-items:flex-start"><span class="chip chip">Never</span><span style="flex:1;color:var(--ink-2)">Send a message to a participant who has not consented to that channel</span></div><div class="row gap-8" style="align-items:flex-start"><span class="chip chip">Never</span><span style="flex:1;color:var(--ink-2)">Release a laboratory result that has not been verified by a second person</span></div><div class="row gap-8" style="align-items:flex-start"><span class="chip chip">Never</span><span style="flex:1;color:var(--ink-2)">Alter a submitted response — it can only flag it</span></div><div class="row gap-8" style="align-items:flex-start"><span class="chip chip">Never</span><span style="flex:1;color:var(--ink-2)">Disburse money without the approval chain</span></div><div class="row gap-8" style="align-items:flex-start"><span class="chip chip">Never</span><span style="flex:1;color:var(--ink-2)">Delete anything</span></div></div><p class="small muted" style="margin:10px 0 0">These are not settings. They cannot be configured away by an administrator in a hurry.</p></div>
+        
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Rule templates</div><div class="ch-s">Starting points, not a blank page</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="stack gap-11"><div class="row gap-10" style="align-items:flex-start">
+          <span style="flex:none;min-width:100px"><span class="chip chip-outline">Cohort</span></span>
+          <div style="flex:1"><b style="font-weight:500;font-size:12.5px">Visit window breach → task</b>
+            <div class="small muted" style="line-height:1.45">Used by 4 of 5 programmes</div></div></div><div class="row gap-10" style="align-items:flex-start">
+          <span style="flex:none;min-width:100px"><span class="chip chip-outline">Consent</span></span>
+          <div style="flex:1"><b style="font-weight:500;font-size:12.5px">Missing consent → hold record</b>
+            <div class="small muted" style="line-height:1.45">Used by all programmes</div></div></div><div class="row gap-10" style="align-items:flex-start">
+          <span style="flex:none;min-width:100px"><span class="chip chip-outline">Lab</span></span>
+          <div style="flex:1"><b style="font-weight:500;font-size:12.5px">Critical result → referral</b>
+            <div class="small muted" style="line-height:1.45">Used by 2 programmes</div></div></div><div class="row gap-10" style="align-items:flex-start">
+          <span style="flex:none;min-width:100px"><span class="chip chip-outline">Supply</span></span>
+          <div style="flex:1"><b style="font-weight:500;font-size:12.5px">Cover below lead time → requisition</b>
+            <div class="small muted" style="line-height:1.45">Used by the laboratory</div></div></div><div class="row gap-10" style="align-items:flex-start">
+          <span style="flex:none;min-width:100px"><span class="chip chip-outline">Finance</span></span>
+          <div style="flex:1"><b style="font-weight:500;font-size:12.5px">Return overdue → hold disbursement</b>
+            <div class="small muted" style="line-height:1.45">Used by 6 subawards</div></div></div></div></div>
+        
+      </section></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px 18px;font-size:11.5px;color:var(--ink-3);border-top:1px solid var(--line);margin-top:22px;padding-top:14px">
+        <span>23 active rules · 3 drafts</span><span>1,842 executions this month</span><span>Every execution is an audit event</span>
+        <span class="concept-flag">Concept prototype · single-state mock</span>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="assets/shell.js"></script>
+<script src="assets/oona.js"></script>
+
+</body>
+</html>

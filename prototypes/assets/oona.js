@@ -337,11 +337,82 @@
     host.__render();
   }
 
+  /* ------------------------------------------------- Levey-Jennings QC chart
+     Mean with 1, 2 and 3 SD bands. Points beyond 2 SD get a printed SD value,
+     so a rule violation never rests on colour alone.                        */
+  function qcChart(host, cfg) {
+    host.setAttribute('data-oona-viz', '');
+    const tip = mountTip(host);
+    host.__render = function () {
+      host.querySelectorAll('svg').forEach(s => s.remove());
+      const v = cfg.values, mean = cfg.mean, sd = cfg.sd;
+      const W = 1000, H = cfg.height || 210, m = { t: 16, r: 58, b: 28, l: 46 };
+      const iw = W - m.l - m.r, ih = H - m.t - m.b;
+      const lo = mean - 3.6 * sd, hi = mean + 3.6 * sd;
+      const X = i => (v.length === 1 ? iw / 2 : (i / (v.length - 1)) * iw);
+      const Y = y => ih - ((y - lo) / (hi - lo)) * ih;
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': cfg.aria || 'quality control chart' });
+      const g = el('g', { transform: `translate(${m.l},${m.t})` });
+
+      [[3, '--serious-tint'], [2, '--warn-tint'], [1, '--good-tint']].forEach(function (b) {
+        g.appendChild(el('rect', { x: 0, y: Y(mean + b[0] * sd), width: iw,
+          height: Y(mean - b[0] * sd) - Y(mean + b[0] * sd), fill: css(b[1]) }));
+      });
+      [-3, -2, -1, 1, 2, 3].forEach(function (n) {
+        g.appendChild(el('line', { x1: 0, x2: iw, y1: Y(mean + n * sd), y2: Y(mean + n * sd),
+          stroke: css('--line-strong'), 'stroke-width': 1, 'stroke-dasharray': '3 3' }));
+        const t = el('text', { x: iw + 8, y: Y(mean + n * sd) + 4, class: 'ax-label' });
+        t.textContent = (n > 0 ? '+' : '') + n + ' SD'; g.appendChild(t);
+      });
+      g.appendChild(el('line', { x1: 0, x2: iw, y1: Y(mean), y2: Y(mean),
+        stroke: css('--ink-3'), 'stroke-width': 1.5 }));
+      const mt = el('text', { x: iw + 8, y: Y(mean) + 4, class: 'ax-label' });
+      mt.setAttribute('font-weight', '600'); mt.textContent = 'mean'; g.appendChild(mt);
+
+      const pts = v.map(function (d, i) { return [X(i), Y(d)]; });
+      g.appendChild(el('path', { d: 'M' + pts.map(function (p) { return p.join(','); }).join('L'),
+        class: 'series-line', stroke: css('--ink-2') }));
+
+      v.forEach(function (d, i) {
+        const z = Math.abs(d - mean) / sd, out = z >= 2;
+        const c = css(out ? '--serious' : '--series-2');
+        g.appendChild(el('circle', { cx: X(i), cy: Y(d), r: out ? 6 : 4.5, fill: c, class: 'series-dot' }));
+        if (out) {
+          const lb = el('text', { x: X(i), y: Y(d) - 14, 'text-anchor': 'middle',
+            'font-size': 13, fill: c });
+          lb.setAttribute('font-weight', '600');
+          lb.textContent = z.toFixed(1) + ' SD'; g.appendChild(lb);
+        }
+        const hit = el('rect', { x: X(i) - iw / (v.length * 2), y: 0,
+          width: iw / v.length, height: ih, fill: 'transparent' });
+        hit.addEventListener('mouseenter', function () {
+          const r = svg.getBoundingClientRect(), sc = W / r.width;
+          tip.show('<div class="tip-hd">' + (cfg.labels ? cfg.labels[i] : 'Run ' + (i + 1)) + '</div>' +
+            '<div class="tr">' + swatch(c) + '<b>' + d + '</b> ' + (cfg.unit || '') + '</div>' +
+            '<div style="opacity:.7;margin-top:3px">' + z.toFixed(2) + ' SD from mean' +
+            (out ? ' — rule violation' : '') + '</div>',
+            (X(i) + m.l) / sc, (Y(d) + m.t) / sc);
+        });
+        hit.addEventListener('mouseleave', tip.hide);
+        g.appendChild(hit);
+      });
+
+      (cfg.labels || []).forEach(function (lab, i) {
+        if (i % (cfg.xEvery || 2) !== 0 && i !== v.length - 1) return;
+        const t = el('text', { x: X(i), y: ih + 19, 'text-anchor': 'middle', class: 'ax-label' });
+        t.textContent = lab; g.appendChild(t);
+      });
+
+      svg.appendChild(g); host.insertBefore(svg, host.firstChild);
+    };
+    host.__render();
+  }
+
   /* ------------------------------------------------------ simulated typing */
   function typeOut(node, text, speed) {
     node.textContent = ''; let i = 0;
     (function tick() { if (i > text.length) return; node.textContent = text.slice(0, i++); setTimeout(tick, speed || 18); })();
   }
 
-  window.Oona = { lineChart, barChart, sparkBars, funnel, forest, typeOut, mountTip };
+  window.Oona = { lineChart, barChart, sparkBars, funnel, forest, qcChart, typeOut, mountTip };
 })();

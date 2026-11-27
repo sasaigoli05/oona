@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procurement — Oona</title>
+<meta name="description" content="Oona concept prototype: Procurement.">
+<link rel="stylesheet" href="assets/oona.css">
+
+</head>
+<body>
+<div class="app">
+  <main class="main" data-shell="procure"
+        data-crumbs="Kilifi Research Consortium|Laboratory|Procurement"
+        data-actions='<button class="btn btn-sm">Supplier list</button><button class="btn btn-sm btn-primary">New requisition</button>'>
+    <div class="page">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:6px">Requisition → approval → order → receipt</div>
+          <h1 class="page-title">Procurement</h1>
+          <div class="page-sub"><span class="chip chip-warn">2 awaiting approval</span><span>6 open requisitions · 4 open purchase orders</span><span class="muted">·</span><span>Committed KES 2.18M</span><span class="muted">·</span><span>Policy threshold KES 500k requires 3 quotes</span></div>
+        </div>
+        
+      </div>
+      <div class="kpi" style="margin-bottom:16px"><div class="kpi-c"><div class="kpi-l">Open requisitions</div><div class="kpi-v" style='color:var(--warn)'>6</div>
+        <div class="kpi-d trend-flat">2 awaiting approval</div></div><div class="kpi-c"><div class="kpi-l">Committed spend</div><div class="kpi-v">KES 2.18 <small>M</small></div>
+        <div class="kpi-d trend-flat">Not yet invoiced</div></div><div class="kpi-c"><div class="kpi-l">Median approval time</div><div class="kpi-v">2.4 <small>days</small></div>
+        <div class="kpi-d trend-up">0.9 days faster than Q3</div></div><div class="kpi-c"><div class="kpi-l">On-time delivery</div><div class="kpi-v">81 <small>%</small></div>
+        <div class="kpi-d trend-flat">Across 9 suppliers</div></div><div class="kpi-c"><div class="kpi-l">Three-way match rate</div><div class="kpi-v">94 <small>%</small></div>
+        <div class="kpi-d trend-flat">2 exceptions open</div></div><div class="kpi-c"><div class="kpi-l">Single-source orders</div><div class="kpi-v" style='color:var(--serious)'>3</div>
+        <div class="kpi-d trend-flat">1 above threshold — audit finding</div></div></div>
+      <div class="g-main">
+        <div class="col"><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Requisitions and orders</div><div class="ch-s">One list, from request to goods received</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="scroll-x"><table class="dt"><thead><tr><th>Reference</th><th>Item</th><th class='num'>Value</th><th>Stage</th><th>Owner</th></tr></thead><tbody><tr><td><span class="mono-sm">REQ-2026-0233</span></td><td><div class="t-main">HPV extraction kit × 6</div><div class="t-sub">Urgent — stock reaches zero 8 Dec</div></td><td class='num'>KES 289,200</td><td><span class="pip pip-bad">Awaiting approval</span></td><td>M. Kazungu</td></tr><tr><td><span class="mono-sm">REQ-2026-0232</span></td><td><div class="t-main">Centrifuge rotor seal</div><div class="t-sub">CF-01 out of service 14 days</div></td><td class='num'>KES 64,800</td><td><span class="pip pip-bad">Awaiting approval</span></td><td>M. Kazungu</td></tr><tr><td><span class="mono-sm">PO-2026-0188</span></td><td><div class="t-main">Ferritin ELISA plates × 8</div><div class="t-sub">Confirmed, in transit</div></td><td class='num'>KES 179,200</td><td><span class="pip pip-intel">Goods expected 3 Dec</span></td><td>Procurement</td></tr><tr><td><span class="mono-sm">PO-2026-0186</span></td><td><div class="t-main">Field tablets × 4</div><div class="t-sub">Replacement devices for Team 6</div></td><td class='num'>KES 196,000</td><td><span class="pip pip-intel">In transit</span></td><td>Operations</td></tr><tr><td><span class="mono-sm">PO-2026-0181</span></td><td><div class="t-main">Pipette tips 200 µL × 20 racks</div><div class="t-sub">Received 27 Nov</div></td><td class='num'>KES 84,000</td><td><span class="pip pip-warn">Match exception</span></td><td>Procurement</td></tr><tr><td><span class="mono-sm">PO-2026-0179</span></td><td><div class="t-main">Cold boxes × 3</div><div class="t-sub">Received and matched</div></td><td class='num'>KES 112,500</td><td><span class="pip pip-good">Closed</span></td><td>Operations</td></tr><tr><td><span class="mono-sm">PO-2026-0174</span></td><td><div class="t-main">Liquid nitrogen · quarterly</div><div class="t-sub">Received and matched</div></td><td class='num'>KES 240,000</td><td><span class="pip pip-good">Closed</span></td><td>Laboratory</td></tr></tbody></table></div></div>
+        <div class="card-foot"><span>A requisition raised from the stock-out forecast arrives pre-filled with the item, quantity and the run it protects.</span></div>
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Approval chain — REQ-2026-0233</div><div class="ch-s">Thresholds come from the organisation’s own policy, not from a hard-coded ladder</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="coc">
+                   <div class="coc-e"><div style="font-size:12.5px;color:var(--ink)"><b style="font-weight:500">Raised</b> by M. Kazungu, Laboratory Manager</div>
+                     <div class="small muted">27 Nov 10:22 · justification: stock-out forecast, HPV run stops 8 Dec</div></div>
+                   <div class="coc-e"><div style="font-size:12.5px;color:var(--ink)"><b style="font-weight:500">Budget check passed</b></div>
+                     <div class="small muted">Automatic · KES 289,200 available in Wellcome consumables line · 27 Nov 10:22</div></div>
+                   <div class="coc-e warn"><div style="font-size:12.5px;color:var(--ink)"><b style="font-weight:500">Awaiting</b> Finance Manager</div>
+                     <div class="small muted">Required above KES 250,000 · pending 4 hours</div></div>
+                   <div class="coc-e"><div style="font-size:12.5px;color:var(--ink-3)">Then: Executive Director</div>
+                     <div class="small muted">Not required — below the KES 500,000 threshold</div></div>
+                   <div class="coc-e"><div style="font-size:12.5px;color:var(--ink-3)">Then: purchase order issued to supplier</div>
+                     <div class="small muted">Quotes already attached — 3 on file, policy satisfied</div></div>
+                 </div></div>
+        <div class="card-foot"><span>Every approval records who, when, and on what budget position — which is exactly what an audit asks for.</span></div>
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Quote comparison — HPV extraction kit</div><div class="ch-s">Three quotes on file, as the procurement policy requires above KES 250,000</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="scroll-x"><table class="dt"><thead><tr><th>Supplier</th><th class='num'>Unit price</th><th class='num'>Lead time</th><th>On-time record</th><th>Recommendation</th></tr></thead><tbody><tr><td><div class="t-main">Scientific Supplies EA</div><div class="t-sub">Nairobi · prior orders 14</div></td><td class='num'>KES 48,200</td><td class='num'>21 days</td><td><div class="bar"><span style="width:92%;background:var(--good)"></span></div><div class="t-sub">92% on time</div></td><td><span class="chip chip-good">Selected</span></td></tr><tr><td><div class="t-main">Lab Logistics Kenya</div><div class="t-sub">Mombasa · prior orders 6</div></td><td class='num'>KES 46,900</td><td class='num'>34 days</td><td><div class="bar"><span style="width:67%;background:var(--warn)"></span></div><div class="t-sub">67% on time</div></td><td><span class="small muted">Cheaper but too slow for this need</span></td></tr><tr><td><div class="t-main">BioEquip International</div><div class="t-sub">Import · prior orders 2</div></td><td class='num'>KES 51,400</td><td class='num'>45 days</td><td><div class="bar"><span style="width:100%;background:var(--good)"></span></div><div class="t-sub">100% on time</div></td><td><span class="small muted">Import duty and clearance not included</span></td></tr></tbody></table></div></div>
+        <div class="card-foot"><span>The cheapest quote is not the selected one, and the reason is recorded against the order.</span></div>
+      </section></div>
+        <div class="col"><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Needs a decision</div><div class="ch-s">Yours, today</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="att">
+        <span class="att-i" style="background:var(--serious-tint);color:var(--serious)">
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M10 5v6M10 14.4h.01"/></svg>
+        </span>
+        <div style="flex:1"><div class="att-t">REQ-2026-0233 — approve or the HPV run stops</div><div class="att-s">KES 289,200 · budget available · 3 quotes on file · pending 4 hours</div></div>
+      </div><div class="att">
+        <span class="att-i" style="background:var(--serious-tint);color:var(--serious)">
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M10 5v6M10 14.4h.01"/></svg>
+        </span>
+        <div style="flex:1"><div class="att-t">REQ-2026-0232 — centrifuge rotor seal</div><div class="att-s">KES 64,800 · CF-01 has been out of service 14 days</div></div>
+      </div><div class="att">
+        <span class="att-i" style="background:var(--warn-tint);color:var(--warn)">
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M10 5v6M10 14.4h.01"/></svg>
+        </span>
+        <div style="flex:1"><div class="att-t">PO-2026-0181 three-way match exception</div><div class="att-s">Invoice KES 84,000 · goods received 18 of 20 racks · 2 short-delivered</div></div>
+      </div><div class="att">
+        <span class="att-i" style="background:var(--warn-tint);color:var(--warn)">
+          <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M10 5v6M10 14.4h.01"/></svg>
+        </span>
+        <div style="flex:1"><div class="att-t">Audit finding — single-source above threshold</div><div class="att-s">PO-2026-0174 liquid nitrogen · sole regional supplier · justification requested</div></div>
+      </div></div>
+        <div class="card-foot"><a href="16-compliance-documents.html" style="font-weight:500">Open audit findings →</a></div>
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Supplier performance</div><div class="ch-s">Nine active suppliers</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="scroll-x"><table class="dt"><thead><tr><th>Supplier</th><th class='num'>Orders</th><th>On time</th></tr></thead><tbody><tr><td><div class="t-main">Scientific Supplies EA</div></td><td class='num'>14</td><td><div class="bar"><span style="width:92%;background:var(--good)"></span></div><div class="t-sub">92%</div></td></tr><tr><td><div class="t-main">Vacutainer Distributors</div></td><td class='num'>11</td><td><div class="bar"><span style="width:88%;background:var(--good)"></span></div><div class="t-sub">88%</div></td></tr><tr><td><div class="t-main">Coastal Medical Supplies</div></td><td class='num'>9</td><td><div class="bar"><span style="width:78%;background:var(--warn)"></span></div><div class="t-sub">78%</div></td></tr><tr><td><div class="t-main">Lab Logistics Kenya</div></td><td class='num'>6</td><td><div class="bar"><span style="width:67%;background:var(--warn)"></span></div><div class="t-sub">67%</div></td></tr><tr><td><div class="t-main">BioEquip International</div></td><td class='num'>2</td><td><div class="bar"><span style="width:100%;background:var(--good)"></span></div><div class="t-sub">100%</div></td></tr></tbody></table></div></div>
+        <div class="card-foot"><span>On-time is measured against the promised date on the order, not the date someone hoped for.</span></div>
+      </section><section class="intel-card">
+        <div class="intel-head">
+          <svg class="intel-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="16" cy="16" r="5"/><path d="M16 4v4M16 24v4M4 16h4M24 16h4M7.5 7.5l2.8 2.8M21.7 21.7l2.8 2.8M24.5 7.5l-2.8 2.8M10.3 21.7l-2.8 2.8"/>
+          </svg>
+          <div class="stack"><span class="intel-t">Procurement intelligence</span><span class="intel-s">Patterns across 63 orders this year</span></div>
+        </div>
+        <div class="card-pad stack gap-10"><div class="pattern" style="cursor:default">
+        <div class="pattern-t">Consolidating three orders would save KES 74,000</div>
+        <div class="pattern-s" style="margin-top:5px">REQ-0233, REQ-0232 and the December cryovial order all go to Scientific Supplies EA. Combining them clears the free-shipping threshold and removes two clearance fees.</div>
+        </div><div class="pattern" style="cursor:default">
+        <div class="pattern-t">Lead times from Lab Logistics Kenya have drifted</div>
+        <div class="pattern-s" style="margin-top:5px">Promised 21 days, delivering 34 on average across the last four orders. Their quoted lead time is no longer a reliable planning input.</div>
+        </div></div>
+        
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Spend by category</div><div class="ch-s">Year to date · KES 9.42M</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="stack gap-10"><div><div class="row gap-8" style="margin-bottom:5px">
+                       <span style="font-size:12.5px;font-weight:500">Laboratory reagents</span>
+                       <span class="small muted mla num">KES 4.18M</span></div><div class="bar"><span style="width:44%;background:var(--series-1)"></span></div></div><div><div class="row gap-8" style="margin-bottom:5px">
+                       <span style="font-size:12.5px;font-weight:500">Consumables</span>
+                       <span class="small muted mla num">KES 2.04M</span></div><div class="bar"><span style="width:22%;background:var(--series-2)"></span></div></div><div><div class="row gap-8" style="margin-bottom:5px">
+                       <span style="font-size:12.5px;font-weight:500">Equipment and repair</span>
+                       <span class="small muted mla num">KES 1.46M</span></div><div class="bar"><span style="width:15%;background:var(--series-3)"></span></div></div><div><div class="row gap-8" style="margin-bottom:5px">
+                       <span style="font-size:12.5px;font-weight:500">Field and transport</span>
+                       <span class="small muted mla num">KES 1.12M</span></div><div class="bar"><span style="width:12%;background:var(--series-4)"></span></div></div><div><div class="row gap-8" style="margin-bottom:5px">
+                       <span style="font-size:12.5px;font-weight:500">Office and other</span>
+                       <span class="small muted mla num">KES 0.62M</span></div><div class="bar"><span style="width:7%;background:var(--ink-4)"></span></div></div></div></div>
+        
+      </section></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px 18px;font-size:11.5px;color:var(--ink-3);border-top:1px solid var(--line);margin-top:22px;padding-top:14px">
+        <span>63 orders year to date</span><span>Committed <b>KES 2.18M</b></span><span>Policy <b class="mono">PROC-v3</b> · 3 quotes above KES 250k</span>
+        <span class="concept-flag">Concept prototype · single-state mock</span>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="assets/shell.js"></script>
+<script src="assets/oona.js"></script>
+
+</body>
+</html>

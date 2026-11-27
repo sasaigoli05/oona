@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab home — Oona Laboratory</title>
+<meta name="description" content="Oona concept prototype: laboratory operations — worklists, turnaround, QC, cold chain, stock and equipment.">
+<link rel="stylesheet" href="assets/oona.css">
+<style>
+  .frz { display: grid; grid-template-columns: 1fr auto; gap: 3px 12px; padding: 11px 0; border-bottom: 1px solid var(--line-faint); }
+  .frz:last-child { border-bottom: 0; }
+  .frz-t { font-size: 12.5px; font-weight: 500; color: var(--ink); }
+  .frz-m { font-size: 11px; color: var(--ink-3); margin-top: 1px; }
+  .frz-temp { font-family: var(--mono); font-size: 14px; font-weight: 500; text-align: right; }
+  .run { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <main class="main" data-shell="labhome"
+        data-crumbs="Kilifi Research Consortium|Laboratory|Lab home"
+        data-actions='<button class="btn btn-sm">Accession specimen</button><button class="btn btn-sm btn-primary">Start a run</button>'>
+
+    <div class="page">
+
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Kilifi Central Laboratory</h1>
+          <div class="page-sub">
+            <span class="chip chip-good">
+              <svg viewBox="0 0 20 20" fill="currentColor"><circle cx="10" cy="10" r="4"/></svg>
+              Open · 6 analysts on shift
+            </span>
+            <span>Serving 3 programmes · 9 collection sites</span>
+            <span class="muted">·</span>
+            <span>ISO 15189 accreditation in progress</span>
+            <span class="muted">·</span>
+            <span>Wednesday 27 November 2026</span>
+          </div>
+        </div>
+        <div class="page-head-aside">
+          <div class="stack" style="text-align:right">
+            <span class="eyebrow">Laboratory manager</span>
+            <span style="font-size:13px;font-weight:500">M. Kazungu</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─────────────── KPI strip ─────────────── -->
+      <div class="kpi" style="margin-bottom:16px">
+        <div class="kpi-c">
+          <div class="kpi-l">Specimens in process</div>
+          <div class="kpi-v">412</div>
+          <div class="kpi-d trend-flat">46 accessioned today</div>
+        </div>
+        <div class="kpi-c">
+          <div class="kpi-l">Median turnaround</div>
+          <div class="kpi-v">3.2 <small>days</small></div>
+          <div class="kpi-d trend-up">
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8.5 5 5l2.2 2.2L10 3.6"/><path d="M7.2 3.6H10v2.8"/></svg>
+            0.6 days faster than Q3
+          </div>
+        </div>
+        <div class="kpi-c">
+          <div class="kpi-l">Pending release</div>
+          <div class="kpi-v">47</div>
+          <div class="kpi-d trend-flat">12 awaiting second verification</div>
+        </div>
+        <div class="kpi-c">
+          <div class="kpi-l">QC status</div>
+          <div class="kpi-v" style="color:var(--warn)">2 <small>flags</small></div>
+          <div class="kpi-d trend-down">Ferritin ELISA · 2.4 SD on run 11</div>
+        </div>
+        <div class="kpi-c">
+          <div class="kpi-l">Stock alerts</div>
+          <div class="kpi-v" style="color:var(--serious)">3</div>
+          <div class="kpi-d trend-down">1 reaches zero in 11 days</div>
+        </div>
+        <div class="kpi-c">
+          <div class="kpi-l">Equipment available</div>
+          <div class="kpi-v">11 <small>/ 12</small></div>
+          <div class="kpi-d trend-flat">1 out of service · 1 calibration due</div>
+        </div>
+      </div>
+
+      <div class="g-main">
+        <!-- ══════════════ LEFT ══════════════ -->
+        <div class="col">
+
+          <!-- Worklist -->
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="ch-t">Today's worklist</div>
+                <div class="ch-s">Runs on the bench now · 462 specimens across 5 runs</div>
+              </div>
+              <div class="ch-a"><span class="chip chip-outline">27 Nov</span></div>
+            </div>
+            <div class="card-pad scroll-x" style="padding-top:14px">
+              <table class="dt">
+                <thead>
+                  <tr><th>Run</th><th>Assay</th><th class="num">Specimens</th><th>Analyst</th><th style="width:140px">Progress</th><th>State</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="mono-sm">RUN-2411-07</span></td>
+                    <td><div class="t-main">HPV DNA genotyping</div><div class="t-sub">HPV study · plate 3 of 4</div></td>
+                    <td class="num">94</td>
+                    <td>M. Kazungu</td>
+                    <td><div class="bar"><span style="width:62%;background:var(--primary)"></span></div><div class="t-sub">62%</div></td>
+                    <td><span class="pip pip-intel">Amplifying</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="mono-sm">RUN-2411-08</span></td>
+                    <td><div class="t-main">Haemoglobin</div><div class="t-sub">Maternal anaemia cohort</div></td>
+                    <td class="num">140</td>
+                    <td>J. Safari</td>
+                    <td><div class="bar"><span style="width:100%;background:var(--warn)"></span></div><div class="t-sub">complete</div></td>
+                    <td><span class="pip pip-warn">Awaiting QC</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="mono-sm">RUN-2411-09</span></td>
+                    <td><div class="t-main">Ferritin ELISA</div><div class="t-sub">Maternal anaemia cohort</div></td>
+                    <td class="num">88</td>
+                    <td>M. Kazungu</td>
+                    <td><div class="bar"><span style="width:0%;background:var(--primary)"></span></div><div class="t-sub">queued</div></td>
+                    <td><span class="pip pip-idle">Queued</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="mono-sm">RUN-2411-06</span></td>
+                    <td><div class="t-main">HIV rapid</div><div class="t-sub">HPV study · routine screen</div></td>
+                    <td class="num">76</td>
+                    <td>A. Mwangome</td>
+                    <td><div class="bar"><span style="width:100%;background:var(--good)"></span></div><div class="t-sub">verified</div></td>
+                    <td><span class="pip pip-good">Pending release</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="mono-sm">RUN-2411-05</span></td>
+                    <td><div class="t-main">Malaria RDT</div><div class="t-sub">HPV study · routine screen</div></td>
+                    <td class="num">64</td>
+                    <td>A. Mwangome</td>
+                    <td><div class="bar"><span style="width:100%;background:var(--good)"></span></div><div class="t-sub">released</div></td>
+                    <td><span class="pip pip-good">Released</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card-foot">
+              <span>A released result writes straight onto the participant's longitudinal record.</span>
+              <a href="05-participant-journey.html" class="mla" style="font-weight:500">See a participant record →</a>
+            </div>
+          </section>
+
+          <!-- Turnaround -->
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="ch-t">Turnaround time by assay</div>
+                <div class="ch-s">Median days from accession to release · dashed line = overall target of 5 days</div>
+              </div>
+            </div>
+            <div class="card-pad">
+              <div class="viz" id="tat"></div>
+            </div>
+            <div class="card-foot" style="align-items:flex-start">
+              <div class="ev ev-data" style="flex:1;padding:10px 13px">
+                <div class="ev-label">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 16V9M8 16V4M13 16v-5M18 16V7"/></svg>
+                  Our data show
+                </div>
+                HPV DNA genotyping runs at 8.9 days against a 7-day target. The delay is batching:
+                plates only run when 94 wells are filled, and Kilifi North ships in small lots.
+              </div>
+            </div>
+          </section>
+
+          <!-- QC -->
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="ch-t">Quality control — Ferritin ELISA, level 2 control</div>
+                <div class="ch-s">Last 14 runs · mean 48.2 ng/mL, SD 2.1 · Westgard rules applied</div>
+              </div>
+              <div class="ch-a"><span class="chip chip-warn">1 violation</span></div>
+            </div>
+            <div class="card-pad">
+              <div class="viz" id="qc"></div>
+            </div>
+            <div class="card-foot">
+              <span class="chip chip-warn">Run 11 · 2.4 SD</span>
+              <span>Flagged automatically. 88 results held from release pending repeat of the control.</span>
+            </div>
+          </section>
+
+          <!-- Throughput -->
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="ch-t">Specimens accessioned</div>
+                <div class="ch-s">Last eight weeks, all programmes</div>
+              </div>
+            </div>
+            <div class="card-pad">
+              <div class="viz" id="through"></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ══════════════ RIGHT RAIL ══════════════ -->
+        <div class="col">
+
+          <!-- Cold chain -->
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="ch-t">Cold chain</div>
+                <div class="ch-s">Continuous monitoring · 5-minute interval</div>
+              </div>
+            </div>
+            <div class="card-pad" style="padding-top:10px">
+              <div class="frz">
+                <div>
+                  <div class="frz-t">FRZ-01 · −80 °C</div>
+                  <div class="frz-m">72% full · 2,840 vials · last audit 4 Nov</div>
+                </div>
+                <div class="frz-temp" style="color:var(--good)">−79.4°</div>
+              </div>
+              <div class="frz">
+                <div>
+                  <div class="frz-t">FRZ-02 · −80 °C</div>
+                  <div class="frz-m" style="color:var(--serious)">Excursion 24 Nov · −64 °C for 22 min · door seal</div>
+                </div>
+                <div class="frz-temp" style="color:var(--warn)">−78.1°</div>
+              </div>
+              <div class="frz">
+                <div>
+                  <div class="frz-t">FRZ-03 · −20 °C</div>
+                  <div class="frz-m">44% full · 1,120 vials</div>
+                </div>
+                <div class="frz-temp" style="color:var(--good)">−19.8°</div>
+              </div>
+              <div class="frz">
+                <div>
+                  <div class="frz-t">Cold room · 2–8 °C</div>
+                  <div class="frz-m">Reagent storage · 61% full</div>
+                </div>
+                <div class="frz-temp" style="color:var(--good)">4.6°</div>
+              </div>
+            </div>
+            <div class="card-foot" style="align-items:flex-start">
+              <div class="ev ev-data" style="flex:1;padding:10px 12px;font-size:12px">
+                <div class="ev-label">Our data show</div>
+                <b style="color:var(--ink)">118 specimens</b> were inside FRZ-02 during the excursion.
+                All are flagged for integrity review and held from analysis. Affected participants
+                and the studies they belong to are already identified.
+              </div>
+            </div>
+          </section>
+
+          <!-- Stock alerts with AI forecast -->
+          <section class="intel-card">
+            <div class="intel-head">
+              <svg class="intel-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <circle cx="16" cy="16" r="5"/><path d="M16 4v4M16 24v4M4 16h4M24 16h4M7.5 7.5l2.8 2.8M21.7 21.7l2.8 2.8M24.5 7.5l-2.8 2.8M10.3 21.7l-2.8 2.8"/>
+              </svg>
+              <div class="stack">
+                <span class="intel-t">Stock-out forecast</span>
+                <span class="intel-s">From consumption, not from a reorder point</span>
+              </div>
+            </div>
+            <div class="card-pad stack gap-8">
+              <div class="pattern" style="cursor:default">
+                <div class="pattern-t">HPV extraction kit <span class="mono-sm mla">LOT 4471</span></div>
+                <div class="pattern-s" style="margin-top:5px">
+                  11 days of stock at the current rate. Supplier lead time is 21 days —
+                  <b style="color:var(--serious)">reorder by 2 December</b> or the HPV run stops.
+                </div>
+                <div class="row gap-6" style="margin-top:10px">
+                  <button class="btn btn-sm btn-primary">Raise requisition</button>
+                  <button class="btn btn-sm btn-ghost">Adjust forecast</button>
+                </div>
+              </div>
+              <div class="pattern" style="cursor:default">
+                <div class="pattern-t">Ferritin ELISA plates</div>
+                <div class="pattern-s" style="margin-top:5px">6 days of stock · PO-2026-0188 raised, goods expected 3 Dec</div>
+                <div class="row gap-6" style="margin-top:9px"><span class="chip chip-good">Covered</span></div>
+              </div>
+              <div class="pattern" style="cursor:default">
+                <div class="pattern-t">Cryovials 2 mL</div>
+                <div class="pattern-s" style="margin-top:5px">1,400 units expire 14 January · consumption will not clear them in time</div>
+                <div class="row gap-6" style="margin-top:9px"><span class="chip chip-warn">Likely wastage</span></div>
+              </div>
+            </div>
+            <div class="card-foot">
+              <a href="22-inventory.html" style="font-weight:500;color:var(--intel)">Open inventory →</a>
+            </div>
+          </section>
+
+          <!-- Equipment -->
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="ch-t">Equipment</div>
+                <div class="ch-s">12 assets · calibration and service</div>
+              </div>
+            </div>
+            <div class="card-pad stack gap-10" style="font-size:12.5px">
+              <div class="row gap-10">
+                <span class="pip pip-bad" style="min-width:104px">Out of service</span>
+                <div style="flex:1"><b style="font-weight:500">Centrifuge CF-01</b>
+                  <div class="small muted">Rotor seal failed · part on order, 14 days</div></div>
+              </div>
+              <div class="row gap-10">
+                <span class="pip pip-warn" style="min-width:104px">Due in 9 days</span>
+                <div style="flex:1"><b style="font-weight:500">Thermocycler TC-02</b>
+                  <div class="small muted">Annual calibration · blocks HPV runs if lapsed</div></div>
+              </div>
+              <div class="row gap-10">
+                <span class="pip pip-warn" style="min-width:104px">Excursion</span>
+                <div style="flex:1"><b style="font-weight:500">Freezer FRZ-02</b>
+                  <div class="small muted">Door seal replaced 25 Nov · under observation</div></div>
+              </div>
+              <div class="row gap-10">
+                <span class="pip pip-good" style="min-width:104px">In service</span>
+                <div style="flex:1"><b style="font-weight:500">9 other assets</b>
+                  <div class="small muted">All calibrations current</div></div>
+              </div>
+            </div>
+            <div class="card-foot">
+              <a href="25-equipment.html" style="font-weight:500">Open asset register →</a>
+            </div>
+          </section>
+
+          <!-- Chain of custody -->
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="ch-t">Chain of custody — latest</div>
+                <div class="ch-s">Every handover is signed and timestamped</div>
+              </div>
+            </div>
+            <div class="card-pad">
+              <div class="coc">
+                <div class="coc-e">
+                  <div style="font-size:12.5px;color:var(--ink)"><b style="font-weight:500">SPC-26-04412</b> accessioned</div>
+                  <div class="small muted">Received from Team 3, Kilifi North · J. Safari · 08:42</div>
+                </div>
+                <div class="coc-e cold">
+                  <div style="font-size:12.5px;color:var(--ink)">Shipment <b style="font-weight:500">SHP-0031</b> received</div>
+                  <div class="small muted">46 specimens · cold chain intact, 2.4–6.1 °C in transit · 08:36</div>
+                </div>
+                <div class="coc-e">
+                  <div style="font-size:12.5px;color:var(--ink)"><b style="font-weight:500">SPC-26-04380</b> aliquoted</div>
+                  <div class="small muted">3 vials → FRZ-01 rack B4, positions 22–24 · M. Kazungu · 07:58</div>
+                </div>
+                <div class="coc-e warn">
+                  <div style="font-size:12.5px;color:var(--ink)"><b style="font-weight:500">118 specimens</b> held</div>
+                  <div class="small muted">Integrity review after the FRZ-02 excursion · automatic · 24 Nov 23:14</div>
+                </div>
+                <div class="coc-e">
+                  <div style="font-size:12.5px;color:var(--ink)"><b style="font-weight:500">SPC-26-04291</b> released</div>
+                  <div class="small muted">Result verified and written to participant OONA-KFN-0418 · 24 Nov 16:20</div>
+                </div>
+              </div>
+            </div>
+            <div class="card-foot">
+              <a href="21-specimen-tracking.html" style="font-weight:500">Open specimen tracking →</a>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px 18px;font-size:11.5px;color:var(--ink-3);border-top:1px solid var(--line);margin-top:22px;padding-top:14px">
+        <span>Facility <b class="mono">KCL-01</b></span>
+        <span>SOP set <b class="mono">v9 · 41 procedures</b></span>
+        <span>412 specimens in process · 4,972 archived</span>
+        <span class="concept-flag">Concept prototype · synthetic data</span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="assets/shell.js"></script>
+<script src="assets/oona.js"></script>
+<script>
+/* Turnaround against a 5-day overall target. HPV genotyping is the outlier and
+   is drawn in the flag colour, with its value printed as secondary encoding. */
+Oona.barChart(document.getElementById('tat'), {
+  labelWidth: 220, max: 10, ref: 5, fmt: v => v.toFixed(1) + ' d',
+  rows: [
+    { label: 'HPV DNA genotyping', value: 8.9, note: 'target 7 days — over by 1.9', emphasis: true, color: '--series-3' },
+    { label: 'Ferritin ELISA',     value: 4.6, note: 'target 5 days' },
+    { label: 'C-reactive protein', value: 2.4, note: 'target 3 days' },
+    { label: 'HIV rapid',          value: 1.1, note: 'target 2 days' },
+    { label: 'Haemoglobin',        value: 0.8, note: 'target 1 day' },
+    { label: 'Malaria RDT',        value: 0.6, note: 'target 1 day' }
+  ],
+  aria: 'Median turnaround by assay. HPV DNA genotyping at 8.9 days is well above its 7-day target; all others are within target.'
+});
+
+Oona.qcChart(document.getElementById('qc'), {
+  height: 215, mean: 48.2, sd: 2.1, unit: 'ng/mL',
+  values: [48.0, 47.4, 48.9, 49.1, 47.8, 48.3, 46.9, 48.6, 49.4, 47.2, 53.2, 48.8, 47.6, 48.1],
+  labels: ['R1','R2','R3','R4','R5','R6','R7','R8','R9','R10','R11','R12','R13','R14'],
+  aria: 'Levey-Jennings chart for the ferritin level 2 control over 14 runs. Run 11 sits 2.4 standard deviations above the mean and is flagged.'
+});
+
+Oona.sparkBars(document.getElementById('through'), {
+  height: 108, unit: 'specimens',
+  values: [286, 341, 318, 402, 377, 441, 398, 412],
+  labels: ['Week 40','Week 41','Week 42','Week 43','Week 44','Week 45','Week 46','Week 47'],
+  colorFor: (i) => (i === 7 ? '--seq-600' : '--seq-400'),
+  aria: 'Specimens accessioned per week over eight weeks, between 286 and 441, currently 412.'
+});
+</script>
+</body>
+</html>

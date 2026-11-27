@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio — Oona Organisation</title>
+<meta name="description" content="Oona concept prototype: the organisation portfolio — programmes, grants, money, people and what needs attention.">
+<link rel="stylesheet" href="assets/oona.css">
+</head>
+<body>
+<div class="app">
+  <main class="main" data-shell="orghome"
+        data-crumbs="Kilifi Research Consortium|Organisation|Portfolio"
+        data-actions='<button class="btn btn-sm">FY2026</button><button class="btn btn-sm btn-primary">Board pack</button>'>
+
+    <div class="page">
+
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Kilifi Research Consortium</h1>
+          <div class="page-sub">
+            <span class="chip chip-good">5 active programmes</span>
+            <span>Financial year 2026</span>
+            <span class="muted">·</span>
+            <span>6 implementing partners · 3 counties</span>
+            <span class="muted">·</span>
+            <span>Registered NGO <span class="mono">OP.218/051/26-073</span></span>
+          </div>
+        </div>
+        <div class="page-head-aside">
+          <div class="stack" style="text-align:right">
+            <span class="eyebrow">Executive director</span>
+            <span style="font-size:13px;font-weight:500">Dr. A. Wanjiru</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─────────────── KPI strip ─────────────── -->
+      <div class="kpi" style="margin-bottom:16px">
+        <div class="kpi-c">
+          <div class="kpi-l">Total awarded</div>
+          <div class="kpi-v">KES 121.1<small>M</small></div>
+          <div class="kpi-d trend-up">
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8.5 5 5l2.2 2.2L10 3.6"/><path d="M7.2 3.6H10v2.8"/></svg>
+            +KES 50.7M awarded this FY
+          </div>
+        </div>
+        <div class="kpi-c">
+          <div class="kpi-l">Spent to date</div>
+          <div class="kpi-v">KES 66.9<small>M</small></div>
+          <div class="bar" style="margin-top:9px"><span style="width:55.2%;background:var(--primary)"></span></div>
+          <div class="kpi-d trend-flat">55.2% of awarded</div>
+        </div>
+        <div class="kpi-c">
+          <div class="kpi-l">Monthly burn</div>
+          <div class="kpi-v">KES 4.6<small>M</small></div>
+          <div class="kpi-d trend-down">
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3.5 5 7l2.2-2.2L10 8.4"/><path d="M7.2 8.4H10V5.6"/></svg>
+            8% under plan — see forecast
+          </div>
+        </div>
+        <div class="kpi-c">
+          <div class="kpi-l">Participants enrolled</div>
+          <div class="kpi-v">4,218</div>
+          <div class="kpi-d trend-up">across 5 programmes</div>
+        </div>
+        <div class="kpi-c">
+          <div class="kpi-l">Staff &amp; CHWs</div>
+          <div class="kpi-v">64</div>
+          <div class="kpi-d trend-flat">38 field · 12 lab · 14 core</div>
+        </div>
+        <div class="kpi-c">
+          <div class="kpi-l">Needs attention</div>
+          <div class="kpi-v" style="color:var(--warn)">11</div>
+          <div class="kpi-d trend-flat">2 expiring · 4 reports · 5 other</div>
+        </div>
+      </div>
+
+      <div class="g-main">
+        <!-- ══════════════ LEFT ══════════════ -->
+        <div class="col">
+
+          <!-- Programme portfolio -->
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="ch-t">Programme portfolio</div>
+                <div class="ch-s">Every programme, its funder, and where the money actually is</div>
+              </div>
+              <div class="ch-a"><button class="btn btn-sm">Add programme</button></div>
+            </div>
+            <div class="card-pad scroll-x" style="padding-top:14px">
+              <table class="dt">
+                <thead>
+                  <tr><th>Programme</th><th>Funder</th><th class="num">Budget</th><th style="width:150px">Spend</th><th>Ends</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><div class="t-main">HPV Vaccine Acceptance &amp; Access</div><div class="t-sub">Mixed-methods cohort · 4 sites · 1,842 enrolled</div></td>
+                    <td>Wellcome Trust</td>
+                    <td class="num">48.2M</td>
+                    <td>
+                      <div class="bar"><span style="width:61%;background:var(--primary)"></span></div>
+                      <div class="t-sub">61% · KES 29.4M</div>
+                    </td>
+                    <td>Sep 2027</td>
+                    <td><span class="pip pip-good">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td><div class="t-main">Maternal Anaemia Cohort</div><div class="t-sub">Longitudinal · 3 sites · 1,106 enrolled</div></td>
+                    <td>Gates Foundation</td>
+                    <td class="num">32.6M</td>
+                    <td>
+                      <div class="bar"><span style="width:44%;background:var(--primary)"></span></div>
+                      <div class="t-sub">44% · KES 14.3M</div>
+                    </td>
+                    <td>Mar 2028</td>
+                    <td><span class="pip pip-good">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td><div class="t-main">CHW Retention Study</div><div class="t-sub">Implementation research · 212 CHWs</div></td>
+                    <td>NIH · Fogarty</td>
+                    <td class="num">18.1M</td>
+                    <td>
+                      <div class="bar"><span style="width:23%;background:var(--primary)"></span></div>
+                      <div class="t-sub">23% · KES 4.2M</div>
+                    </td>
+                    <td>Nov 2028</td>
+                    <td><span class="pip pip-good">Active</span></td>
+                  </tr>
+                  <tr>
+                    <td><div class="t-main">Cervical Screening Implementation</div><div class="t-sub">County partnership · 9 facilities</div></td>
+                    <td>Kilifi County · UNFPA</td>
+                    <td class="num">12.8M</td>
+                    <td>
+                      <div class="bar"><span style="width:91%;background:var(--warn)"></span></div>
+                      <div class="t-sub">91% · KES 11.7M</div>
+                    </td>
+                    <td>Dec 2026</td>
+                    <td><span class="pip pip-warn">Closing</span></td>
+                  </tr>
+                  <tr>
+                    <td><div class="t-main">Adolescent Mental Health Pilot</div><div class="t-sub">Feasibility · 1 site · 148 enrolled</div></td>
+                    <td>Grand Challenges Canada</td>
+                    <td class="num">9.4M</td>
+                    <td>
+                      <div class="bar"><span style="width:78%;background:var(--primary)"></span></div>
+                      <div class="t-sub">78% · KES 7.3M</div>
+                    </td>
+                    <td>Feb 2027</td>
+                    <td><span class="pip pip-warn">Ethics expiring</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card-foot">
+              <span>Spend is drawn from the ledger, not from a separate tracker — the same figure the auditor sees.</span>
+            </div>
+          </section>
+
+          <!-- Budget vs actual -->
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="ch-t">Cumulative spend against plan</div>
+                <div class="ch-s">All programmes combined · January to November 2026 · KES millions</div>
+              </div>
+              <div class="ch-a legend" id="lg-spend"></div>
+            </div>
+            <div class="card-pad">
+              <div class="viz" id="spend"></div>
+            </div>
+            <div class="card-foot">
+              <span class="chip chip-warn">KES 1.5M behind plan</span>
+              <span>Underspend concentrated in field transport and two vacant posts</span>
+            </div>
+          </section>
+
+          <!-- Funding by funder -->
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="ch-t">Concentration of funding</div>
+                <div class="ch-s">Share of the portfolio by funder · KES millions</div>
+              </div>
+            </div>
+            <div class="card-pad">
+              <div class="viz" id="funders"></div>
+            </div>
+            <div class="card-foot" style="align-items:flex-start">
+              <div class="ev ev-hyp" style="flex:1;padding:10px 13px">
+                <div class="ev-label">Oona hypothesises</div>
+                Two funders account for 66% of the portfolio, and the Wellcome award ends in
+                September 2027. On the current pipeline, replacing it needs a submission by
+                March 2027 at the latest.
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ══════════════ RIGHT RAIL ══════════════ -->
+        <div class="col">
+
+          <!-- Needs attention -->
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="ch-t">Needs attention</div>
+                <div class="ch-s">Raised by Oona Rules across all three workspaces</div>
+              </div>
+            </div>
+            <div class="card-pad" style="padding-top:8px">
+              <div class="att">
+                <span class="att-i" style="background:var(--serious-tint);color:var(--serious)">
+                  <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M10 5v6M10 14.4h.01"/></svg>
+                </span>
+                <div style="flex:1">
+                  <div class="att-t">Ethics approval expires in 48 days</div>
+                  <div class="att-s">Adolescent Mental Health Pilot · KEMRI SERU · renewal not yet submitted</div>
+                </div>
+              </div>
+              <div class="att">
+                <span class="att-i" style="background:var(--warn-tint);color:var(--warn)">
+                  <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="6.6"/><path d="M10 6.4V10l2.4 2.4"/></svg>
+                </span>
+                <div style="flex:1">
+                  <div class="att-t">4 funder reports due this quarter</div>
+                  <div class="att-s">Wellcome interim 15 Dec · Gates annual 31 Dec · 2 county reports</div>
+                </div>
+              </div>
+              <div class="att">
+                <span class="att-i" style="background:var(--serious-tint);color:var(--serious)">
+                  <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 2.6v14.8M13.4 5.6H8.3a2.2 2.2 0 0 0 0 4.4h3.4a2.2 2.2 0 0 1 0 4.4H6.3"/></svg>
+                </span>
+                <div style="flex:1">
+                  <div class="att-t">Subaward disbursement 38 days overdue</div>
+                  <div class="att-s">Pwani Community Organisation · KES 1.84M · blocked on a missing expenditure return</div>
+                </div>
+              </div>
+              <div class="att">
+                <span class="att-i" style="background:var(--warn-tint);color:var(--warn)">
+                  <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="7" r="3"/><path d="M2.6 17c0-3 2.4-5 5.4-5s5.4 2 5.4 5"/></svg>
+                </span>
+                <div style="flex:1">
+                  <div class="att-t">3 GCP certifications lapsed</div>
+                  <div class="att-s">Two field researchers and one lab technologist · blocks consent-taking</div>
+                </div>
+              </div>
+              <div class="att">
+                <span class="att-i" style="background:var(--surface-3);color:var(--ink-2)">
+                  <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4.5 2.8h6.3l4.7 4.7v9.7h-11z"/><path d="M10.6 2.8v4.9h4.9"/></svg>
+                </span>
+                <div style="flex:1">
+                  <div class="att-t">1 open audit finding</div>
+                  <div class="att-s">Single-source procurement above threshold · justification requested</div>
+                </div>
+              </div>
+            </div>
+            <div class="card-foot">
+              <a href="16-compliance-documents.html" style="font-weight:500">Open compliance register →</a>
+            </div>
+          </section>
+
+          <!-- AI forecast -->
+          <section class="intel-card">
+            <div class="intel-head">
+              <svg class="intel-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <circle cx="16" cy="16" r="5"/><path d="M16 4v4M16 24v4M4 16h4M24 16h4M7.5 7.5l2.8 2.8M21.7 21.7l2.8 2.8M24.5 7.5l-2.8 2.8M10.3 21.7l-2.8 2.8"/>
+              </svg>
+              <div class="stack">
+                <span class="intel-t">Oona Intelligence</span>
+                <span class="intel-s">Financial forecast · run nightly</span>
+              </div>
+            </div>
+            <div class="card-pad stack gap-10">
+              <div class="pattern" style="cursor:default">
+                <div class="pattern-t">Underspend risk — Wellcome HPV award</div>
+                <div class="pattern-s" style="margin-top:6px">
+                  At the current rate the grant closes with <b style="color:var(--warn)">KES 3.9M (8%) unspent</b>.
+                  Funders rarely extend twice.
+                </div>
+                <div class="stack gap-6" style="margin-top:10px;font-size:11.5px;color:var(--ink-2)">
+                  <div class="row gap-8"><span class="mono" style="color:var(--ink)">KES 1.6M</span><span>field transport below plan</span></div>
+                  <div class="row gap-8"><span class="mono" style="color:var(--ink)">KES 1.4M</span><span>two posts vacant since July</span></div>
+                  <div class="row gap-8"><span class="mono" style="color:var(--ink)">KES 0.9M</span><span>lab consumables ordered, not received</span></div>
+                </div>
+                <div class="row gap-6" style="margin-top:11px">
+                  <button class="btn btn-sm btn-intel">See reallocation options</button>
+                  <button class="btn btn-sm btn-ghost">Dismiss</button>
+                </div>
+              </div>
+              <div class="audit">
+                <div style="font-weight:550;color:var(--ink);margin-bottom:7px">Oona checked 31 financial signals overnight</div>
+                <div class="audit-row"><span class="audit-n">1</span><span>needs a decision this week</span></div>
+                <div class="audit-row"><span class="audit-n">3</span><span>worth watching but not yet actionable</span></div>
+                <div class="audit-row"><span class="audit-n">27</span><span>within normal variance</span></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Grant pipeline -->
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="ch-t">Funding pipeline</div>
+                <div class="ch-s">Weighted value KES 38.4M</div>
+              </div>
+            </div>
+            <div class="card-pad stack gap-10">
+              <div>
+                <div class="row gap-8" style="margin-bottom:5px">
+                  <span style="font-size:12.5px;font-weight:500">Identified</span>
+                  <span class="small muted mla num">3 · KES 42.0M</span>
+                </div>
+                <div class="bar"><span style="width:100%;background:var(--seq-200)"></span></div>
+              </div>
+              <div>
+                <div class="row gap-8" style="margin-bottom:5px">
+                  <span style="font-size:12.5px;font-weight:500">In development</span>
+                  <span class="small muted mla num">2 · KES 28.0M</span>
+                </div>
+                <div class="bar"><span style="width:67%;background:var(--seq-400)"></span></div>
+              </div>
+              <div>
+                <div class="row gap-8" style="margin-bottom:5px">
+                  <span style="font-size:12.5px;font-weight:500">Submitted</span>
+                  <span class="small muted mla num">2 · KES 31.0M</span>
+                </div>
+                <div class="bar"><span style="width:74%;background:var(--seq-600)"></span></div>
+              </div>
+              <div>
+                <div class="row gap-8" style="margin-bottom:5px">
+                  <span style="font-size:12.5px;font-weight:500">Awarded this FY</span>
+                  <span class="small muted mla num">2 · KES 50.7M</span>
+                </div>
+                <div class="bar"><span style="width:100%;background:var(--good)"></span></div>
+              </div>
+              <p class="small muted" style="margin:4px 0 0">
+                Next deadline: Wellcome Discovery Award, concept note due 12 January 2027.
+              </p>
+            </div>
+            <div class="card-foot">
+              <a href="11-grants-funding.html" style="font-weight:500">Open grants register →</a>
+            </div>
+          </section>
+
+          <!-- Cross-workspace activity -->
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <div class="ch-t">This month, across the organisation</div>
+                <div class="ch-s">One record, three workspaces</div>
+              </div>
+            </div>
+            <div class="card-pad stack gap-10" style="font-size:12.5px">
+              <div class="row gap-10">
+                <span class="chip chip-primary" style="min-width:78px">Research</span>
+                <span style="flex:1">1,240 interviews · 38 transcripts coded</span>
+              </div>
+              <div class="row gap-10">
+                <span class="chip chip-clay" style="min-width:78px">Lab</span>
+                <span style="flex:1">412 specimens accessioned · 1,106 assays run</span>
+              </div>
+              <div class="row gap-10">
+                <span class="chip" style="min-width:78px">Operations</span>
+                <span style="flex:1">6 purchase orders · 31 specimen shipments · 14 site visits</span>
+              </div>
+              <p class="small muted" style="margin:4px 0 0">
+                A participant, their specimen and the grant that funded both are the same record —
+                which is why a cost-per-participant figure exists at all.
+              </p>
+            </div>
+            <div class="card-foot">
+              <a href="20-lab-home.html" style="font-weight:500">Open the laboratory →</a>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px 18px;font-size:11.5px;color:var(--ink-3);border-top:1px solid var(--line);margin-top:22px;padding-top:14px">
+        <span>Ledger <b class="mono">FY2026-P11</b></span>
+        <span>Closed through <b>31 October 2026</b></span>
+        <span>5 programmes · 9 grants · 6 partners</span>
+        <span class="concept-flag">Concept prototype · synthetic data</span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="assets/shell.js"></script>
+<script src="assets/oona.js"></script>
+<script>
+/* All figures synthetic and internally consistent: the five programme budgets
+   sum to KES 121.1M and spend to KES 66.9M (55.2%). */
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'];
+const SERIES = [
+  { label: 'Planned', values: [5.2, 11.0, 16.8, 22.9, 29.1, 35.4, 41.9, 48.5, 55.1, 61.8, 68.4], dashed: true, color: '--ink-4' },
+  { label: 'Actual',  values: [4.1,  9.2, 14.6, 20.8, 27.4, 33.9, 40.1, 46.8, 54.2, 61.0, 66.9], area: true }
+];
+Oona.lineChart(document.getElementById('spend'), {
+  height: 280, x: MONTHS, series: SERIES, yMax: 78, yTicks: 4,
+  yFmt: v => Math.round(v) + 'M',
+  fmt: v => 'KES ' + v.toFixed(1) + 'M',
+  aria: 'Cumulative spend against plan. Actual spend is KES 66.9M against a plan of KES 68.4M.'
+});
+document.getElementById('lg-spend').innerHTML =
+  '<span><i style="background:var(--ink-4)"></i>Planned</span>' +
+  '<span><i style="background:var(--series-1)"></i>Actual</span>';
+
+Oona.barChart(document.getElementById('funders'), {
+  labelWidth: 230, max: 52, fmt: v => 'KES ' + v.toFixed(1) + 'M',
+  rows: [
+    { label: 'Wellcome Trust',          value: 48.2, note: '40% of portfolio · ends Sep 2027', emphasis: true, color: '--series-3' },
+    { label: 'Gates Foundation',        value: 32.6, note: '27% of portfolio' },
+    { label: 'NIH · Fogarty',           value: 18.1, note: '15% of portfolio' },
+    { label: 'Kilifi County · UNFPA',   value: 12.8, note: '11% of portfolio' },
+    { label: 'Grand Challenges Canada', value: 9.4,  note: '8% of portfolio' }
+  ],
+  aria: 'Funding by funder. Wellcome Trust at KES 48.2M is the largest at 40 percent of the portfolio.'
+});
+</script>
+</body>
+</html>

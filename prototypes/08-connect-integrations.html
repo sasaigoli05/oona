@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect — Oona</title>
+<meta name="description" content="Oona concept prototype: Connect.">
+<link rel="stylesheet" href="assets/oona.css">
+
+</head>
+<body>
+<div class="app">
+  <main class="main" data-shell="connect"
+        data-crumbs="Kilifi Research Consortium|Foundation|Connect"
+        data-actions='<button class="btn btn-sm">Transfer log</button><button class="btn btn-sm btn-primary">Add integration</button>'>
+    <div class="page">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:6px">Integrations · field mapping · transfers</div>
+          <h1 class="page-title">Connect</h1>
+          <div class="page-sub"><span class="chip chip-good">2 live integrations</span><span>1 in mapping review</span><span class="muted">·</span><span>No identifiers leave the platform</span><span class="muted">·</span><span>Every transfer audited</span></div>
+        </div>
+        
+      </div>
+      <div class="kpi" style="margin-bottom:16px"><div class="kpi-c"><div class="kpi-l">Connected systems</div><div class="kpi-v">3</div>
+        <div class="kpi-d trend-flat">2 live · 1 in review</div></div><div class="kpi-c"><div class="kpi-l">Records received</div><div class="kpi-v">1,204</div>
+        <div class="kpi-d trend-flat">This year · facility and REDCap</div></div><div class="kpi-c"><div class="kpi-l">Indicators sent</div><div class="kpi-v">11</div>
+        <div class="kpi-d trend-flat">Monthly to DHIS2</div></div><div class="kpi-c"><div class="kpi-l">Identifiers sent</div><div class="kpi-v" style='color:var(--good)'>0</div>
+        <div class="kpi-d trend-flat">By design, not by policy</div></div><div class="kpi-c"><div class="kpi-l">Failed transfers</div><div class="kpi-v">2</div>
+        <div class="kpi-d trend-flat">Both retried and resolved</div></div><div class="kpi-c"><div class="kpi-l">Mappings</div><div class="kpi-v">48 <small>fields</small></div>
+        <div class="kpi-d trend-flat">Versioned and testable</div></div></div>
+      <div class="g-main">
+        <div class="col"><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Connected systems</div><div class="ch-s">Oona coexists with what a programme already runs</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="scroll-x"><table class="dt"><thead><tr><th>System</th><th>Direction</th><th>Frequency</th><th>Last run</th><th>State</th></tr></thead><tbody><tr><td><div class="t-main">DHIS2 · Kenya HIS</div><div class="t-sub">National health information system</div></td><td>Aggregate out</td><td>Monthly</td><td>1 Nov 2026 · 11 indicators</td><td><span class="pip pip-good">Live</span></td></tr><tr><td><div class="t-main">REDCap · Pwani University</div><div class="t-sub">Partner qualitative sub-study</div></td><td>Import</td><td>Weekly</td><td>24 Nov 2026 · 38 records</td><td><span class="pip pip-good">Live</span></td></tr><tr><td><div class="t-main">OpenMRS · Kilifi facility</div><div class="t-sub">Facility clinical records</div></td><td>Read</td><td>Daily</td><td>—</td><td><span class="pip pip-warn">Mapping in review</span></td></tr><tr><td><div class="t-main">KoboToolbox</div><div class="t-sub">Legacy instrument archive</div></td><td>One-off import</td><td>—</td><td>14 Mar 2026 · 684 records</td><td><span class="pip pip-idle">Migration complete</span></td></tr></tbody></table></div></div>
+        <div class="card-foot"><span>Most programmes cannot replace their national HIS. Oona is not asking them to.</span></div>
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Field mapping — OpenMRS → Oona</div><div class="ch-s">Mappings are data: versioned, testable against sample records, and reviewable</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="scroll-x"><table class="dt"><thead><tr><th>Source field</th><th>Transform</th><th>Oona concept</th><th>State</th></tr></thead><tbody><tr><td><span class="mono-sm">patient.identifier</span></td><td>Match on national ID hash</td><td><div class="t-main">Participant</div><div class="t-sub">Human approval required per match</div></td><td><span class="pip pip-warn">Needs review</span></td></tr><tr><td><span class="mono-sm">obs.HPV_DOSE1_DATE</span></td><td>Parse date, validate within study period</td><td><div class="t-main">ParticipantEvent · vaccination</div></td><td><span class="pip pip-good">Mapped</span></td></tr><tr><td><span class="mono-sm">obs.PROVIDER_REC</span></td><td>Map coded value 1/2/3 → yes/brief/no</td><td><div class="t-main">prov_rec_facility</div></td><td><span class="pip pip-good">Mapped</span></td></tr><tr><td><span class="mono-sm">obs.HB_GDL</span></td><td>Convert g/dL, range check 4–20</td><td><div class="t-main">Haemoglobin result</div></td><td><span class="pip pip-good">Mapped</span></td></tr><tr><td><span class="mono-sm">encounter.location</span></td><td>Lookup against the site register</td><td><div class="t-main">Site</div></td><td><span class="pip pip-good">Mapped</span></td></tr><tr><td><span class="mono-sm">patient.name</span></td><td>—</td><td><div class="t-main" style="color:var(--ink-3)">Not imported</div><div class="t-sub">Identifiers stay in the source system</div></td><td><span class="pip pip-idle">Excluded</span></td></tr></tbody></table></div></div>
+        <div class="card-foot"><span class="chip chip-warn">1 mapping needs human review</span><span>Matching a clinical record to a participant is a privacy event, so it is approved by a person and logged.</span></div>
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Transfer log</div><div class="ch-s">What moved, when, and whether it arrived</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="scroll-x"><table class="dt"><thead><tr><th>When</th><th>System</th><th>Direction</th><th class='num'>Volume</th><th>Result</th></tr></thead><tbody><tr><td>1 Nov 09:00</td><td>DHIS2</td><td>Out · aggregate</td><td class='num'>11 indicators</td><td><span class="pip pip-good">Accepted</span></td></tr><tr><td>24 Nov 02:00</td><td>REDCap</td><td>In</td><td class='num'>38 records</td><td><span class="pip pip-good">Imported</span></td></tr><tr><td>17 Nov 02:00</td><td>REDCap</td><td>In</td><td class='num'>34 records</td><td><span class="pip pip-good">Imported</span></td></tr><tr><td>10 Nov 02:00</td><td>REDCap</td><td>In</td><td class='num'>0 records</td><td><span class="pip pip-warn">Failed · auth expired</span></td></tr><tr><td>10 Nov 02:14</td><td>REDCap</td><td>In</td><td class='num'>31 records</td><td><span class="pip pip-good">Retried and imported</span></td></tr><tr><td>1 Oct 09:00</td><td>DHIS2</td><td>Out · aggregate</td><td class='num'>11 indicators</td><td><span class="pip pip-good">Accepted</span></td></tr></tbody></table></div></div>
+        <div class="card-foot"><span>A failed transfer is a visible, resolvable item — never a silent gap in the data.</span></div>
+      </section></div>
+        <div class="col"><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">What leaves Oona</div><div class="ch-s">The question every ethics committee asks</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="stack gap-9" style="font-size:12.5px"><div class="row gap-8" style="align-items:flex-start"><span class="chip chip-good">Yes</span><span style="flex:1;color:var(--ink-2)">Approved aggregate indicators, monthly, to DHIS2</span></div><div class="row gap-8" style="align-items:flex-start"><span class="chip chip-good">Yes</span><span style="flex:1;color:var(--ink-2)">De-identified datasets, on an approved export request</span></div><div class="row gap-8" style="align-items:flex-start"><span class="chip chip">No</span><span style="flex:1;color:var(--ink-2)">Participant names, contact details or national IDs</span></div><div class="row gap-8" style="align-items:flex-start"><span class="chip chip">No</span><span style="flex:1;color:var(--ink-2)">GPS coordinates at household resolution</span></div><div class="row gap-8" style="align-items:flex-start"><span class="chip chip">No</span><span style="flex:1;color:var(--ink-2)">Audio recordings or untranscribed qualitative data</span></div><div class="row gap-8" style="align-items:flex-start"><span class="chip chip">No</span><span style="flex:1;color:var(--ink-2)">Anything at all without an audit entry</span></div></div></div>
+        <div class="card-foot"><a href="18-vault-governance.html" style="font-weight:500">Open the Vault →</a></div>
+      </section><section class="intel-card">
+        <div class="intel-head">
+          <svg class="intel-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="16" cy="16" r="5"/><path d="M16 4v4M16 24v4M4 16h4M24 16h4M7.5 7.5l2.8 2.8M21.7 21.7l2.8 2.8M24.5 7.5l-2.8 2.8M10.3 21.7l-2.8 2.8"/>
+          </svg>
+          <div class="stack"><span class="intel-t">Integration intelligence</span><span class="intel-s">From 1,204 received records</span></div>
+        </div>
+        <div class="card-pad stack gap-10"><div class="pattern" style="cursor:default">
+        <div class="pattern-t">The OpenMRS match rate would be about 71%</div>
+        <div class="pattern-s" style="margin-top:5px">Tested against 200 sample records: 142 matched confidently on the identifier hash, 44 were ambiguous and need a human, 14 had no counterpart. Below the 85% threshold the data team set for going live.</div>
+        <div class="row gap-6" style="margin-top:10px"><button class="btn btn-sm btn-intel">See the ambiguous matches</button></div></div><div class="pattern" style="cursor:default">
+        <div class="pattern-t">REDCap authentication expires again in 23 days</div>
+        <div class="pattern-s" style="margin-top:5px">The 10 November failure was an expired token. The same token expires again on 20 December, on a Sunday.</div>
+        </div></div>
+        
+      </section><section class="card">
+        <div class="card-head">
+          <div><div class="ch-t">Integration model</div><div class="ch-s">The same five steps for every system</div></div>
+          
+        </div>
+        <div class="card-pad" style="padding-top:14px"><div class="stack gap-7" style="font-size:12.5px;color:var(--ink-2)"><div class="row gap-8"><span class="chip chip-outline" style="min-width:26px;justify-content:center">1</span><span>Source field, as the other system names it</span></div><div class="row gap-8"><span class="chip chip-outline" style="min-width:26px;justify-content:center">2</span><span>Mapping, held as versioned data</span></div><div class="row gap-8"><span class="chip chip-outline" style="min-width:26px;justify-content:center">3</span><span>Transformation, with units and codes made explicit</span></div><div class="row gap-8"><span class="chip chip-outline" style="min-width:26px;justify-content:center">4</span><span>Validation, against the Oona concept it targets</span></div><div class="row gap-8"><span class="chip chip-outline" style="min-width:26px;justify-content:center">5</span><span>Destination, with a transfer record either way</span></div></div><p class="small muted" style="margin:11px 0 0">The goal is that a data manager can configure and understand a mapping without every integration becoming a bespoke engineering project.</p></div>
+        
+      </section></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px 18px;font-size:11.5px;color:var(--ink-3);border-top:1px solid var(--line);margin-top:22px;padding-top:14px">
+        <span>3 connected systems · 48 mapped fields</span><span>0 identifiers sent</span><span>Every transfer audited</span>
+        <span class="concept-flag">Concept prototype · single-state mock</span>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="assets/shell.js"></script>
+<script src="assets/oona.js"></script>
+
+</body>
+</html>
