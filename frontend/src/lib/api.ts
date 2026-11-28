@@ -4,6 +4,11 @@
  * One place that knows about auth, errors and the base URL, so modules call
  * `api.get('/studies')` and nothing else needs to think about it.
  */
+import { demoRequest, restoreDemoSession } from '@/demo/localApi'
+
+/** True in the static build published to GitHub Pages, where there is no API. */
+export const DEMO_MODE = import.meta.env.VITE_DEMO === '1'
+
 const TOKEN_KEY = 'oona.token'
 
 export const auth = {
@@ -20,6 +25,18 @@ export class ApiError extends Error {
 
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
   const token = auth.get()
+  if (DEMO_MODE) {
+    restoreDemoSession(token)
+    try {
+      return await demoRequest<T>(method, path, body)
+    } catch (err: any) {
+      if (err?.status === 401) {
+        auth.clear()
+        window.location.hash = '#/login'
+      }
+      throw new ApiError(err?.status ?? 500, err?.message ?? 'Demo request failed')
+    }
+  }
   const res = await fetch(`/api/v1${path}`, {
     method,
     headers: {

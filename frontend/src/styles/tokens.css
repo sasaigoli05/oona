@@ -686,3 +686,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
        letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3);
        background: var(--surface-3); border: 1px dashed var(--line-strong);
        border-radius: 20px; padding: 3px 10px; }
+
+/* demo banner — distinct from the offline banner so they are not confused */
+.banner-demo { background: var(--intel-tint); color: var(--intel);
+               border-bottom-color: var(--intel-tint-2); gap: 14px; }
+.banner-demo b { color: var(--intel); }

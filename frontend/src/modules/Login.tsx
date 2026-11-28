@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import { useSession } from '@/lib/session'
+import { DEMO_MODE } from '@/lib/api'
 import { ErrorNote, Field } from '@/components/ui'
 
 export default function Login() {
@@ -22,7 +23,7 @@ export default function Login() {
     <div className="login-wrap">
       <div className="login-card">
         <span className="wordmark" style={{ marginBottom: 22 }}>
-          <img src="/mark.png" width={34} height={34} alt="" />
+          <img src={`${import.meta.env.BASE_URL}mark.png`} width={34} height={34} alt="" />
           <span className="stack">
             <span className="wordmark-text" style={{ fontSize: 23 }}>oona</span>
             <span className="wordmark-sub">by AIMCorp</span>
@@ -53,8 +54,16 @@ export default function Login() {
           <b style={{ color: 'var(--ink-2)' }}>Demo logins</b>
           <div style={{ marginTop: 7, lineHeight: 1.7 }}>
             <div><span className="mono">demo@oona.health</span> / <span className="mono">oona-demo</span> — populated research institute</div>
-            <div><span className="mono">admin@oona.health</span> / <span className="mono">oona-admin</span> — empty organisation</div>
+            {!DEMO_MODE && (
+              <div><span className="mono">admin@oona.health</span> / <span className="mono">oona-admin</span> — empty organisation</div>
+            )}
           </div>
+          {DEMO_MODE && (
+            <p style={{ marginTop: 10, lineHeight: 1.6 }}>
+              This hosted demo runs entirely in your browser — there is no server and no
+              data leaves this page. Everything is editable.
+            </p>
+          )}
         </div>
       </div>
     </div>

@@ -2,6 +2,8 @@ import { NavLink, Outlet } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { useSession } from '@/lib/session'
 import { queue } from '@/lib/offline'
+import { DEMO_MODE } from '@/lib/api'
+import { resetDemo } from '@/demo/localApi'
 
 /** Navigation is grouped by what a research organisation actually does. */
 const GROUPS: { label: string; items: { to: string; label: string; module?: string }[] }[] = [
@@ -68,7 +70,7 @@ export default function AppShell() {
       <nav className="side">
         <div>
           <span className="wordmark" style={{ marginBottom: 14 }}>
-            <img src="/mark.png" width={26} height={26} alt="" />
+            <img src={`${import.meta.env.BASE_URL}mark.png`} width={26} height={26} alt="" />
             <span className="stack">
               <span className="wordmark-text">oona</span>
               <span className="wordmark-sub">by AIMCorp</span>
@@ -133,6 +135,16 @@ export default function AppShell() {
             <button className="btn btn-sm btn-ghost" onClick={logout}>Sign out</button>
           </div>
         </header>
+        {DEMO_MODE && (
+          <div className="banner-offline banner-demo">
+            <span>
+              <b>Demo.</b> No server — all data lives in this browser and is yours alone.
+              Everything is editable and changes persist; the organisation, studies and
+              participants are synthetic.
+            </span>
+            <button className="btn btn-sm mla" onClick={resetDemo}>Reset demo data</button>
+          </div>
+        )}
         {!online && (
           <div className="banner-offline">
             No connection. Data entry still works — everything is saved on this device and sent when you are back online.

@@ -13,6 +13,25 @@ codebase names a particular client.
 
 ---
 
+## Live demo
+
+**https://sasaigoli05.github.io/oona/** — sign in with `demo@oona.health` / `oona-demo`
+
+The published demo is the same React client built in demo mode: the whole data
+layer runs in your browser against a snapshot of the seed, because GitHub Pages
+serves files and cannot run the FastAPI backend. Everything is editable and
+changes persist in your browser only, with a **Reset demo data** button in the
+banner. The server-side rules are re-implemented in `frontend/src/demo/localApi.ts`
+and marked `RULE:` so the demo refuses exactly what the real API refuses.
+
+Regenerate the snapshot after changing the seed:
+
+```bash
+cd backend && ./.venv/bin/python -m app.seed.export_static
+```
+
+---
+
 ## Run it
 
 Two processes. Both must be running.
