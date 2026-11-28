@@ -40,5 +40,3 @@ from app.models.operations import (  # noqa: F401
     Partner, ComplianceDocument,
     GrantStatus, DeliverableStatus, ComplianceStatus,
 )
-
-__all__ = ["Base"]

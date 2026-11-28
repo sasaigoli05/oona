@@ -331,6 +331,8 @@ class TestResultOut(ORMModel):
     is_critical: bool
     status: str
     well_position: str | None = None
+    released_at: datetime | None = None
+    verified_by_id: str | None = None
 
 
 class TestResultCreate(BaseModel):
