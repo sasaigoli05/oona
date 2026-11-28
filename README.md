@@ -1,171 +1,131 @@
-# Oona by AIMCorp — Phase 0 deliverables
+# Oona by AIMCorp
 
-Concept prototypes, product architecture and pitch material for **Oona**, a research
-technology platform for women's health, community health and global health research.
+A research platform for health research organisations — studies, participants,
+questionnaires, qualitative work, laboratory and operations in one system.
 
-> **Nothing here is production software.** There is no backend, database, encrypted local
-> store, messaging provider, literature retrieval or AI agent behind these screens. All
-> research data is synthetic. Where a screen shows something that does not exist yet, it
-> says so on the screen.
+Oona is the **base platform**. AIMCorp deploys it per organisation, enables the
+modules that client needs, and builds custom features on top. Nothing in the
+codebase names a particular client.
+
+> **Work in progress.** Enough is built to be genuinely useful and to demo
+> honestly; a lot is not. See *What works* and *What does not* below, and
+> [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the full list.
 
 ---
 
-## What this is
+## Run it
 
-**One platform, three workspaces** — because a research organisation runs a study, a laboratory
-and an institution, and today those live in a survey tool, a spreadsheet and an accounting package.
-The thesis: *the one place where a participant, their specimen, and the grant that funded both are
-the same record.*
+Two processes. Both must be running.
 
-| | What | Where |
+```bash
+# 1. API — http://localhost:8000  (interactive docs at /docs)
+cd backend
+python3 -m venv .venv && ./.venv/bin/pip install -r requirements.txt
+./.venv/bin/python -m app.seed.demo --reset
+./.venv/bin/uvicorn app.main:app --reload --port 8000
+```
+
+```bash
+# 2. Client — http://localhost:5173
+cd frontend
+npm install && npm run dev
+```
+
+In Claude Code, `.claude/launch.json` defines `oona-api` and `oona-app`.
+
+### Test logins
+
+| Email | Password | What you get |
 |---|---|---|
-| **A** | 23 prototype screens across 3 workspaces | [`prototypes/index.html`](prototypes/index.html) |
-| **B** | Technical and product scope document | [`docs/Oona-Technical-Scope.docx`](docs/Oona-Technical-Scope.docx) |
-| **C** | Pitch deck — *covers the research layer only; predates the lab and org workspaces* | [`deck/Oona-Pitch-Deck.pptx`](deck/Oona-Pitch-Deck.pptx) |
+| `demo@oona.health` | `oona-demo` | A populated women's health research institute |
+| `admin@oona.health` | `oona-admin` | An empty organisation — the blank slate a new client starts from |
 
-### Organisation — 9 screens
-The nonprofit management layer: portfolio, grants, budget and finance, people and effort
-allocation, reporting studio, partners and subawards, compliance, field logistics, vault.
+The demo tenant is seeded with three studies, 180 participants, two
+questionnaires, an IDI, a focus group, a photovoice project with five captioned
+images, 48 specimens with chain of custody, assay results, inventory with real
+stock movements, four funding sources, partners and compliance documents. All
+of it synthetic.
 
-### Research — 8 screens
-Study command center, Intelligence & Investigate, instrument builder, Listen, Collect & Field,
-participant journey, rules engine, Connect.
-
-### Laboratory — 6 screens
-A full LIMS: lab home, specimen tracking with chain of custody, inventory with stock-out
-forecasting, procurement, testing and results, equipment and calibration.
-
-**Nine screens are interactive** (tabs, selection, view switching, chart hover). **Fourteen are
-single realistic states** — right in a screenshot, nothing clicks. No backend, database,
-encrypted store, messaging provider, literature retrieval or AI model behind any of it.
-
-Press `/` on any screen for **Ask Oona** — a scripted cross-workspace answer showing true cost
-per participant drawn from finance, lab, cohort and logistics at once.
+To re-brand the demo tenant, change `DEMO_ORG` at the top of
+`backend/app/seed/demo.py`. That is the only place an organisation is named.
 
 ---
 
-## Running the prototypes
+## What works today
 
-The screens share `assets/oona.css`, `assets/oona.js` and `assets/shell.js`, so serve them over
-HTTP rather than opening from the filesystem:
+Real features, backed by a database, not mockups.
 
-```bash
-python3 -m http.server 4173 --directory prototypes
+| Area | What you can actually do |
+|---|---|
+| **Studies** | Create a study with a visit schedule, arms, ethics reference and target enrolment |
+| **Participants** | Enrol with an auto-generated research code, record consent per purpose, view a cross-module timeline |
+| **Questionnaires** | Build a form question by question — choice, number, text, date, scale, calculated — with options, ranges, skip logic and per-language labels; publishing is blocked until every question is translated; the data dictionary is generated |
+| **Data entry** | Fill a questionnaire rendered from its definition, with live skip logic and range validation. **Works offline**: the response is saved to the device first, queued, and sent automatically when the connection returns. Retries are idempotent, so a dropped connection cannot create duplicates |
+| **Interviews & groups** | Record IDI, FGD and key-informant sessions; read a speaker-separated transcript with the original language beside the translation |
+| **Photovoice** | Run a project, record participant images with their own captions, narrative and SHOWeD prompts. An image showing identifiable people is forced into review and **cannot** be approved for display without recorded consent |
+| **Laboratory** | Log specimens linked to participants, append chain-of-custody events, start assay runs, enter results, and release them — release is refused if the same person entered the result |
+| **Inventory** | Track stock with lot numbers and expiry, record movements, and get days-of-cover computed from the last 60 days of real consumption against supplier lead time |
+| **Analysis** | Participant breakdowns and answer distributions with **small-cell suppression** applied server-side, plus an anonymised CSV export |
+| **Organisation** | Projects, funding sources, partners and subawards, people and roles, compliance documents with expiry |
+| **Dashboard** | Live aggregates across every module from one source of truth |
+
+### Two things worth demoing specifically
+
+**Offline data entry.** Open *Data entry*, fill a form, turn off the network,
+save. It reports *Saved on this device*. Reconnect and it syncs on its own.
+A field researcher can work for days without coverage.
+
+**Disclosure control.** Open *Analysis* and drop the suppression threshold.
+Groups smaller than the threshold are withheld, not rounded — and if only one
+group would be suppressed, a second is withheld too, because otherwise the
+first is recoverable by subtraction. That is what makes a summary safe to hand
+to a community.
+
+---
+
+## What does not work yet
+
+- **No AI.** Transcription, translation, coding suggestions and investigation
+  are designed and shown in `prototypes/`, but the application has none.
+- **No file upload** — photovoice records captions and consent, not images.
+  Audio is not uploaded either.
+- **No migrations.** The schema is created on startup. Alembic goes in before
+  any real deployment.
+- **No background jobs, email or messaging.**
+- **Security is development-grade.** PBKDF2 hashing, a default `SECRET_KEY`,
+  no rate limiting. Not ready for real participant data.
+
+---
+
+## Layout
+
+```
+backend/     FastAPI + SQLAlchemy — the API and the data model
+frontend/    React + TypeScript + Vite — the client
+docs/        ARCHITECTURE.md (read this before building) + scope document
+prototypes/  static HTML design reference, including screens not yet built
+deck/        pitch deck
+tools/       generators for the static prototypes
 ```
 
-Then open <http://localhost:4173>. In Claude Code, `.claude/launch.json` defines the same server
-as `oona-prototypes`.
+`prototypes/` is **design reference, not the product**. It shows where the
+platform is going — agentic analysis, specimen tracking at full fidelity,
+grant and finance screens — and is useful for showing a client the direction.
+The running application is `backend/` + `frontend/`.
 
 ---
 
-## How the screens are built
+## Adding a feature
 
-- **Hand-written and interactive:** `10-org-home`, `20-lab-home`, `06-instrument-builder`, plus the
-  five original research screens.
-- **Generated:** the 15 single-state modules come from `tools/build-modules.py` (laboratory) and
-  `tools/build-modules-org.py` (organisation and remaining research), which share one page template
-  and block helpers. A design-system change is a one-line edit rather than fifteen.
+[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) has the full walkthrough. Short
+version — a feature is a vertical slice:
 
-```bash
-python3 tools/build-modules.py        # laboratory modules
-python3 tools/build-modules-org.py    # organisation + research modules
-```
+1. Model in `backend/app/models/<domain>.py`
+2. Schema in `backend/app/schemas/__init__.py`
+3. Endpoint in `backend/app/api/v1/endpoints/`, mounted in `router.py`
+4. Seed rows in `backend/app/seed/demo.py`
+5. Types in `frontend/src/lib/api.ts`
+6. Screen in `frontend/src/modules/`, routed in `App.tsx`, linked in `AppShell.tsx`
 
-Edit the generator, not the generated HTML — regenerating overwrites it.
-
----
-
-## Design system
-
-Defined once in [`prototypes/assets/oona.css`](prototypes/assets/oona.css) as CSS custom
-properties. Light mode only.
-
-Anchored on the supplied mark (`prototypes/Oona-Logo/MAIN.png`), cropped to
-`assets/oona-mark.png` with the page white made transparent:
-
-| Token | Value | Role |
-|---|---|---|
-| `--salmon` | `#F1A9AB` | the disc in the mark |
-| `--blush` | `#FFE6EA` | the monogram in the mark |
-| `--canvas` | `#FCF4F2` | page ground |
-| `--primary` | `#B8455A` | anything a researcher can act on |
-| `--deep` | `#7A2A3C` | display headings, wordmark |
-| `--clay` | `#C46A3D` | qualitative evidence, community, WhatsApp |
-| `--intel` | `#7E4AA0` | Oona Intelligence |
-
-Type: **Newsreader** (display) · **Inter** (interface) · **IBM Plex Mono** (data and provenance).
-
-### The chart palette is validated, not chosen by eye
-
-`--series-1` … `--series-6` and the sequential rose ramp were run through the `dataviz`
-skill's validator for lightness band, chroma floor, colour-vision separation and contrast
-against the page. Both the categorical set and the ordinal ramp pass every check.
-
-The worst adjacent pair sits in the ΔE 6–8 band, which is only permissible **with a second
-encoding** — which is why every chart carries direct labels and a legend. Remove the labels
-and the palette stops being accessible. Re-run before changing any series colour:
-
-```bash
-node scripts/validate_palette.js "#D6536B,#0F8F80,#C9821A,#6C6FD8,#5C9128,#A254B5" --mode light --surface "#FFFFFF"
-```
-
----
-
-## Evidence typing — the one rule that must not be relaxed
-
-Four voices, four visual treatments, never merged (`.ev-data`, `.ev-qual`, `.ev-lit`,
-`.ev-hyp` in the stylesheet):
-
-- **Our data show** — an observed result in this dataset
-- **Qualitative evidence** — coded from transcripts, researcher-confirmed
-- **Published literature suggests** — external evidence, cited
-- **Oona hypothesises** — a machine-generated explanation, not a result
-
-The characteristic failure of AI analysis tools is a fluent paragraph that blends all four
-into one confident voice. A researcher cannot audit, cite or defend that paragraph.
-
----
-
-## What prototyping changed in the architecture
-
-Recorded in §12 of the scope document, because these came out of drawing the screens rather
-than out of a feature list:
-
-- **Site is frequently the wrong unit of analysis.** The Ganze sub-location result in
-  prototype 02 forced sub-location into the data model and made hierarchy depth a study
-  configuration rather than three fixed levels.
-- **"Sent" and "received" had to become distinct states.** Drawing the sync queue made a
-  single "synced" state look dishonest for research data.
-- **Consent had to be per purpose *and* per channel.** The WhatsApp follow-up in prototype
-  05 cannot be modelled correctly with a single flag.
-- **Evidence typing had to be a design-system primitive**, not a prose convention — it
-  appears in four places across two screens.
-- **Insights stopped being a separate product** and became the study front page.
-
----
-
-## Regenerating the document and deck
-
-Both are generated from scripts rather than hand-edited, so the brand lives in one place.
-The generators are in the session scratchpad; copy them into `tools/` to keep them:
-
-- `scope.js` — builds the .docx with `docx` (npm)
-- `deck.js` — builds the .pptx with `pptxgenjs`, embedding real screenshots of the
-  prototypes captured with headless Chrome
-
-The deck's screenshots are captured at 2× device scale from the running prototype server,
-so re-running the capture after a design change keeps the deck in sync with the product.
-
----
-
-## Open questions carried into the next phase
-
-From §13.2 of the scope document — these are the ones that change what gets built:
-
-1. Who is the first buyer: a research institution, an implementing NGO, a funder-mandated
-   programme, or a ministry? Each implies a different MVP.
-2. Is the wedge *mixed methods in one place*, or *offline longitudinal cohort management*?
-3. Does Oona host participant data, or can it operate against a partner's store?
-4. What is the minimum instrument builder a real pilot study needs? (Largest estimation
-   uncertainty in Phase 1.)
-5. Which literature sources can be licensed with citation preservation, and at what cost?
+**The one rule:** every query filters on `organization_id`. Tenancy is a
+column, not a deployment boundary, and there is no second safety net.
