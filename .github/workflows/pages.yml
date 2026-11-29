@@ -5,11 +5,11 @@ name: Deploy demo to GitHub Pages
 # snapshot of the seed. The FastAPI backend is not deployed here.
 
 on:
+  # Deliberately not filtered by path. A path filter means an unrelated commit
+  # silently publishes nothing, so the live site can sit behind main with no
+  # signal that it has. Building every push is cheap; a stale demo is not.
   push:
     branches: [main]
-    paths:
-      - 'frontend/**'
-      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
