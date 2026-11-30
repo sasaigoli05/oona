@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.core.deps import get_current_org
 from app.models import Organization
-from app.services import aggregate, dashboard
+from app.services import aggregate, dashboard, indicators
 
 router = APIRouter()
 
@@ -24,6 +24,20 @@ def enrollment(
     db: Session = Depends(get_db),
 ):
     return dashboard.enrollment_series(db, org.id, study_id)
+
+
+@router.get("/indicators")
+def manuscript_indicators(
+    study_id: str | None = Query(None),
+    stratify_by: str = Query("residence", description="A key inside participant.demographics"),
+    question_code: str | None = Query(None, description="Which binary question to stratify"),
+    org: Organization = Depends(get_current_org),
+    db: Session = Depends(get_db),
+):
+    """Participant flow, prevalence with 95% CI, stratified comparison,
+    completeness, laboratory turnaround and recruitment rate — the figures a
+    manuscript or a funder report is built from."""
+    return indicators.manuscript_pack(db, org.id, study_id, stratify_by, question_code)
 
 
 @router.get("/breakdown")

@@ -1,14 +1,20 @@
 """Seed two tenants.
 
     base   an empty organisation — what a new client starts from
-    demo   a populated women's health research institute, so the platform can
+    demo   a populated public health research institute, so the platform can
            be demonstrated against realistic work: a cervical-cancer screening
            cohort, an adolescent health study, questionnaires, participants,
            IDIs, FGDs, a photovoice project, specimens, assay results,
            inventory, grants and compliance documents.
 
-All of it is synthetic. Change DEMO_ORG below to re-brand the demo tenant for
-a particular client — nothing else in the codebase names an organisation.
+All of it is synthetic. Every proper noun is deliberately "Example …" — no
+invented investigators, villages, funders or partner organisations — so that
+nothing here can be mistaken for a real person, place or award. Clinical and
+technical terms (hrHPV, cervical swab, haemoglobin, ASHA worker) are real,
+because the indicators computed from them have to mean something.
+
+Change DEMO_ORG below to re-brand the demo tenant for a particular client —
+nothing else in the codebase names an organisation.
 
     python -m app.seed.demo            # create if absent
     python -m app.seed.demo --reset    # drop and rebuild
@@ -38,13 +44,13 @@ rng = random.Random(20261128)
 
 # ── the demo tenant. Rename here to re-brand for a client. ─────────────────
 DEMO_ORG = dict(
-    name="Mysore Women's Health Research Institute",
+    name="Public Health Research Institute of India",
     slug="demo",
-    short_name="MWHRI",
+    short_name="PHRII",
     description=(
-        "Demonstration tenant. A community-based women's health research "
-        "institute running cervical-cancer screening and adolescent health "
-        "studies, with its own laboratory."
+        "A public health research institute running community-based "
+        "cervical-cancer screening and adolescent health studies, with its "
+        "own laboratory. All studies, people and records below are examples."
     ),
     country="India",
     timezone="Asia/Kolkata",
@@ -87,14 +93,14 @@ def seed_demo(db: Session) -> Organization:
     # ── people ─────────────────────────────────────────────────────────────
     people = {}
     for key, email, name, role, title, fte in [
-        ("pi", TEST_LOGIN[0], "Dr. Asha Rao", Role.PI, "Principal Investigator", 1.0),
-        ("coord", "coordinator@oona.health", "Lakshmi Gowda", Role.RESEARCHER, "Study Coordinator", 1.0),
-        ("field1", "field@oona.health", "Mahadevi Patil", Role.FIELD_STAFF, "Field Researcher", 1.0),
-        ("field2", "field2@oona.health", "Nagaraj Shetty", Role.FIELD_STAFF, "Field Researcher", 1.0),
-        ("qual", "qual@oona.health", "Priya Kulkarni", Role.RESEARCHER, "Qualitative Lead", 0.8),
-        ("lab", "lab@oona.health", "Suresh Kumar", Role.LAB_TECH, "Laboratory Manager", 1.0),
-        ("lab2", "lab2@oona.health", "Deepa Hegde", Role.LAB_TECH, "Laboratory Technologist", 1.0),
-        ("fin", "finance@oona.health", "Ramesh Iyer", Role.FINANCE, "Finance Manager", 1.0),
+        ("pi", TEST_LOGIN[0], "Example Investigator", Role.PI, "Principal Investigator", 1.0),
+        ("coord", "coordinator@oona.health", "Example Coordinator", Role.RESEARCHER, "Study Coordinator", 1.0),
+        ("field1", "field@oona.health", "Example Field Researcher 1", Role.FIELD_STAFF, "Field Researcher", 1.0),
+        ("field2", "field2@oona.health", "Example Field Researcher 2", Role.FIELD_STAFF, "Field Researcher", 1.0),
+        ("qual", "qual@oona.health", "Example Qualitative Lead", Role.RESEARCHER, "Qualitative Lead", 0.8),
+        ("lab", "lab@oona.health", "Example Laboratory Manager", Role.LAB_TECH, "Laboratory Manager", 1.0),
+        ("lab2", "lab2@oona.health", "Example Laboratory Technologist", Role.LAB_TECH, "Laboratory Technologist", 1.0),
+        ("fin", "finance@oona.health", "Example Finance Manager", Role.FINANCE, "Finance Manager", 1.0),
     ]:
         u = User(
             organization_id=org.id, email=email, full_name=name, role=role,
@@ -107,10 +113,10 @@ def seed_demo(db: Session) -> Organization:
     # ── sites ──────────────────────────────────────────────────────────────
     sites = {}
     for code, name, sub, district in [
-        ("MYS-U", "Mysore Urban", "Ashokapuram", "Mysuru"),
-        ("MYS-R", "Mysore Rural", "T. Narasipura", "Mysuru"),
-        ("HDK", "Hunsur", "Hunsur Taluk", "Mysuru"),
-        ("NJG", "Nanjangud", "Nanjangud Taluk", "Mysuru"),
+        ("SITE-01", "Example Site 1", "Urban field area", "Example District"),
+        ("SITE-02", "Example Site 2", "Rural field area", "Example District"),
+        ("SITE-03", "Example Site 3", "Rural field area", "Example District"),
+        ("SITE-04", "Example Site 4", "Rural field area", "Example District"),
     ]:
         s = Site(organization_id=org.id, code=code, name=name, sub_location=sub, district=district)
         db.add(s)
@@ -119,11 +125,12 @@ def seed_demo(db: Session) -> Organization:
 
     # ── studies ────────────────────────────────────────────────────────────
     cxca = Study(
-        organization_id=org.id, code="CXCA", title="Cervical Cancer Screening Uptake and Barriers",
-        short_title="Screening Uptake", design="Mixed-methods prospective cohort",
+        organization_id=org.id, code="STUDY-01",
+        title="Example Study 1 — Cervical Cancer Screening Uptake and Barriers",
+        short_title="Example Study 1", design="Mixed-methods prospective cohort",
         status=StudyStatus.ACTIVE, start_date=date(2026, 2, 1), end_date=date(2028, 1, 31),
         target_enrollment=1200, principal_investigator_id=people["pi"].id,
-        ethics_reference="IEC/2026/014", ethics_expires_on=date(2027, 1, 31),
+        ethics_reference="IEC/EXAMPLE/001", ethics_expires_on=date(2027, 1, 31),
         arms=["standard outreach", "CHW-supported"],
         visit_schedule=[
             {"code": "baseline", "label": "Baseline", "offset_days": 0, "window_days": 14},
@@ -131,27 +138,29 @@ def seed_demo(db: Session) -> Organization:
             {"code": "month_12", "label": "Month 12", "offset_days": 365, "window_days": 30},
         ],
         description=(
-            "Why eligible women do or do not take up cervical cancer screening, "
-            "combining a household survey, in-depth interviews, focus groups and "
-            "a participatory photovoice component."
+            "Example mixed-methods study. Why eligible women do or do not take "
+            "up cervical cancer screening, combining a household survey, in-depth "
+            "interviews, focus groups and a participatory photovoice component."
         ),
     )
     adol = Study(
-        organization_id=org.id, code="ADOL", title="Adolescent Menstrual Health and School Attendance",
-        short_title="Adolescent Health", design="Cross-sectional with qualitative component",
+        organization_id=org.id, code="STUDY-02",
+        title="Example Study 2 — Adolescent Menstrual Health and School Attendance",
+        short_title="Example Study 2", design="Cross-sectional with qualitative component",
         status=StudyStatus.ACTIVE, start_date=date(2026, 6, 1), end_date=date(2027, 5, 31),
         target_enrollment=400, principal_investigator_id=people["pi"].id,
-        ethics_reference="IEC/2026/031", ethics_expires_on=date(2027, 5, 31),
+        ethics_reference="IEC/EXAMPLE/002", ethics_expires_on=date(2027, 5, 31),
         arms=[],
         visit_schedule=[{"code": "baseline", "label": "Baseline", "offset_days": 0, "window_days": 21}],
-        description="Menstrual health knowledge, practice and its relationship with school attendance.",
+        description="Example cross-sectional study. Menstrual health knowledge, practice and school attendance.",
     )
     anc = Study(
-        organization_id=org.id, code="ANC", title="Antenatal Anaemia Follow-up",
-        short_title="ANC Anaemia", design="Longitudinal cohort", status=StudyStatus.DRAFT,
+        organization_id=org.id, code="STUDY-03",
+        title="Example Study 3 — Antenatal Anaemia Follow-up",
+        short_title="Example Study 3", design="Longitudinal cohort", status=StudyStatus.DRAFT,
         start_date=date(2027, 1, 1), target_enrollment=300,
         principal_investigator_id=people["pi"].id, arms=[],
-        visit_schedule=[], description="In design. Haemoglobin trajectories through pregnancy.",
+        visit_schedule=[], description="Example study in design. Haemoglobin trajectories through pregnancy.",
     )
     db.add_all([cxca, adol, anc])
     db.flush()
@@ -161,7 +170,8 @@ def seed_demo(db: Session) -> Organization:
 
     # ── questionnaire: the screening survey ────────────────────────────────
     screening = Instrument(
-        organization_id=org.id, code="CXCA-HH", title="Cervical Screening Household Survey",
+        organization_id=org.id, code="EX-Q1",
+        title="Example Questionnaire 1 — Cervical Screening Household Survey",
         study_id=cxca.id, version=1, status=InstrumentStatus.PUBLISHED,
         primary_locale="en", locales=["en", "kn"],
         sections=[{"code": "bg", "label": "Background"}, {"code": "aware", "label": "Awareness"},
@@ -209,7 +219,8 @@ def seed_demo(db: Session) -> Organization:
         ))
 
     adol_form = Instrument(
-        organization_id=org.id, code="ADOL-S", title="Adolescent Menstrual Health Survey",
+        organization_id=org.id, code="EX-Q2",
+        title="Example Questionnaire 2 — Adolescent Menstrual Health Survey",
         study_id=adol.id, version=1, status=InstrumentStatus.DRAFT,
         primary_locale="en", locales=["en", "kn"],
         sections=[{"code": "bg", "label": "Background"}, {"code": "mh", "label": "Menstrual health"}],
@@ -244,14 +255,14 @@ def seed_demo(db: Session) -> Organization:
             enrolled = date(2026, 11, 20) - timedelta(days=rng.randint(0, 30))
         site = sites[site_keys[i % len(site_keys)]]
         p = Participant(
-            organization_id=org.id, participant_code=f"CXCA-{i:04d}", study_id=cxca.id,
+            organization_id=org.id, participant_code=f"EX-{i:04d}", study_id=cxca.id,
             site_id=site.id, status=ParticipantStatus.ACTIVE if i % 11 else ParticipantStatus.COMPLETED,
             arm=cxca.arms[i % 2], enrolled_on=enrolled,
             household_code=f"HH-{1000 + i // 3}",
             demographics={
                 "age_band": rng.choice(["30-34", "35-39", "40-44", "45-49", "50+"]),
                 "education": rng.choice(["none", "primary", "secondary", "higher"]),
-                "residence": "urban" if site.code == "MYS-U" else "rural",
+                "residence": "urban" if site.code == "SITE-01" else "rural",
                 "parity": rng.randint(0, 5),
             },
         )
@@ -297,6 +308,12 @@ def seed_demo(db: Session) -> Organization:
             data["heard_from"] = rng.sample(["1", "2", "3", "4"], k=rng.randint(1, 2))
         if screened == "0":
             data["main_barrier"] = rng.choice(["1", "1", "2", "3", "4", "5"])
+        # Real fieldwork has missing items — refusals, interruptions, a question
+        # the respondent could not answer. A seed with 100% completeness would
+        # make the completeness indicator look decorative rather than live.
+        for field, p_missing in (("parity", 0.04), ("distance_km", 0.08), ("education", 0.02)):
+            if rng.random() < p_missing:
+                data.pop(field, None)
         db.add(Submission(
             organization_id=org.id, study_id=cxca.id, participant_id=p.id,
             instrument_id=screening.id, instrument_version=1,
@@ -307,9 +324,9 @@ def seed_demo(db: Session) -> Organization:
         ))
 
     # ── qualitative: IDI, FGD and photovoice ───────────────────────────────
-    codebook = Codebook(organization_id=org.id, name="Screening barriers codebook",
+    codebook = Codebook(organization_id=org.id, name="Example codebook — screening barriers",
                         study_id=cxca.id, version=2,
-                        description="Developed inductively from the first twelve interviews.")
+                        description="Illustrative codebook, developed inductively from example interviews.")
     db.add(codebook)
     db.flush()
     codes = {}
@@ -327,32 +344,32 @@ def seed_demo(db: Session) -> Organization:
     db.flush()
 
     idi = QualSession(
-        organization_id=org.id, code="IDI-014", kind=SessionKind.IDI,
-        title="Woman, 42, never screened — Hunsur", study_id=cxca.id,
-        site_id=sites["HDK"].id, status=SessionStatus.CODING,
+        organization_id=org.id, code="IDI-001", kind=SessionKind.IDI,
+        title="Example interview — never-screened participant", study_id=cxca.id,
+        site_id=sites["SITE-03"].id, status=SessionStatus.CODING,
         conducted_on=date(2026, 10, 14), duration_seconds=2184, locale="kn",
         facilitator_id=people["qual"].id, participant_count=1,
         audio_retention_until=date(2028, 10, 14),
-        guide_reference="IDI guide v3",
-        summary="Three clinic visits for other reasons; screening never mentioned. Would accept if asked by the ASHA worker.",
+        guide_reference="Example IDI guide v1",
+        summary="Example summary. Illustrates how an interview record, its transcript and its codes hang together — not a real interview.",
     )
     fgd = QualSession(
-        organization_id=org.id, code="FGD-006", kind=SessionKind.FGD,
-        title="Focus group — women 40–49, Nanjangud", study_id=cxca.id,
-        site_id=sites["NJG"].id, status=SessionStatus.REVIEW,
+        organization_id=org.id, code="FGD-001", kind=SessionKind.FGD,
+        title="Example focus group — participants aged 40–49", study_id=cxca.id,
+        site_id=sites["SITE-04"].id, status=SessionStatus.REVIEW,
         conducted_on=date(2026, 11, 3), duration_seconds=4620, locale="kn",
         facilitator_id=people["qual"].id, note_taker_id=people["coord"].id, participant_count=9,
-        guide_reference="FGD guide v2",
-        summary="Strong consensus that travel and lost wages outweigh perceived risk. Disagreement about whether a male provider is acceptable.",
+        guide_reference="Example FGD guide v1",
+        summary="Example summary. Shows how a group session is recorded alongside its participant count and facilitator — not a real discussion.",
     )
     pv = QualSession(
-        organization_id=org.id, code="PV-002", kind=SessionKind.PHOTOVOICE,
-        title="Photovoice — what makes it hard to get screened", study_id=cxca.id,
-        site_id=sites["MYS-R"].id, status=SessionStatus.CODING,
+        organization_id=org.id, code="PV-001", kind=SessionKind.PHOTOVOICE,
+        title="Example photovoice project — barriers to screening", study_id=cxca.id,
+        site_id=sites["SITE-02"].id, status=SessionStatus.CODING,
         conducted_on=date(2026, 10, 28), locale="kn",
         facilitator_id=people["qual"].id, participant_count=8,
         guide_reference="SHOWeD prompts v1",
-        summary="Eight women photographed barriers over two weeks, then discussed the images as a group.",
+        summary="Example project. Shows per-image consent driving what may be displayed or published — the images themselves are placeholders.",
     )
     db.add_all([idi, fgd, pv])
     db.flush()
@@ -363,28 +380,35 @@ def seed_demo(db: Session) -> Organization:
     db.add(tr)
     db.flush()
     for i, (speaker, ms, kn, en) in enumerate([
-        ("Facilitator", 838000, "ನೀವು ಆಸ್ಪತ್ರೆಗೆ ಹೋದಾಗ ಏನಾಯಿತು ಹೇಳಿ.", "Tell me what happened when you went to the hospital."),
-        ("Participant", 862000, "ಮೂರು ಸಲ ಹೋಗಿದ್ದೆ. ಯಾರೂ ಈ ತಪಾಸಣೆ ಬಗ್ಗೆ ಹೇಳಲಿಲ್ಲ.",
-         "I went three times. Nobody said anything about this test."),
-        ("Facilitator", 906000, "ಯಾರಾದರೂ ಹೇಳಿದ್ದರೆ?", "And if someone had told you?"),
-        ("Participant", 915000, "ಆಶಾ ಅಕ್ಕ ಹೇಳಿದರೆ ನಾನು ಹೋಗುತ್ತಿದ್ದೆ. ಅವರನ್ನು ನಂಬುತ್ತೇನೆ.",
-         "If the ASHA sister had told me I would have gone. I trust her."),
-        ("Participant", 1042000, "ಆದರೆ ದೊಡ್ಡ ಆಸ್ಪತ್ರೆಗೆ ಹೋಗುವುದು ಇಡೀ ದಿನ. ಒಂದು ದಿನದ ಕೂಲಿ ಹೋಗುತ್ತದೆ.",
-         "But going to the big hospital is a whole day. That is a day's wages gone."),
+        ("Facilitator", 838000, "ಉದಾಹರಣೆ ಪ್ರಶ್ನೆ ೧.", "Example question 1 — opening prompt from the interview guide."),
+        ("Participant", 862000, "ಉದಾಹರಣೆ ಉತ್ತರ ೧.",
+         "Example response 1 — illustrating a turn coded to PROVIDER-SILENCE."),
+        ("Facilitator", 906000, "ಉದಾಹರಣೆ ಪ್ರಶ್ನೆ ೨.", "Example question 2 — follow-up probe."),
+        ("Participant", 915000, "ಉದಾಹರಣೆ ಉತ್ತರ ೨.",
+         "Example response 2 — illustrating a turn coded to ASHA-TRUST."),
+        ("Participant", 1042000, "ಉದಾಹರಣೆ ಉತ್ತರ ೩.",
+         "Example response 3 — illustrating a turn coded to TRAVEL-BURDEN."),
     ]):
         db.add(TranscriptTurn(transcript_id=tr.id, order_index=i, speaker_label=speaker,
                               start_ms=ms, text_original=kn, text_translated=en))
 
+    # The last two contain people: one has no display consent and is therefore
+    # held in review, which is the rule this example exists to demonstrate.
     photo_specs = [
-        ("The bus stop", "ಬಸ್ ನಿಲ್ದಾಣ", "I wait here at 6am. Two buses to reach the hospital, and two back.",
+        ("Example photograph 1", "ಉದಾಹರಣೆ ಚಿತ್ರ ೧",
+         "Example narrative 1 — no people in frame, cleared for display and publication.",
          False, True, True, PhotoStatus.APPROVED),
-        ("My work", "ನನ್ನ ಕೆಲಸ", "If I do not go to the field, there is no money that day. The test can wait.",
+        ("Example photograph 2", "ಉದಾಹರಣೆ ಚಿತ್ರ ೨",
+         "Example narrative 2 — no people in frame, cleared for display and publication.",
          False, True, True, PhotoStatus.APPROVED),
-        ("The closed door", "ಮುಚ್ಚಿದ ಬಾಗಿಲು", "I came and the room was closed. They said come another day.",
+        ("Example photograph 3", "ಉದಾಹರಣೆ ಚಿತ್ರ ೩",
+         "Example narrative 3 — no people in frame, cleared for display and publication.",
          False, True, True, PhotoStatus.APPROVED),
-        ("My daughter-in-law", "ನನ್ನ ಸೊಸೆ", "She takes me when she can, but she must ask her husband first.",
+        ("Example photograph 4", "ಉದಾಹರಣೆ ಚಿತ್ರ ೪",
+         "Example narrative 4 — identifiable people, no display consent recorded, so it is held in review.",
          True, False, False, PhotoStatus.REVIEW),
-        ("The ASHA sister's register", "ಆಶಾ ಅಕ್ಕನ ಪುಸ್ತಕ", "She writes our names. When she calls, we go.",
+        ("Example photograph 5", "ಉದಾಹರಣೆ ಚಿತ್ರ ೫",
+         "Example narrative 5 — identifiable people, display consent recorded but publication withheld.",
          True, True, False, PhotoStatus.APPROVED),
     ]
     for i, (title, kn_caption, narrative, people_in, display, publish, status) in enumerate(photo_specs, start=1):
@@ -403,10 +427,10 @@ def seed_demo(db: Session) -> Organization:
 
     # ── laboratory ─────────────────────────────────────────────────────────
     run = AssayRun(
-        organization_id=org.id, run_code="RUN-2611-004", assay_name="HPV DNA (hrHPV)",
+        organization_id=org.id, run_code="RUN-EX-001", assay_name="HPV DNA (hrHPV)",
         study_id=cxca.id, status=RunStatus.IN_PROGRESS, operator_id=people["lab"].id,
         started_at=datetime.now(timezone.utc) - timedelta(hours=4),
-        instrument_asset="TC-01", reagent_lot="HPV-4471", sop_reference="SOP-LAB-014 v6",
+        instrument_asset="TC-01", reagent_lot="LOT-EX-01", sop_reference="Example SOP-LAB-01 v1",
         control_results=[{"control": "positive", "expected": "Ct 24-28", "observed": "Ct 25.9", "pass": True},
                          {"control": "negative", "expected": "none", "observed": "none", "pass": True}],
         qc_passed=True,
@@ -417,7 +441,7 @@ def seed_demo(db: Session) -> Organization:
     for i, p in enumerate(participants[:48]):
         collected = _utc(p.enrolled_on, 10, 20)
         sp = Specimen(
-            organization_id=org.id, specimen_code=f"SPC-26-{4000 + i:05d}",
+            organization_id=org.id, specimen_code=f"SAMPLE-{i + 1:04d}",
             participant_id=p.id, study_id=cxca.id, site_id=p.site_id,
             specimen_type="Cervical swab", container="Transport medium 2 mL",
             volume_ml=2.0, collected_at=collected, collected_by_id=people["field1"].id,
@@ -456,18 +480,22 @@ def seed_demo(db: Session) -> Organization:
                 entered_by_id=people["lab2"].id,
                 status=ResultStatus.RELEASED if i < 16 else ResultStatus.ENTERED,
                 verified_by_id=people["lab"].id if i < 16 else None,
-                released_at=datetime.now(timezone.utc) - timedelta(days=2) if i < 16 else None,
+                # Turnaround is reported as an indicator, so it has to be measured
+                # from collection — not from today, which would make every result
+                # look months old regardless of how fast the lab actually worked.
+                released_at=collected + timedelta(days=rng.randint(4, 11),
+                                                  hours=rng.randint(0, 9)) if i < 16 else None,
             ))
     run.specimen_count = 24
 
     inventory = [
-        ("HPV DNA extraction kit", "Reagent", "HPV-4471", "kit", 4, 3, 41000, date(2027, 8, 31), "Cold room A", "BioSupplies India", 21),
-        ("Cervical swab collection kit", "Consumable", "SWB-9912", "kit", 620, 200, 85, date(2027, 11, 30), "Dry store", "MedEquip Mysuru", 10),
-        ("Transport medium 2 mL", "Consumable", "TM-2210", "vial", 480, 150, 62, date(2027, 4, 30), "Cold room A", "BioSupplies India", 14),
-        ("Cryovials 2 mL", "Consumable", "CRY-7708", "box of 100", 18, 6, 1850, date(2027, 1, 14), "Dry store", "LabLogistics", 12),
-        ("Pipette tips 200 µL", "Consumable", "TIP-1192", "rack", 9, 12, 740, None, "Dry store", "LabLogistics", 7),
-        ("Haemoglobin cuvettes", "Consumable", "HB-3301", "box of 200", 14, 5, 2400, date(2027, 9, 30), "Dry store", "MedEquip Mysuru", 10),
-        ("Nitrile gloves (M)", "Consumable", "GLV-M", "box of 100", 42, 15, 410, None, "Dry store", "MedEquip Mysuru", 5),
+        ("HPV DNA extraction kit", "Reagent", "LOT-EX-01", "kit", 4, 3, 41000, date(2027, 8, 31), "Cold room A", "Example Supplier A", 21),
+        ("Cervical swab collection kit", "Consumable", "LOT-EX-02", "kit", 620, 200, 85, date(2027, 11, 30), "Dry store", "Example Supplier B", 10),
+        ("Transport medium 2 mL", "Consumable", "LOT-EX-03", "vial", 480, 150, 62, date(2027, 4, 30), "Cold room A", "Example Supplier A", 14),
+        ("Cryovials 2 mL", "Consumable", "LOT-EX-04", "box of 100", 18, 6, 1850, date(2027, 1, 14), "Dry store", "Example Supplier C", 12),
+        ("Pipette tips 200 µL", "Consumable", "LOT-EX-05", "rack", 9, 12, 740, None, "Dry store", "Example Supplier C", 7),
+        ("Haemoglobin cuvettes", "Consumable", "LOT-EX-06", "box of 200", 14, 5, 2400, date(2027, 9, 30), "Dry store", "Example Supplier B", 10),
+        ("Nitrile gloves (M)", "Consumable", "LOT-EX-07", "box of 100", 42, 15, 410, None, "Dry store", "Example Supplier B", 5),
     ]
     for name, cat, lot, unit, qty, minq, cost, expiry, loc, supplier, lead in inventory:
         item = InventoryItem(
@@ -481,18 +509,18 @@ def seed_demo(db: Session) -> Organization:
             when = datetime.now(timezone.utc) - timedelta(days=d * 7 + 2)
             used = -rng.randint(1, 3) if qty < 50 else -rng.randint(8, 30)
             db.add(StockMovement(item_id=item.id, delta=used, reason="Issued to run",
-                                 reference=f"RUN-2611-{4 - d % 4:03d}", occurred_at=when,
+                                 reference=f"RUN-EX-{(d % 4) + 1:03d}", occurred_at=when,
                                  actor_id=people["lab"].id))
 
     # ── operations ─────────────────────────────────────────────────────────
     grants_spec = [
-        ("GR-2026-01", "Cervical Screening Uptake in Southern Karnataka", "International Women's Health Fund",
+        ("GRANT-01", "Example Grant 1 — cervical screening uptake", "Example Funder A",
          GrantStatus.ACTIVE, 18_500_000, date(2026, 1, 1), date(2028, 1, 31), [cxca.id]),
-        ("GR-2026-02", "Adolescent Menstrual Health Pilot", "Regional Health Foundation",
+        ("GRANT-02", "Example Grant 2 — adolescent health pilot", "Example Funder B",
          GrantStatus.ACTIVE, 4_200_000, date(2026, 5, 1), date(2027, 5, 31), [adol.id]),
-        ("GR-2025-07", "Core institutional support", "Anonymous private donor",
+        ("GRANT-03", "Example Grant 3 — core institutional support", "Example Funder C",
          GrantStatus.ACTIVE, 6_000_000, date(2025, 4, 1), date(2027, 3, 31), []),
-        ("GR-2027-P1", "Antenatal anaemia cohort", "National Health Research Council",
+        ("GRANT-04", "Example Grant 4 — antenatal anaemia cohort", "Example Funder D",
          GrantStatus.SUBMITTED, 9_800_000, date(2027, 4, 1), date(2030, 3, 31), [anc.id]),
     ]
     grant_objs = {}
@@ -505,11 +533,11 @@ def seed_demo(db: Session) -> Organization:
     db.flush()
 
     for code, title, kind, due, status in [
-        ("GR-2026-01", "Annual narrative and financial report", "narrative", date(2026, 12, 31), DeliverableStatus.IN_PROGRESS),
-        ("GR-2026-01", "De-identified baseline dataset", "dataset", date(2027, 2, 28), DeliverableStatus.NOT_STARTED),
-        ("GR-2026-01", "Mid-term community dissemination", "event", date(2027, 6, 30), DeliverableStatus.NOT_STARTED),
-        ("GR-2026-02", "Pilot findings summary", "narrative", date(2027, 6, 30), DeliverableStatus.NOT_STARTED),
-        ("GR-2025-07", "Audited statement", "financial", date(2026, 9, 30), DeliverableStatus.SUBMITTED),
+        ("GRANT-01", "Annual narrative and financial report", "narrative", date(2026, 12, 31), DeliverableStatus.IN_PROGRESS),
+        ("GRANT-01", "De-identified baseline dataset", "dataset", date(2027, 2, 28), DeliverableStatus.NOT_STARTED),
+        ("GRANT-01", "Mid-term community dissemination", "event", date(2027, 6, 30), DeliverableStatus.NOT_STARTED),
+        ("GRANT-02", "Pilot findings summary", "narrative", date(2027, 6, 30), DeliverableStatus.NOT_STARTED),
+        ("GRANT-03", "Audited statement", "financial", date(2026, 9, 30), DeliverableStatus.SUBMITTED),
     ]:
         db.add(Deliverable(grant_id=grant_objs[code].id, title=title, kind=kind,
                            due_date=due, status=status, owner_id=people["fin"].id))
@@ -520,30 +548,30 @@ def seed_demo(db: Session) -> Organization:
             ("LAB-01", "laboratory", 180_000), ("CORE", "overhead", 95_000),
         ]:
             db.add(Expense(
-                organization_id=org.id, grant_id=grant_objs["GR-2026-01"].id,
+                organization_id=org.id, grant_id=grant_objs["GRANT-01"].id,
                 cost_center=cost_center, category=category,
                 amount=base + rng.randint(-25_000, 25_000),
                 incurred_on=date(2026, month, 28), description=f"{category.title()} — period {month}",
             ))
 
     for name, kind, location, role, amount, disbursed in [
-        ("Ashakirana Community Trust", "cbo", "Hunsur", "Community mobilisation and ASHA liaison", 1_200_000, 760_000),
-        ("Mysuru Medical College", "university", "Mysuru", "Colposcopy referral and training", 900_000, 540_000),
-        ("Taluk Health Office", "government", "Nanjangud", "Facility access and referral pathway", 400_000, 400_000),
+        ("Example Partner 1", "cbo", "Example Site 3", "Community mobilisation and ASHA liaison", 1_200_000, 760_000),
+        ("Example Partner 2", "university", "Example District", "Colposcopy referral and training", 900_000, 540_000),
+        ("Example Partner 3", "government", "Example Site 4", "Facility access and referral pathway", 400_000, 400_000),
     ]:
         db.add(Partner(organization_id=org.id, name=name, kind=kind, location=location,
                        role=role, subaward_amount=amount, disbursed_amount=disbursed,
-                       grant_id=grant_objs["GR-2026-01"].id))
+                       grant_id=grant_objs["GRANT-01"].id))
 
     for title, kind, ref, issued, expires, lead, status in [
-        ("Institutional Ethics Committee approval — CXCA", "ethics", "IEC/2026/014",
+        ("Ethics approval — Example Study 1", "ethics", "IEC/EXAMPLE/001",
          date(2026, 1, 20), date(2027, 1, 31), 70, ComplianceStatus.CURRENT),
-        ("Institutional Ethics Committee approval — ADOL", "ethics", "IEC/2026/031",
+        ("Ethics approval — Example Study 2", "ethics", "IEC/EXAMPLE/002",
          date(2026, 5, 12), date(2027, 5, 31), 70, ComplianceStatus.CURRENT),
-        ("Data protection policy", "policy", "POL-DP-v2", date(2025, 9, 1), date(2026, 12, 31), 30, ComplianceStatus.DUE),
-        ("Society registration certificate", "registration", "REG/MYS/2014/221",
+        ("Data protection policy", "policy", "POL-EXAMPLE-01", date(2025, 9, 1), date(2026, 12, 31), 30, ComplianceStatus.DUE),
+        ("Society registration certificate", "registration", "REG/EXAMPLE/001",
          date(2024, 4, 1), date(2027, 3, 31), 60, ComplianceStatus.CURRENT),
-        ("Laboratory biosafety certificate", "registration", "BSL/KA/2026/08",
+        ("Laboratory biosafety certificate", "registration", "BSL/EXAMPLE/001",
          date(2026, 2, 1), date(2027, 1, 31), 45, ComplianceStatus.CURRENT),
     ]:
         db.add(ComplianceDocument(

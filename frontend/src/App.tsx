@@ -13,6 +13,7 @@ import Lab from '@/modules/Lab'
 import Inventory from '@/modules/Inventory'
 import Organisation from '@/modules/Organisation'
 import Analysis from '@/modules/Analysis'
+import Indicators from '@/modules/Indicators'
 
 function Guard() {
   const { user, loading } = useSession()
@@ -39,6 +40,7 @@ export default function App() {
             <Route path="inventory" element={<Inventory />} />
             <Route path="organisation" element={<Organisation />} />
             <Route path="analysis" element={<Analysis />} />
+            <Route path="indicators" element={<Indicators />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

@@ -93,8 +93,8 @@ function NewStudy({ onClose, onSaved }: { onClose: () => void; onSaved: () => vo
         </button>
       </>}>
       <ErrorNote error={error} />
-      <Field label="Study code" hint="Short identifier used in participant codes, e.g. CXCA-0001">
-        <input value={form.code} onChange={set('code')} placeholder="CXCA" autoFocus />
+      <Field label="Study code" hint="Short identifier used in participant codes, e.g. STUDY-01">
+        <input value={form.code} onChange={set('code')} placeholder="STUDY-04" autoFocus />
       </Field>
       <Field label="Title">
         <input value={form.title} onChange={set('title')} placeholder="Cervical Cancer Screening Uptake and Barriers" />

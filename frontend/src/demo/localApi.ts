@@ -118,6 +118,270 @@ function daysCover(item: Row): number | null {
   return perDay > 0 ? Math.round(item.quantity / perDay) : null
 }
 
+
+/* ── manuscript indicators ───────────────────────────────────────────────── */
+/* RULE: services/indicators.py — ported in full, Wilson intervals included,
+   so the hosted demo cannot quote a different estimate than the real API. */
+
+const Z = 1.959963985
+const r1 = (x: number) => Math.round(x * 10) / 10
+
+function wilson(k: number, n: number): [number | null, number | null] {
+  if (n <= 0) return [null, null]
+  const p = k / n
+  const d = 1 + (Z * Z) / n
+  const centre = (p + (Z * Z) / (2 * n)) / d
+  const half = (Z * Math.sqrt((p * (1 - p)) / n + (Z * Z) / (4 * n * n))) / d
+  return [r1(Math.max(0, centre - half) * 100), r1(Math.min(1, centre + half) * 100)]
+}
+
+function proportion(label: string, k: number, n: number) {
+  const [ci_low, ci_high] = wilson(k, n)
+  return {
+    label, numerator: k, denominator: n,
+    estimate: n ? r1((k / n) * 100) : null,
+    ci_low, ci_high, suppressed: n > 0 && n < MIN_CELL,
+  }
+}
+
+const hasAnswer = (v: any) =>
+  v !== null && v !== undefined &&
+  !(typeof v === 'string' && !v.trim()) &&
+  !(Array.isArray(v) && !v.length)
+
+const labelOf = (o: any, loc = 'en'): string =>
+  o && typeof o === 'object'
+    ? String((o as any)[loc] || Object.values(o).find(Boolean) || '')
+    : String(o ?? '')
+
+const binaryQuestions = (qs: Row[]) =>
+  qs.filter((q) => q.type === 'select_one' && (q.options || []).length === 2)
+
+const affirmative = (q: Row): any =>
+  (q.options || []).reduce((a: any, b: any) => (String(b.value) > String(a.value) ? b : a))
+
+/** The same `code == 'value'` form the client's skip logic uses — never eval. */
+function conditionMet(cond: string, data: Row): boolean {
+  const i = cond.indexOf('==')
+  if (i < 0) return true
+  const key = cond.slice(0, i).trim()
+  const want = cond.slice(i + 2).trim().replace(/^['"]|['"]$/g, '')
+  return String((data || {})[key]) === want
+}
+
+const median = (xs: number[]) => {
+  if (!xs.length) return null
+  const a = [...xs].sort((x, y) => x - y)
+  const m = Math.floor(a.length / 2)
+  return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2
+}
+
+function publishedInstrument(studyId: string | null): Row | undefined {
+  return scoped('instruments').find(
+    (i) => i.status === 'published' && (!studyId || i.study_id === studyId),
+  )
+}
+
+function participantFlow(studyId: string | null) {
+  const parts = scoped('participants').filter((p) => !studyId || p.study_id === studyId)
+  const pids = new Set(parts.map((p) => p.id))
+  const enrolled = parts.length
+  const visits = (db.visits || []).filter((v) => pids.has(v.participant_id))
+  const subs = scoped('submissions').filter((s) => pids.has(s.participant_id))
+
+  const uniq = (rows: Row[]) => new Set(rows.map((r) => r.participant_id)).size
+  const baseline = uniq(visits.filter((v) => v.visit_code === 'baseline' && v.status === 'completed'))
+  const withData = uniq(subs.filter((s) => s.status === 'received' || s.status === 'submitted'))
+
+  const fu = visits.filter((v) => v.visit_code !== 'baseline')
+  const today = new Date().toISOString().slice(0, 10)
+  // Due = the window has actually elapsed. Counting people who simply have not
+  // reached month 6 yet as lost would understate retention.
+  const due = uniq(fu.filter((v) => v.scheduled_for && String(v.scheduled_for) <= today))
+  const fuDone = uniq(fu.filter((v) => v.status === 'completed'))
+  const pct = (a: number, b: number) => (b ? r1((a / b) * 100) : null)
+
+  const rows: any[] = [
+    { stage: 'Enrolled', n: enrolled, pct: enrolled ? 100 : null,
+      note: 'Consented and assigned a participant code' },
+    { stage: 'Baseline visit completed', n: baseline, pct: pct(baseline, enrolled),
+      note: 'Visit recorded as completed' },
+    { stage: 'Baseline questionnaire received', n: withData, pct: pct(withData, enrolled),
+      note: 'Submission reached the server — not merely sent from a device' },
+  ]
+  if (due) {
+    rows.push(
+      { stage: 'Due for follow-up', n: due, pct: pct(due, enrolled),
+        note: 'Follow-up window has elapsed' },
+      { stage: 'Follow-up completed', n: fuDone, pct: pct(fuDone, due),
+        note: 'Of those due — this is the retention denominator' },
+      { stage: 'Lost to follow-up', n: due - fuDone, pct: pct(due - fuDone, due),
+        note: 'Due but not completed' },
+    )
+  }
+  return rows
+}
+
+function prevalencePack(studyId: string | null) {
+  const inst = publishedInstrument(studyId)
+  if (!inst) return { instrument: null, indicators: [] }
+  const qs = questionsFor(inst.id)
+  const subs = scoped('submissions').filter(
+    (s) => s.instrument_id === inst.id &&
+      ['received', 'submitted', 'flagged'].includes(s.status))
+
+  const indicators = binaryQuestions(qs).map((q) => {
+    const target = String(affirmative(q).value)
+    const n = subs.filter((s) => hasAnswer((s.data || {})[q.code])).length
+    const k = subs.filter((s) => String((s.data || {})[q.code]) === target).length
+    return { ...proportion(labelOf(q.label), k, n),
+             question_code: q.code, of: labelOf(affirmative(q).label) }
+  })
+  return {
+    instrument: { id: inst.id, code: inst.code, title: inst.title, version: inst.version },
+    indicators,
+  }
+}
+
+function stratifiedPack(studyId: string | null, code: string | null, by: string) {
+  const inst = publishedInstrument(studyId)
+  if (!inst) return null
+  const binaries = binaryQuestions(questionsFor(inst.id))
+  if (!binaries.length) return null
+  const q = binaries.find((x) => x.code === code) || binaries[binaries.length - 1]
+  const target = String(affirmative(q).value)
+
+  const byId: Record<string, Row> = {}
+  scoped('participants').forEach((p) => { byId[p.id] = p })
+
+  const buckets: Record<string, boolean[]> = {}
+  scoped('submissions')
+    .filter((s) => s.instrument_id === inst.id)
+    .forEach((s) => {
+      const p = byId[s.participant_id]
+      const val = p && (p.demographics || {})[by]
+      if (val === undefined || val === null) return
+      const ans = (s.data || {})[q.code]
+      if (!hasAnswer(ans)) return
+      ;(buckets[String(val)] ||= []).push(String(ans) === target)
+    })
+
+  const strata = Object.keys(buckets).sort().map((name) => {
+    const hits = buckets[name]
+    return { ...proportion(name, hits.filter(Boolean).length, hits.length), stratum: name }
+  })
+
+  let comparison: any = null
+  const usable = strata.filter((s) => s.denominator >= MIN_CELL && s.estimate !== null)
+  if (usable.length === 2) {
+    const [a, b] = usable
+    comparison = {
+      reference: b.stratum, comparator: a.stratum,
+      difference_pp: r1((a.estimate as number) - (b.estimate as number)),
+      ratio: b.estimate ? Math.round(((a.estimate as number) / (b.estimate as number)) * 100) / 100 : null,
+      note: `${a.stratum} minus ${b.stratum}, in percentage points. Crude — no adjustment for confounding.`,
+    }
+  }
+  return {
+    question_code: q.code, label: labelOf(q.label), of: labelOf(affirmative(q).label),
+    by, strata, comparison,
+    options: binaries.map((x) => ({ code: x.code, label: labelOf(x.label) })),
+  }
+}
+
+function completenessPack(studyId: string | null) {
+  const inst = publishedInstrument(studyId)
+  if (!inst) return { overall: null, items: [], submissions: 0, instrument: null }
+  const qs = questionsFor(inst.id)
+  const subs = scoped('submissions').filter((s) => s.instrument_id === inst.id)
+
+  const items: any[] = []
+  let totAns = 0, totExp = 0
+  for (const q of qs) {
+    if (q.type === 'note' || q.type === 'calculate') continue
+    // Skip logic means an unanswered conditional question is correct behaviour,
+    // not missing data — counting it as missing would libel the field team.
+    const expected = !q.condition
+      ? subs.length
+      : subs.filter((s) => hasAnswer((s.data || {})[q.code]) ||
+                           conditionMet(q.condition, s.data || {})).length
+    if (!expected) continue
+    const ans = subs.filter((s) => hasAnswer((s.data || {})[q.code])).length
+    items.push({
+      code: q.code, label: labelOf(q.label), answered: ans, expected,
+      percent: r1((ans / expected) * 100),
+      conditional: !!q.condition, required: !!q.required,
+    })
+    totAns += ans; totExp += expected
+  }
+  return {
+    instrument: inst.title, submissions: subs.length,
+    overall: totExp ? r1((totAns / totExp) * 100) : null,
+    items: items.sort((a, b) => a.percent - b.percent),
+  }
+}
+
+function laboratoryPack(studyId: string | null) {
+  const specimens = scoped('specimens').filter((s) => !studyId || s.study_id === studyId)
+  const byId: Record<string, Row> = {}
+  specimens.forEach((s) => { byId[s.id] = s })
+  const results = (db.test_results || []).filter((r) => byId[r.specimen_id])
+
+  const analytes: Record<string, Row[]> = {}
+  results.forEach((r) => { (analytes[r.analyte] ||= []).push(r) })
+
+  const positivity = Object.keys(analytes).sort().map((a) => {
+    const rs = analytes[a]
+    const resulted = rs.filter((r) => r.value_text || r.value_numeric !== null)
+    const pos = resulted.filter((r) => String(r.value_text || '').toLowerCase().startsWith('detected'))
+    return { ...proportion(`${a} positivity`, pos.length, resulted.length), analyte: a }
+  })
+
+  const tats: number[] = []
+  results.forEach((r) => {
+    const sp = byId[r.specimen_id]
+    if (!sp || !r.released_at || !sp.collected_at) return
+    tats.push((new Date(r.released_at).getTime() - new Date(sp.collected_at).getTime()) / 86400_000)
+  })
+  const held = specimens.filter((s) => s.status === 'held' || s.integrity_flag).length
+  const m = median(tats)
+
+  return {
+    specimens: specimens.length, resulted: results.length, positivity,
+    turnaround_days: {
+      n: tats.length,
+      median: m === null ? null : r1(m),
+      min: tats.length ? r1(Math.min(...tats)) : null,
+      max: tats.length ? r1(Math.max(...tats)) : null,
+    },
+    integrity: proportion('Specimens held or flagged', held, specimens.length),
+  }
+}
+
+function recruitmentPack(studyId: string | null) {
+  const ps = scoped('participants').filter(
+    (p) => p.enrolled_on && (!studyId || p.study_id === studyId))
+  if (!ps.length) {
+    return { enrolled: 0, per_month: null, target: null, remaining: null,
+             months_to_target: null, first: null, last: null }
+  }
+  const dates = ps.map((p) => String(p.enrolled_on)).sort()
+  const first = dates[0], last = dates[dates.length - 1]
+  const months = Math.max(1,
+    (new Date(last).getTime() - new Date(first).getTime()) / 86400_000 / 30.44)
+  const rate = ps.length / months
+  const target = scoped('studies')
+    .filter((s) => (studyId ? s.id === studyId : s.status === 'active'))
+    .reduce((t, s) => t + (s.target_enrollment || 0), 0)
+  const remaining = Math.max(0, target - ps.length)
+  return {
+    enrolled: ps.length, per_month: r1(rate), target: target || null,
+    remaining: target ? remaining : null,
+    months_to_target: target && rate ? r1(remaining / rate) : null,
+    first, last,
+  }
+}
+
 /* ── router ──────────────────────────────────────────────────────────────── */
 
 interface Req { method: string; path: string; query: URLSearchParams; body: any }
@@ -628,6 +892,25 @@ const routes: [string, RegExp, Handler][] = [
       running += buckets[month]
       return { month, new: buckets[month], cumulative: running }
     })
+  }],
+  ['GET', /^\/analysis\/indicators$/, (r) => {
+    const studyId = r.query.get('study_id')
+    const by = r.query.get('stratify_by') || 'residence'
+    const code = r.query.get('question_code')
+    return {
+      generated_at: new Date().toISOString(),
+      study_id: studyId,
+      method_note:
+        'Proportions are point estimates with 95% Wilson score intervals. Wilson is used ' +
+        'rather than the normal approximation because it holds its coverage at small ' +
+        `denominators and near 0% or 100%. Cells below n=${MIN_CELL} are flagged rather than reported.`,
+      flow: participantFlow(studyId),
+      prevalence: prevalencePack(studyId),
+      stratified: stratifiedPack(studyId, code, by),
+      completeness: completenessPack(studyId),
+      laboratory: laboratoryPack(studyId),
+      recruitment: recruitmentPack(studyId),
+    }
   }],
   ['GET', /^\/analysis\/breakdown$/, (r) => {
     const field = r.query.get('field') || 'education'

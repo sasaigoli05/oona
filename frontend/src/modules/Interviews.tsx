@@ -85,7 +85,7 @@ function NewSession({ studies, onClose, onSaved }: { studies: Study[]; onClose: 
         </select>
       </Field>
       <Field label="Title"><input value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })}
-        placeholder="Woman, 42, never screened — Hunsur" autoFocus /></Field>
+        placeholder="Example interview — never-screened participant" autoFocus /></Field>
       <Field label="Study">
         <select value={f.study_id} onChange={(e) => setF({ ...f, study_id: e.target.value })}>
           {studies.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}

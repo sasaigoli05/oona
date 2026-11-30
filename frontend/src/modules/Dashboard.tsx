@@ -1,6 +1,16 @@
+import { Link } from 'react-router-dom'
 import { api } from '@/lib/api'
 import { useSession } from '@/lib/session'
-import { Bar, Card, ErrorNote, Kpi, Loading, Pip, fmtMoney, useAsync } from '@/components/ui'
+import { Bar, Card, ErrorNote, Kpi, Loading, Pip, fmtMoney, useAsync, useDataVersion } from '@/components/ui'
+
+/** The subset of the indicator pack worth putting on the front page. */
+interface Headline {
+  flow: { stage: string; n: number; pct: number | null }[]
+  prevalence: { indicators: { label: string; numerator: number; denominator: number
+                              estimate: number | null; ci_low: number | null; ci_high: number | null }[] }
+  laboratory: { positivity: { label: string; numerator: number; denominator: number
+                              estimate: number | null; ci_low: number | null; ci_high: number | null }[] }
+}
 
 interface Overview {
   studies: { total: number; active: number }
@@ -14,9 +24,11 @@ interface Overview {
 export default function Dashboard() {
   const { org } = useSession()
   const cur = org?.currency || 'USD'
-  const ov = useAsync(() => api.get<Overview>('/analysis/overview'), [])
-  const series = useAsync(() => api.get<{ month: string; new: number; cumulative: number }[]>('/analysis/enrollment'), [])
-  const alerts = useAsync(() => api.get<any[]>('/lab/inventory/alerts'), [])
+  const v = useDataVersion()
+  const ov = useAsync(() => api.get<Overview>('/analysis/overview'), [v])
+  const series = useAsync(() => api.get<{ month: string; new: number; cumulative: number }[]>('/analysis/enrollment'), [v])
+  const alerts = useAsync(() => api.get<any[]>('/lab/inventory/alerts'), [v])
+  const ind = useAsync(() => api.get<Headline>('/analysis/indicators'), [v])
 
   if (ov.loading) return <Loading what="your dashboard" />
   if (ov.error) return <ErrorNote error={ov.error} />
@@ -96,6 +108,45 @@ export default function Dashboard() {
                   )
                 })}
               </svg>
+            )}
+          </Card>
+
+          <Card title="Headline indicators"
+            sub="Point estimates with 95% Wilson confidence intervals"
+            action={<Link className="btn btn-sm" to="/indicators">All indicators</Link>}
+            foot={<span>Computed from the participant register and the submission data — the
+              same figures the indicators page and a funder report would quote.</span>}>
+            {ind.loading ? <Loading what="indicators" /> : !ind.data ? (
+              <p className="small muted">Indicators are not available for this organisation yet.</p>
+            ) : (
+              <table className="dt">
+                <thead><tr><th>Indicator</th><th className="num">n/N</th><th className="num">Estimate</th><th>95% CI</th></tr></thead>
+                <tbody>
+                  {[...ind.data.prevalence.indicators, ...ind.data.laboratory.positivity]
+                    .filter((i) => i.estimate != null).slice(0, 5).map((i) => (
+                    <tr key={i.label}>
+                      <td className="t-main">{i.label}</td>
+                      <td className="num">{i.numerator}/{i.denominator}</td>
+                      <td className="num">{i.estimate!.toFixed(1)}%</td>
+                      <td className="small muted num">
+                        {i.ci_low != null ? `${i.ci_low.toFixed(1)}–${i.ci_high!.toFixed(1)}` : '—'}
+                      </td>
+                    </tr>
+                  ))}
+                  {(() => {
+                    const r = ind.data.flow.find((f) => f.stage === 'Follow-up completed')
+                    const due = ind.data.flow.find((f) => f.stage === 'Due for follow-up')
+                    return r && due ? (
+                      <tr>
+                        <td className="t-main">Retention at follow-up</td>
+                        <td className="num">{r.n}/{due.n}</td>
+                        <td className="num">{r.pct}%</td>
+                        <td className="small muted">of those whose window has elapsed</td>
+                      </tr>
+                    ) : null
+                  })()}
+                </tbody>
+              </table>
             )}
           </Card>
 

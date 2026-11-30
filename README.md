@@ -56,14 +56,21 @@ In Claude Code, `.claude/launch.json` defines `oona-api` and `oona-app`.
 
 | Email | Password | What you get |
 |---|---|---|
-| `demo@oona.health` | `oona-demo` | A populated women's health research institute |
+| `demo@oona.health` | `oona-demo` | A populated example tenant — Public Health Research Institute of India |
 | `admin@oona.health` | `oona-admin` | An empty organisation — the blank slate a new client starts from |
 
 The demo tenant is seeded with three studies, 180 participants, two
-questionnaires, an IDI, a focus group, a photovoice project with five captioned
-images, 48 specimens with chain of custody, assay results, inventory with real
-stock movements, four funding sources, partners and compliance documents. All
-of it synthetic.
+questionnaires, an IDI, a focus group, a photovoice project with five images,
+48 specimens with chain of custody, assay results, inventory with real stock
+movements, four funding sources, partners and compliance documents. All of it
+synthetic.
+
+**Naming.** Every proper noun in the seed is deliberately `Example …` — Example
+Study 1, Example Investigator, Example Site 3, Example Funder A, `SAMPLE-0001`.
+There are no invented people, villages, funders or partner organisations, so
+nothing here can be mistaken for a real person, place or award. Clinical and
+technical terms are real (hrHPV, cervical swab, haemoglobin, ASHA worker),
+because the indicators computed from them have to mean something.
 
 To re-brand the demo tenant, change `DEMO_ORG` at the top of
 `backend/app/seed/demo.py`. That is the only place an organisation is named.
@@ -85,14 +92,26 @@ Real features, backed by a database, not mockups.
 | **Laboratory** | Log specimens linked to participants, append chain-of-custody events, start assay runs, enter results, and release them — release is refused if the same person entered the result |
 | **Inventory** | Track stock with lot numbers and expiry, record movements, and get days-of-cover computed from the last 60 days of real consumption against supplier lead time |
 | **Analysis** | Participant breakdowns and answer distributions with **small-cell suppression** applied server-side, plus an anonymised CSV export |
+| **Indicators** | Manuscript figures: STROBE-style participant flow, prevalence with **95% Wilson confidence intervals**, a stratified comparison with risk difference and prevalence ratio, item completeness that respects skip logic, laboratory turnaround and recruitment rate — plus a generated results paragraph |
+| **Field app** | A phone emulator in a side pane that runs the real questionnaire definitions, skip logic and offline queue. Aeroplane mode holds a response on the device; turning it off syncs, and the dashboard moves while you watch |
 | **Organisation** | Projects, funding sources, partners and subawards, people and roles, compliance documents with expiry |
 | **Dashboard** | Live aggregates across every module from one source of truth |
 
-### Two things worth demoing specifically
+### Four things worth demoing specifically
 
 **Offline data entry.** Open *Data entry*, fill a form, turn off the network,
 save. It reports *Saved on this device*. Reconnect and it syncs on its own.
 A field researcher can work for days without coverage.
+
+**Indicators for a manuscript.** Open *Indicators*. Every binary question in a
+published questionnaire becomes a prevalence estimate with a Wilson interval
+automatically — build a new form and it joins the list with no code change. The
+results paragraph is generated from the same computation as the tables, so the
+prose cannot drift from the numbers.
+
+**The field app.** Click *Field app* in the sidebar. Turn on aeroplane mode,
+fill a questionnaire, and watch it held on the device; turn it off and the
+dashboard totals and confidence intervals move without a reload.
 
 **Disclosure control.** Open *Analysis* and drop the suppression threshold.
 Groups smaller than the threshold are withheld, not rounded — and if only one

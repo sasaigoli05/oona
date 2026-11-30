@@ -82,7 +82,7 @@ function NewInstrument({ studies, locales, onClose, onSaved }: {
           }}>{busy ? 'Creating…' : 'Create'}</button>
       </>}>
       <ErrorNote error={error} />
-      <Field label="Code" hint="Short identifier, e.g. CXCA-HH">
+      <Field label="Code" hint="Short identifier, e.g. EX-Q3">
         <input value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value })} autoFocus />
       </Field>
       <Field label="Title">

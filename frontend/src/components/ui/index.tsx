@@ -127,6 +127,22 @@ export function useAsync<T>(fn: () => Promise<T>, deps: unknown[] = []) {
   return { data, error, loading, reload: () => setNonce((n) => n + 1) }
 }
 
+/**
+ * Bumps whenever something writes data — a questionnaire sent from the field
+ * app, a queue flushed. Screens put it in their dependency list so an open
+ * dashboard reflects a submission made beside it, rather than going stale
+ * until the page is reloaded.
+ */
+export function useDataVersion() {
+  const [v, setV] = useState(0)
+  useEffect(() => {
+    const bump = () => setV((n) => n + 1)
+    window.addEventListener('oona:data', bump)
+    return () => window.removeEventListener('oona:data', bump)
+  }, [])
+  return v
+}
+
 export function Bar({ pct, color = 'var(--primary)' }: { pct: number; color?: string }) {
   return (
     <div className="bar">

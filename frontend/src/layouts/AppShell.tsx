@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom'
 import { useEffect, useState } from 'react'
+import FieldApp from '@/modules/FieldApp'
 import { useSession } from '@/lib/session'
 import { queue } from '@/lib/offline'
 import { DEMO_MODE } from '@/lib/api'
@@ -9,7 +10,11 @@ import { resetDemo } from '@/demo/localApi'
 const GROUPS: { label: string; items: { to: string; label: string; module?: string }[] }[] = [
   {
     label: 'Overview',
-    items: [{ to: '/', label: 'Dashboard' }, { to: '/analysis', label: 'Analysis & summaries', module: 'analysis' }],
+    items: [
+      { to: '/', label: 'Dashboard' },
+      { to: '/indicators', label: 'Indicators', module: 'analysis' },
+      { to: '/analysis', label: 'Analysis & summaries', module: 'analysis' },
+    ],
   },
   {
     label: 'Research',
@@ -45,6 +50,7 @@ export default function AppShell() {
   const [online, setOnline] = useState(navigator.onLine)
   const [queued, setQueued] = useState(queue.count())
   const [flushing, setFlushing] = useState(false)
+  const [fieldOpen, setFieldOpen] = useState(false)
 
   useEffect(() => {
     const on = () => setOnline(true)
@@ -66,7 +72,7 @@ export default function AppShell() {
   }
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell${fieldOpen ? ' with-field' : ''}`}>
       <nav className="side">
         <div>
           <span className="wordmark" style={{ marginBottom: 14 }}>
@@ -103,6 +109,15 @@ export default function AppShell() {
         </div>
 
         <div style={{ padding: '0 6px' }}>
+          <button className={`field-launch${fieldOpen ? ' on' : ''}`}
+            onClick={() => setFieldOpen(!fieldOpen)}
+            aria-pressed={fieldOpen}>
+            <span className="field-launch-ph" aria-hidden="true" />
+            <span className="stack" style={{ textAlign: 'left' }}>
+              <span className="field-launch-t">Field app</span>
+              <span className="field-launch-s">{fieldOpen ? 'Close the phone' : 'Collect on a phone'}</span>
+            </span>
+          </button>
           <div className="sync-chip" style={{ marginBottom: 8 }}>
             <span className="pulse" style={{ background: online ? 'var(--good)' : 'var(--warn)' }} />
             <span className="stack" style={{ textAlign: 'left' }}>
@@ -152,6 +167,7 @@ export default function AppShell() {
         )}
         <div className="page" style={{ maxWidth: 1480 }}><Outlet /></div>
       </main>
+      {fieldOpen && <FieldApp onClose={() => setFieldOpen(false)} />}
     </div>
   )
 }
